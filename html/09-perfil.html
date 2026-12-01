@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Meu perfil </title>
+
+    <link rel="stylesheet" href="/css/perfil.css">
+
+
+
+</head>
+
+<body>
+
+    <!-- Conteudo da pagina de perfil começa aqui-->
+
+
+    <header class="cabecalho">
+
+        <a href="index.html" class="botao-voltar" aria-label="Voltar para o início">
+            &larr;
+        </a>
+
+        <h1 class="titulo-pagina">Meu perfil</h1>
+
+        <!-- Botão do menu mobile -->
+        <button type="button" class="botao-menu" aria-label="Abrir menu de navegação" aria-expanded="false"
+            aria-controls="menu-mobile">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Menu de navegação mobile -->
+        <nav class="menu-mobile" id="menu-mobile" hidden>
+            <a href="index.html">Início</a>
+            <a href="bliblioteca.html">Biblioteca</a>
+            <a href="doacoes.html">Doações</a>
+            <a href="profissionais.html">Profissionais</a>
+            <a href="perfil.html" aria-current="page">Perfil</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!--Informação do usaariao -->
+        <section class="perfil-usuario" aria-labelledby="nome-usuario">
+
+            <figure class="cartao-perfil">
+
+                <img src="assets/foto-adail..jpg" alt="Foto de perfil" class="foto-perfil">
+
+                <figcaption class="informacoes-usuario">
+
+                    <h2 id="nome-usuario">Adail Edmar</h2>
+
+                    <p id="detalhes-usuario">Ele/dele - 18 anos</p>
+
+                    <p id="biografia-usuario"></p>
+
+                    <p id="categoria-usuario"></p>
+
+                    <p id="localizacao-usuario"></p>
+
+                </figcaption>
+
+            </figure>
+
+            <button type="button" class="botao-editar-perfil">
+                Editar perfil
+            </button>
+
+        </section>
+
+        </section>
+
+
+        <!-- Temas de interrese do usuario -->
+        <section class="secao-temas" aria-labelledby="titulos-temas">
+
+            <h2 id="titulos-temas"> Meu temas </h2>
+
+            <ul class="lista-temas" id="lista-temas">
+                <li> Saúde Mental </li>
+                <li> Indentidade </li>
+                <li> Saúde </li>
+                <li> Minhas doações </li>
+                <li> Higienização </li>
+
+            </ul>
+
+        </section>
+
+        <!-- Artigos salvos pelo usuário -->
+        <section class="secao-artigos" aria-labelledby="titulos-artigos">
+
+            <h2 id="titulos-artigos"> Artigos salvos </h2>
+
+            <ul class="lista-artigos">
+
+                <li>
+                    <article class="cartao-artigo">
+                        <h3> Identidade de gênero </h3>
+
+                        <button type="button" aria-label="Remover Identidade de gênero dos favoritos">
+                            &#9829;
+                        </button>
+                    </article>
+                </li>
+
+                <li>
+                    <article class="cartao-artigo">
+                        <h3> Artigo 2 </h3>
+
+                        <button type="button" aria-label="Remover Artigo 2 dos favoritos">
+                            &#9829;
+                        </button>
+                    </article>
+                </li>
+
+                <li>
+                    <article class="cartao-artigo">
+                        <h3> Ansiedade em adolescentes </h3>
+
+                        <button type="button" aria-label="Remover Ansiedade em adolescentes dos favoritos">
+                            &#9829;
+                        </button>
+                    </article>
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!--Configuração da conta-->
+        <section class="secao-configuracoes" aria-labelledby="titulos-configuracoes">
+            <h2 id="titulos-configuracoes"> Configurações </h2>
+
+            <ul class="lista-configuracoes">
+                <li>
+                    <button type="button">
+                        Notificações
+                    </button>
+                </li>
+
+                <li>
+                    <button type="button">
+                        Sair da conta
+                    </button>
+                </li>
+
+                <li>
+                    <button type="button">
+                        Ajuste geral
+                    </button>
+                </li>
+
+
+                <li>
+                    <button type="button">
+                        Privacidade e segurança
+                    </button>
+                </li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+    <!-- Navegação principal do aplicativo-->
+
+    <!-- Navegação principal do aplicativo -->
+    <nav class="navegacao-principal" aria-label="Navegação principal">
+
+        <ul class="lista-navegacao">
+
+            <li>
+                <a href="index.html">
+                    <span>
+                        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
+                                fill="#202023" />
+                        </svg>
+                    </span>
+                    Início
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="selected">
+                    <span>
+                        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
+                                fill="#202023" />
+                        </svg>
+                    </span>
+                    Biblioteca
+                </a>
+            </li>
+
+            <li>
+                <a href="07-doacoes.html">
+                    <span>
+                        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39 8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
+                                fill="#202023" />
+                        </svg>
+                    </span>
+                    Doações
+                </a>
+            </li>
+
+            <li>
+                <a href="08-profissionais.html">
+                    <span>
+                        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
+                                fill="#202023" />
+                        </svg>
+                    </span>
+                    Profissionais
+                </a>
+
+            </li>
+
+            <li>
+                <a href="09-perfil.html">
+                    <span>
+                        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M6.5 7.5c0 3.035 2.465 5.5 5.5 5.5s5.5-2.465 5.5-5.5S15.035 2 12 2a5.503 5.503 0 0 0-5.5 5.5Zm1.5 0c0-2.205 1.795-4 4-4s4 1.795 4 4-1.795 4-4 4-4-1.795-4-4Zm10.57 10.91 1.015 3.785 1.45-.39-1.015-3.785a4.762 4.762 0 0 0-4.59-3.52H8.57a4.752 4.752 0 0 0-4.59 3.52l-1.015 3.785 1.45.39L5.43 18.41A3.253 3.253 0 0 1 8.57 16h6.86c1.47 0 2.76.99 3.14 2.41Z"
+                                fill="#202023" />
+                        </svg>
+                    </span>
+                    Perfil
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <section class="perfil-usuario" aria-labelledby="nome-usuario">
+    </section>
+
+    <!-- Janela de edição de perfil -->
+
+    <dialog class="modal-editar-perfil" id="modal-editar-perfil">
+
+        <header class="cabecalho-modal">
+            <div>
+                <h2> Editar meu perfil </h2>
+                <p> Atualize suas informações pessoais. </p>
+            </div>
+
+            <button type="button" class="botao-fechar-modal" aria-label="Fechar janela">
+                &times;
+            </button>
+        </header>
+
+        <form id="form-editar-perfil">
+
+            <!-- Informações pessoais -->
+
+            <section class="grupo-formulario">
+                <h3> Informações pessoais </h3>
+
+                <input type="file" id="foto-perfil-input" accept="image/*">
+                <img src="assets/foto-adail..jpg" alt="Prévia da foto de perfil" class="preview-foto">
+
+                <label for="nome-completo"> Nome completo </label>
+                <input type="text" id="nome-completo" value=" Adail Edmar">
+
+                <label for="nome-exibicao"> Nome de exibição </label>
+                <input type="text" id="nome-exibicao" value="Adail">
+
+                <label for="idade"> Idade </label>
+                <input type="number" id="idade" min="1" max="120">
+
+                <label for="biografia"> Biografia </label>
+                <textarea id="biografia" maxlength="10000" placeholder="Conte um pouco sobre você...."> </textarea>
+            </section>
+
+            <!-- Interesses e prefericia -->
+            <ssction class="grupo-formulario">
+
+                <h3> interesses e preferencias </h3>
+
+                <p> Selecine os assuntos que mais despertam seu interesse. </p>
+
+                <fieldset class="lista-interesse">
+
+                    <legend> Temas de interesses </legend>
+
+                    <label>
+                        <input type="checkbox" name="interesses" value="Tecnologia">
+                        Tecnologia
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interesses" value="Saude">
+                        Saude
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interesses" value="Educação">
+                        Educacão
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interesses" value="Programaçaõ">
+                        Programação
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interesses" value="Direitos humanos">
+                        Direitos humanos
+                    </label>
+
+                </fieldset>
+
+                <label for="categoria-favorito"> Categoria favorita </label>
+
+                <select id="categoria-favorita">
+                    <option value=""> Selecione uma categoria </option>
+                    <option value="Tecnologia"> Tecnologia </option>
+                    <option value="Saude"> Saude </option>
+                    <option value="Educação"> Educação </option>
+                    <option value="Meio ambiente"> Meio ambiente </option>
+                    <option value="Direitos humanos"> Direitos humanos </option>
+
+                </select>
+
+                </section>
+
+                <!-- Localização do usuário -->
+                <section class="grupo-prformulario">
+
+                    <h3> Localização </h3>
+
+                    <p> Informe sua localização, se desejar. </p>
+
+                    <label for="estado"> Estado </label>
+
+                    <select id="estado">
+                        <option value=""> Selecione seu estado </option>
+                        <option value="AC"> Acre </option>
+                        <option value="AL"> Alagoas </option>
+                        <option value="AP"> Amapá </option>
+                        <option value="AM"> Amazonas </option>
+                        <option value="BA"> Bahia </option>
+                        <option value="CE"> Ceará </option>
+                        <option value="DF"> Distrito Federal </option>
+                        <option value="ES"> Espírito Santo </option>
+                        <option value="GO"> Goiás </option>
+                        <option value="MA"> Maranhão </option>
+                        <option value="MT"> Mato Grosso </option>
+                        <option value="MS"> Mato Grosso do Sul </option>
+                        <option value="MG"> Minas Gerais </option>
+                        <option value="PA"> Pará </option>
+                        <option value="PB"> Paraíba </option>
+                        <option value="PR"> Paraná </option>
+                        <option value="PE"> Pernambuco </option>
+                        <option value="PI"> Piauí </option>
+                        <option value="RJ"> Rio de Janeiro </option>
+                        <option value="RN"> Rio Grande do Norte </option>
+                        <option value="RS"> Rio Grande do Sul </option>
+                        <option value="RO"> Rondônia </option>
+                        <option value="RR"> Roraima </option>
+                        <option value="SC"> Santa Catarina </option>
+                        <option value="SP"> São Paulo </option>
+                        <option value="SE"> Sergipe </option>
+                        <option value="TO"> Tocantins </option>
+                    </select>
+
+                    <label for="cidade"> Cidade </label>
+
+                    <input type="text" id="cidade" placeholder="Digite sua cidade">
+
+                    <small> Essas informações são opcionais e não precisam aparecer publicamente no seu perfil. </small>
+
+                </section>
+
+                <!-- Prefereicias da conta -->
+                <section class="grupo formulario">
+
+                    <h3>Preferencia da conta </h3>
+
+                    <label class="opcao-preferencia">
+                        <input type="checkbox" id="receber-notificacoes">
+                        Receber notificações do NEXO
+                    </label>
+
+                    <label class="opcao-preferencia">
+                        <input type="checkbox" id="receber-novidade">
+                        Receber novidades e atualizações
+                    </label>
+
+                    <label class="opcao-preferencia">
+                        <input type="checkbox" id="perfil-publico">
+                        Permitir que outras pessoas visualizem meu perfil
+                    </label>
+
+                </section>
+
+                <!--Ações do formulario-->
+                <div class="acoes-formulario">
+
+                    <button type="button" class="botao-cancelar">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="botao-salvar">
+                        Salvar alterações
+                    </button>
+                </div>
+
+                </forn>
+
+    </dialog>
+
+    <script src="/javascript/perfil.js"></script>
+
+</body>
+
+</html>
