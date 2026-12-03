@@ -251,6 +251,10 @@ p {
     color: var(--purple-700);
 }
 
+.nav-links .so-celular {
+    display: none;
+}
+
 .nav-actions {
     display: flex;
     align-items: center;
@@ -1678,6 +1682,10 @@ p {
 
     .nav-links a {
         padding: 13px;
+    }
+
+    .nav-links .so-celular {
+        display: block;
     }
 
     .nav-actions .btn-outline {
