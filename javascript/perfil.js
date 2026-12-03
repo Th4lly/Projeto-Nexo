@@ -1,197 +1,117 @@
-/* MENU DE NAVEGAÇÃO */
+const $ = (id) => document.getElementById(id);
+const avisar = (texto) => { $("status").textContent = texto; };
+const form = $("editForm");
 
-const botaoMenu = document.querySelector(".botao-menu");
-const menuMobile = document.querySelector("#menu-mobile");
+function mostrar() {
+  const usuario = Nexo.usuario();
+  aplicarConta();
+  desenharAvatar($("photo"), usuario);
+  $("userName").textContent = usuario.nome;
 
-if (botaoMenu && menuMobile) {
-    botaoMenu.addEventListener("click", () => {
-        const menuEstaAberto =
-            botaoMenu.getAttribute("aria-expanded") === "true";
+  const partes = [];
+  const pronomes = { "ele/dele": "Ele/dele", "ela/dela": "Ela/dela", "elu/delu": "Elu/delu" };
+  if (pronomes[usuario.pronome]) partes.push(pronomes[usuario.pronome]);
+  const { dia, mes, ano } = usuario.nascimento || {};
+  if (dia && mes && ano) {
+    const hoje = new Date();
+    let idade = hoje.getFullYear() - ano;
+    if (hoje.getMonth() + 1 < mes || (hoje.getMonth() + 1 === mes && hoje.getDate() < dia)) idade--;
+    if (idade >= 0) partes.push(`${idade} anos`);
+  }
+  $("userInfo").textContent = partes.join(" - ");
+  $("removePhoto").hidden = !usuario.foto;
 
-        botaoMenu.setAttribute("aria-expanded", String(!menuEstaAberto));
-        menuMobile.hidden = menuEstaAberto;
-    });
+  $("themes").replaceChildren(...(usuario.temas?.length ? usuario.temas : ["Escolha em Editar perfil"]).map(tema => {
+    const pill = document.createElement("span");
+    pill.className = "pill";
+    pill.textContent = tema;
+    return pill;
+  }));
+
+  // Personalização só para quem assina o Nexo+ (a foto é livre)
+  $("customization").disabled = !usuario.plus;
+  $("plusText").textContent = usuario.plus
+    ? "Nexo+ ativo. Escolha a cor e o avatar."
+    : "Assine o Nexo+ para mudar cores e avatar. Colocar foto é gratuito. Assinatura simulada, sem cobrança.";
+  $("plusBtn").textContent = usuario.plus ? "Cancelar Nexo+" : "Assinar Nexo+ (teste)";
+  document.querySelectorAll("[data-tema]").forEach(b =>
+    b.setAttribute("aria-pressed", String(usuario.plus && b.dataset.tema === (usuario.tema || "verde"))));
+  document.querySelectorAll("[data-avatar]").forEach(b =>
+    b.setAttribute("aria-pressed", String(usuario.plus && b.dataset.avatar === (usuario.avatar || ""))));
 }
 
-
-/*  ELEMENTOS DO PERFIL E DO MODAL */
-
-const modalEditarPerfil = document.getElementById("modal-editar-perfil");
-const botaoEditarPerfil = document.querySelector(".botao-editar-perfil");
-const botaoFecharModal = document.querySelector(".botao-fechar-modal");
-const botaoCancelar = document.querySelector(".botao-cancelar");
-
-const formularioEditarPerfil = document.getElementById("form-editar-perfil");
-
-
-/* ELEMENTOS DA FOTO */
-
-const fotoPerfilInput = document.getElementById("foto-perfil-input");
-const previewFoto = document.querySelector(".preview-foto");
-const fotoPerfilAtual = document.querySelector(".foto-perfil");
-
-
-/* ABRIR E FECHAR O MODAL */
-
-if (modalEditarPerfil && botaoEditarPerfil) {
-    botaoEditarPerfil.addEventListener("click", () => {
-
-        if (previewFoto && fotoPerfilAtual && fotoPerfilInput) {
-            previewFoto.src = fotoPerfilAtual.src;
-            fotoPerfilInput.value = "";
-        }
-
-        modalEditarPerfil.showModal();
-    });
-}
-
-if (botaoFecharModal) {
-    botaoFecharModal.addEventListener("click", () => {
-        modalEditarPerfil.close();
-    });
-}
-
-if (botaoCancelar) {
-    botaoCancelar.addEventListener("click", () => {
-        modalEditarPerfil.close();
-    });
-}
-
-
-/* SELECIONAR E VALIDAR A FOTO */
-
-if (fotoPerfilInput && previewFoto) {
-
-    fotoPerfilInput.addEventListener("change", () => {
-
-        const arquivoSelecionado = fotoPerfilInput.files[0];
-
-        if (!arquivoSelecionado) {
-            return;
-        }
-
-        // Verificar se o arquivo é uma imagem
-
-        if (!arquivoSelecionado.type.startsWith("image/")) {
-            alert("Por favor, selecione um arquivo de imagem.");
-            fotoPerfilInput.value = "";
-            return;
-        }
-
-        // Limitar o tamanho a 5 MB
-
-        if (arquivoSelecionado.size > 5 * 1024 * 1024) {
-            alert("A imagem deve ter no máximo 5 MB.");
-            fotoPerfilInput.value = "";
-            return;
-        }
-
-        // Criar a prévia da imagem
-
-        const leitor = new FileReader();
-
-        leitor.onload = (evento) => {
-            previewFoto.src = evento.target.result;
-        };
-
-        leitor.readAsDataURL(arquivoSelecionado);
-    });
-}
-
-
-/* SALVAR ALTERAÇÕES DO PERFIL */
-
-if (formularioEditarPerfil) {
-
-    formularioEditarPerfil.addEventListener("submit", (evento) => {
-
-        evento.preventDefault();
-
-        // Capturar informações pessoais
-
-        const nomeCompleto = document.getElementById("nome-completo").value;
-        const idade = document.getElementById("idade").value;
-        const biografia = document.getElementById("biografia").value;
-
-        // Capturar interesses
-
-        const interessesSelecionados = document.querySelectorAll(
-            'input[name="interesses"]:checked'
-        );
-
-        const interesses = Array.from(interessesSelecionados).map(
-            (interesse) => interesse.value
-        );
-
-        // Capturar categoria favorita
-
-        const categoriaFavorita =
-            document.getElementById("categoria-favorita").value;
-
-        // Capturar localização
-
-        const estado = document.getElementById("estado").value;
-        const cidade = document.getElementById("cidade").value;
-
-
-        // Atualizar nome
-
-        document.getElementById("nome-usuario").textContent = nomeCompleto;
-
-        // Atualizar idade
-
-        document.getElementById("detalhes-usuario").textContent =
-            `Ele/dele - ${idade} anos`;
-
-        // Atualizar biografia
-
-        document.getElementById("biografia-usuario").textContent = biografia;
-
-
-        // Atualizar interesses
-
-        const listaTemas = document.getElementById("lista-temas");
-
-        if (listaTemas) {
-            listaTemas.innerHTML = "";
-
-            interesses.forEach((interesse) => {
-                const novoTema = document.createElement("li");
-                novoTema.textContent = interesse;
-                listaTemas.appendChild(novoTema);
-            });
-        }
-
-
-        // Atualizar categoria
-
-        document.getElementById("categoria-usuario").textContent =
-            categoriaFavorita
-                ? `Categoria favorita: ${categoriaFavorita}`
-                : "";
-
-
-        // Atualizar localização
-
-        document.getElementById("localizacao-usuario").textContent =
-            cidade && estado ? `${cidade} - ${estado}` : "";
-
-
-        // Atualizar foto do perfil
-
-        if (
-            fotoPerfilInput &&
-            fotoPerfilAtual &&
-            previewFoto &&
-            fotoPerfilInput.files.length > 0
-        ) {
-            fotoPerfilAtual.src = previewFoto.src;
-        }
-
-
-        // Fechar modal
-
-        modalEditarPerfil.close();
-
-    });
-}
+$("plusBtn").addEventListener("click", () => {
+  Nexo.atualizar({ plus: !Nexo.usuario().plus });
+  mostrar();
+});
+document.querySelectorAll("[data-tema]").forEach(b => b.addEventListener("click", () => {
+  Nexo.atualizar({ tema: b.dataset.tema });
+  mostrar();
+}));
+document.querySelectorAll("[data-avatar]").forEach(b => b.addEventListener("click", () => {
+  Nexo.atualizar({ avatar: b.dataset.avatar });
+  mostrar();
+  if (Nexo.usuario().foto) avisar("Remova a foto para ver o avatar desenhado.");
+}));
+
+// Foto: recorta em quadrado e reduz, para caber no navegador
+$("photoInput").addEventListener("change", async (e) => {
+  const arquivo = e.target.files[0];
+  e.target.value = "";
+  if (!arquivo) return;
+  try {
+    const imagem = await createImageBitmap(arquivo);
+    const lado = Math.min(imagem.width, imagem.height);
+    const tela = document.createElement("canvas");
+    tela.width = tela.height = 256;
+    tela.getContext("2d").drawImage(imagem,
+      (imagem.width - lado) / 2, (imagem.height - lado) / 2, lado, lado, 0, 0, 256, 256);
+    Nexo.atualizar({ foto: tela.toDataURL("image/jpeg", 0.85) });
+    mostrar();
+    avisar("Foto atualizada.");
+  } catch {
+    avisar("Não foi possível usar essa imagem.");
+  }
+});
+$("removePhoto").addEventListener("click", () => {
+  Nexo.atualizar({ foto: null });
+  mostrar();
+});
+
+$("editBtn").addEventListener("click", () => {
+  const usuario = Nexo.usuario();
+  form.elements.nome.value = usuario.nome;
+  form.elements.pronome.value = usuario.pronome || "nao-informar";
+  form.querySelectorAll('[name="temas"]').forEach(c => { c.checked = usuario.temas?.includes(c.value); });
+  $("editDialog").showModal();
+});
+$("editCancel").addEventListener("click", () => $("editDialog").close());
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  Nexo.atualizar({
+    nome: form.elements.nome.value.trim() || Nexo.usuario().nome,
+    pronome: form.elements.pronome.value,
+    temas: [...form.querySelectorAll('[name="temas"]:checked')].map(c => c.value)
+  });
+  $("editDialog").close();
+  mostrar();
+});
+
+["texto", "contraste", "voz"].forEach(nome => {
+  $(nome).checked = Acessibilidade.ligado(nome);
+  $(nome).addEventListener("change", () => Acessibilidade.definir(nome, $(nome).checked));
+});
+$("notifyBtn").addEventListener("click", () => avisar("Notificações: em breve."));
+$("privacyBtn").addEventListener("click", () =>
+  alert("Nesta versão de testes, seus dados e sua foto ficam só neste navegador. Senha e CPF não são salvos."));
+$("logoutBtn").addEventListener("click", () => {
+  Nexo.sair();
+  location.href = "login.html";
+});
+$("deleteBtn").addEventListener("click", () => {
+  if (!confirm("Excluir sua conta deste navegador?")) return;
+  Nexo.excluir();
+  location.href = "cadastro.html";
+});
+
+mostrar();
