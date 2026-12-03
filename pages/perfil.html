@@ -5,355 +5,231 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2e5034">
-  <meta name="description"
-    content="Nexo: um espaço leve e confiável para jovens aprenderem sobre autocuidado, higiene pessoal, saúde mental e saúde sexual.">
-
-  <title>Nexo | Home</title>
-
+  <title>Nexo | Meu perfil</title>
   <link rel="icon" type="image/png" href="../img/favicon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="../css/profissionais.css">
+  <link rel="stylesheet" href="../css/perfil.css">
 </head>
 
 <body>
+  <div class="app">
 
-  <!-- ========== CABEÇALHO ========== -->
-  <header class="header" id="header">
-    <div class="container nav">
-
-      <a class="brand" href="04-index.html" aria-label="Nexo - início">
-        <span class="brand-mark">
-          <img src="../img/projeto nexo img.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
+    <aside class="sidebar">
+      <a href="../index.html" class="brand">
+        <span>Nexo</span>
+        <span class="brand-leaf" aria-hidden="true">
+          <img class="logo" src="../img/projeto nexo img.jpeg" alt="Logo do Nexo">
         </span>
-        Nexo
       </a>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false"
-        aria-controls="navLinks">☰</button>
+      <p class="sidebar-title">Menu</p>
 
-      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
-        <a href="#sobre">Sobre</a>
-        <a href="#temas">Temas</a>
-        <a href="#conteudos">Assuntos</a>
-        <a href="#servicos">Como ajudamos</a>
-      </nav>
+      <nav class="sidebar-nav" aria-label="Menu principal">
 
-      <div class="nav-actions">
-        <a class="btn btn-outline" href="login.html">Entrar</a>
-        <a class="btn btn-primary" href="cadastro.html">Criar conta <span aria-hidden="true">↗</span></a>
-      </div>
-
-    </div>
-  </header>
-
-  <main>
-
-    <!-- ========== HERO ========== -->
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-
-        <div class="hero-copy">
-          <span class="eyebrow">Olá, meu bem!</span>
-          <h1>Se cuidar é um ato de <span>liberdade.</span></h1>
-          <p>Informação confiável, sem tabu e sem julgamentos. Aprenda sobre higiene pessoal, saúde sexual e bem-estar
-            no seu ritmo.</p>
-
-          <form class="search" id="searchForm" action="05-biblioteca.html" role="search">
-            <label for="barraPesquisa" class="visually-hidden">Buscar por conteúdos</label>
-            <input type="search" id="barraPesquisa" name="barraPesquisa" placeholder="O que está buscando?"
-              autocomplete="off">
-            <button type="submit" aria-label="Pesquisar">
-              <img src="../img/lupa-pesquisa.png" alt="">
-            </button>
-          </form>
-          <p class="search-hint" id="searchHint" role="status"></p>
-
-          <div class="hero-buttons">
-            <a class="btn btn-primary" href="#conteudos">Quero aprender <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#sobre">Conheça o projeto</a>
-          </div>
-
-          <div class="trust-note"><span aria-hidden="true">✳</span> Informação clara para escolhas mais conscientes.
-          </div>
-        </div>
-
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-orbit"></div>
-          <div class="floating one"><span>🌱</span> Autocuidado sem pressão</div>
-          <div class="art-card">
-            <div class="art-top"><strong>Seu cuidado, seu ritmo</strong><span class="art-icon">💜</span></div>
-            <div class="progress-label"><span>Conhecimento em construção</span><span>72%</span></div>
-            <div class="progress"><span></span></div>
-            <div class="art-tip"><span>💡</span>
-              <div><b>Dica do dia</b><small>Pequenos hábitos podem fazer uma grande diferença na sua saúde.</small></div>
-            </div>
-          </div>
-          <div class="floating two"><span>💚</span> Aqui não existe pergunta boba</div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ========== DESTAQUES (CARROSSEL) ========== -->
-    <section class="highlights" aria-label="Destaques" aria-roledescription="carrossel">
-      <div class="container">
-
-        <div class="carousel" id="carousel" tabindex="0">
-          <div class="banner">
-            <a href="05-biblioteca.html">
-              <img src="../img/Coleção de Autocuidado em Feltro.png" alt="Coleção de autocuidado em feltro">
-            </a>
-          </div>
-          <div class="banner">
-            <a href="05-biblioteca.html">
-              <img src="../img/Kit Colorido de Saúde Sexual no Brasil.png" alt="Kit colorido de saúde sexual">
-            </a>
-          </div>
-          <div class="banner">
-            <a href="08-profissionais.html">
-              <img src="../img/Pins de Ansiedade e Apoio Emocional.png" alt="Pins de ansiedade e apoio emocional">
-            </a>
-          </div>
-        </div>
-
-        <div class="carousel-dots" id="carouselDots">
-          <button type="button" aria-label="Mostrar destaque 1" aria-current="true"></button>
-          <button type="button" aria-label="Mostrar destaque 2"></button>
-          <button type="button" aria-label="Mostrar destaque 3"></button>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ========== RECOMENDADO PARA VOCÊ ========== -->
-    <section class="section recommended" id="recomendado">
-      <div class="container">
-        <h2 class="section-title">Recomendado para você</h2>
-        <div class="reco-grid">
-          <a href="05-biblioteca.html" class="reco-card">
-            <img src="../img/caixa.png" alt="Conteúdo recomendado 1">
-          </a>
-          <a href="05-biblioteca.html" class="reco-card">
-            <img src="../img/caixa.png" alt="Conteúdo recomendado 2">
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== SOBRE ========== -->
-    <section class="section about" id="sobre">
-      <div class="container about-grid">
-
-        <div class="about-visual">
-          <div class="about-emoji" aria-hidden="true">🪥</div>
-          <div class="about-sticker">Conhecimento é cuidado!</div>
-        </div>
-
-        <div class="about-copy">
-          <span class="eyebrow">Por que existimos?</span>
-          <h2>Saúde se aprende. Cuidado se constrói.</h2>
-          <p>A adolescência e o início da vida adulta trazem muitas dúvidas — e nem sempre é fácil encontrar respostas
-            seguras. O Nexo nasceu para tornar esse aprendizado mais simples, acolhedor e acessível.</p>
-
-          <div class="feature-list">
-            <div class="feature">
-              <span class="feature-icon" aria-hidden="true">🔎</span>
-              <div>
-                <h3>Informação sem tabu</h3>
-                <p>Conteúdos diretos, com linguagem simples e respeito às diferenças.</p>
-              </div>
-            </div>
-            <div class="feature">
-              <span class="feature-icon" aria-hidden="true">🧼</span>
-              <div>
-                <h3>Hábitos para o dia a dia</h3>
-                <p>Dicas práticas de higiene, prevenção e bem-estar.</p>
-              </div>
-            </div>
-            <div class="feature">
-              <span class="feature-icon" aria-hidden="true">🤝</span>
-              <div>
-                <h3>Autonomia com responsabilidade</h3>
-                <p>Aprenda a reconhecer informações confiáveis e quando buscar atendimento.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ========== EXPLORE OS TEMAS ========== -->
-    <section class="section themes" id="temas">
-      <div class="container">
-        <h2 class="section-title">Explore os temas</h2>
-        <div class="theme-grid">
-          <a href="05-biblioteca.html" class="theme-card">
-            <img src="../img/caixa bem-estar (2).png" alt="Tema: bem-estar">
-          </a>
-          <a href="05-biblioteca.html" class="theme-card">
-            <img src="../img/caixa autocuidado.png" alt="Tema: autocuidado">
-          </a>
-          <a href="07-doacoes.html" class="theme-card">
-            <img src="../img/caixa comunidade.png" alt="Tema: comunidade">
-          </a>
-          <a href="#" class="theme-card">
-            <img src="../img/caixa eventos (2).png" alt="Tema: eventos">
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== ASSUNTOS ========== -->
-    <section class="section topics" id="conteudos">
-      <div class="container">
-        <div class="center-heading">
-          <span class="eyebrow">Explore e descubra</span>
-          <h2>Assuntos importantes, explicados de boa.</h2>
-          <p>Comece por onde fizer mais sentido para você. Aprender sobre saúde também é uma forma de se conhecer.</p>
-        </div>
-
-        <div class="topic-grid">
-          <article class="topic-card">
-            <div class="topic-icon" aria-hidden="true">🧴</div>
-            <h3>Higiene pessoal</h3>
-            <p>Cuidados com o corpo, pele, cabelo, boca e higiene íntima de forma segura.</p>
-            <a class="topic-link" href="05-biblioteca.html">Explorar conteúdo <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="topic-card">
-            <div class="topic-icon" aria-hidden="true">🛡️</div>
-            <h3>IST e prevenção</h3>
-            <p>Entenda o que são as infecções sexualmente transmissíveis, formas de prevenção, testagem e tratamento.
-            </p>
-            <a class="topic-link" href="05-biblioteca.html">Explorar conteúdo <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="topic-card">
-            <div class="topic-icon" aria-hidden="true">🧠</div>
-            <h3>Saúde emocional</h3>
-            <p>Reconheça emoções, respeite seus limites e conheça caminhos para pedir apoio.</p>
-            <a class="topic-link" href="05-biblioteca.html">Explorar conteúdo <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="topic-card">
-            <div class="topic-icon" aria-hidden="true">💬</div>
-            <h3>Relacionamentos</h3>
-            <p>Converse sobre respeito, consentimento, comunicação e relações saudáveis.</p>
-            <a class="topic-link" href="05-biblioteca.html">Explorar conteúdo <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="topic-card">
-            <div class="topic-icon" aria-hidden="true">🩺</div>
-            <h3>Prevenção e saúde</h3>
-            <p>Saiba mais sobre vacinação, consultas de rotina, exames e serviços de saúde.</p>
-            <a class="topic-link" href="05-biblioteca.html">Explorar conteúdo <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="topic-card">
-            <div class="topic-icon" aria-hidden="true">🌿</div>
-            <h3>Corpo e mudanças</h3>
-            <p>Conheça as transformações do corpo e aprenda a lidar com elas sem comparação.</p>
-            <a class="topic-link" href="05-biblioteca.html">Explorar conteúdo <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== COMO AJUDAMOS ========== -->
-    <section class="section" id="servicos">
-      <div class="container">
-        <div class="center-heading">
-          <span class="eyebrow">Um caminho no seu ritmo</span>
-          <h2>Aprenda do seu jeito.</h2>
-          <p>Escolha como quer explorar a plataforma. O cuidado e a informação básica devem ser acessíveis a todo mundo.
-          </p>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card">
-            <h3>Biblioteca</h3>
-            <p>Para aprender com artigos curtos e fáceis de entender.</p>
-            <div class="service-price">Grátis</div>
-            <ul class="service-features">
-              <li>Saúde mental e bem-estar</li>
-              <li>Higiene e autocuidado</li>
-              <li>Saúde sexual</li>
-            </ul>
-            <a class="btn btn-outline" href="05-biblioteca.html">Ir para a biblioteca</a>
-          </article>
-
-          <article class="service-card featured">
-            <span class="service-tag">Atendimento gratuito</span>
-            <h3>Profissionais</h3>
-            <p>Para conversar com quem entende e receber um cuidado humanizado.</p>
-            <div class="service-price">Grátis</div>
-            <ul class="service-features">
-              <li>Ginecologia</li>
-              <li>Psicologia</li>
-              <li>Urologia</li>
-            </ul>
-            <a class="btn btn-primary" href="08-profissionais.html">Agendar consulta</a>
-          </article>
-
-          <article class="service-card">
-            <h3>Doações</h3>
-            <p>Para apoiar campanhas e ajudar outros jovens.</p>
-            <div class="service-price">Participe</div>
-            <ul class="service-features">
-              <li>Kits de higiene para adolescentes</li>
-              <li>Doação de cestas básicas</li>
-              <li>Bazar beneficente</li>
-            </ul>
-            <a class="btn btn-outline" href="07-doacoes.html">Quero ajudar</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== CHAMADA FINAL ========== -->
-    <section class="cta-section" id="acesso">
-      <div class="container">
-        <div class="cta-box">
-          <div class="cta-copy">
-            <h2>Curiosidade é o primeiro passo. Bora cuidar de você?</h2>
-            <p>Crie sua conta para acompanhar conteúdos, salvar dicas e continuar aprendendo no seu tempo.</p>
-          </div>
-          <a class="btn" href="cadastro.html">Criar minha conta <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ========== RODAPÉ ========== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <a class="brand" href="#inicio">
-          <span class="brand-mark">
-            <img src="../img/projeto nexo img.jpeg" alt="">
+        <a href="../index.html" class="nav-item">
+          <span class="nav-icon">
+            <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
+                fill="#202023" />
+            </svg>
           </span>
-          Nexo
+          <span>Home</span>
         </a>
-        <div class="footer-links">
-          <a href="05-biblioteca.html">Biblioteca</a>
-          <a href="08-profissionais.html">Profissionais</a>
-          <a href="07-doacoes.html">Doações</a>
-          <a href="09-perfil.html">Perfil</a>
-          <a href="login.html">Login</a>
+
+        <a href="biblioteca.html" class="nav-item">
+          <span class="nav-icon">
+            <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
+                fill="#202023" />
+            </svg>
+          </span>
+          <span>Biblioteca</span>
+        </a>
+
+        <a href="profissionais.html" class="nav-item">
+          <span class="nav-icon">
+            <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
+                fill="#202023" />
+            </svg>
+          </span>
+          <span>Profissionais</span>
+        </a>
+
+        <a href="doacoes.html" class="nav-item">
+          <span class="nav-icon">
+            <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39a5.974 5.974 0 0 0 0 0l8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
+                fill="#202023" />
+            </svg>
+          </span>
+          <span>Doações</span>
+        </a>
+
+      </nav>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="desktop-header">
+        <a href="../index.html" class="brand">
+          <span>Nexo</span>
+          <span class="brand-leaf" aria-hidden="true">
+            <img class="logo" src="../img/projeto nexo img.jpeg" alt="Logo do Nexo">
+          </span>
+        </a>
+
+        <button class="profile-avatar" aria-label="Perfil">
+          G
+        </button>
+      </header>
+
+      <section class="professionals-page">
+
+        <header class="mobile-header">
+          <a href="../index.html" class="back-button" aria-label="Voltar">←</a>
+          <h1>Meu perfil</h1>
+          <button class="profile-avatar" aria-label="Perfil"></button>
+        </header>
+
+        <div class="page-heading"><h1>Meu perfil</h1></div>
+
+        <div class="profile-grid">
+
+          <section class="box profile-hero">
+            <div class="photo" id="photo"></div>
+            <h2 id="userName"></h2>
+            <p id="userInfo"></p>
+            <label class="outline-button">Adicionar foto<input type="file" id="photoInput" accept="image/*" class="visually-hidden"></label>
+            <button type="button" class="link-button" id="removePhoto">Remover foto</button>
+            <button type="button" class="link-button" id="editBtn">Editar perfil</button>
+          </section>
+
+          <section class="box">
+            <h2>Meus temas</h2>
+            <div class="pills" id="themes"></div>
+          </section>
+
+          <section class="box wide">
+            <h2>Personalização · Nexo+</h2>
+            <p id="plusText"></p>
+            <fieldset id="customization">
+              <legend>Cor</legend>
+              <div class="choices"><button type="button" class="choice" data-tema="verde">Verde</button><button type="button" class="choice" data-tema="lavanda">Lavanda</button><button type="button" class="choice" data-tema="pessego">Pêssego</button><button type="button" class="choice" data-tema="ceu">Céu</button></div>
+              <p class="label">Avatar desenhado (aparece quando não há foto)</p>
+              <div class="choices"><button type="button" class="choice" data-avatar="">Nenhum</button><button type="button" class="choice" data-avatar="silhueta">Silhueta</button><button type="button" class="choice" data-avatar="estrela">Estrela</button><button type="button" class="choice" data-avatar="onda">Onda</button></div>
+            </fieldset>
+            <button type="button" class="main-button" id="plusBtn"></button>
+          </section>
+
+          <section class="box wide">
+            <h2>Acessibilidade · gratuita</h2>
+            <label class="row"><span>Texto maior<small>Amplia as telas</small></span><span class="switch"><input type="checkbox" role="switch" id="texto"><span class="slider"></span></span></label>
+            <label class="row"><span>Alto contraste<small>Textos e bordas mais fortes</small></span><span class="switch"><input type="checkbox" role="switch" id="contraste"><span class="slider"></span></span></label>
+            <label class="row"><span>Leitura em voz alta<small>Mostra o botão Ouvir página</small></span><span class="switch"><input type="checkbox" role="switch" id="voz"><span class="slider"></span></span></label>
+            <p>Libras: use o botão azul do VLibras, no canto da tela.</p>
+          </section>
+
+          <section class="box wide">
+            <h2>Conta</h2>
+            <button type="button" class="row" id="notifyBtn"><span>Notificações</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.700 21a2 2 0 0 1-3.400 0"/></svg></button>
+            <button type="button" class="row" id="privacyBtn"><span>Privacidade</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></button>
+            <button type="button" class="row" id="logoutBtn"><span>Sair da conta</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button>
+            <button type="button" class="row" id="deleteBtn"><span>Excluir minha conta</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>
+          </section>
+
         </div>
-        <p>© 2026 Nexo.</p>
-      </div>
-      <p class="disclaimer">Conteúdo educativo: não substitui consulta, diagnóstico ou orientação de profissionais de
-        saúde. Em caso de dúvida sobre IST, prevenção ou sintomas, procure uma unidade de saúde ou serviço
-        especializado. No Brasil, o SUS oferece testagem, prevenção e tratamento.</p>
-    </div>
-  </footer>
+        <p class="status" id="status" role="status"></p>
+      </section>
+    </main>
+  </div>
 
-  <script src="../javascript/index.js"></script>
+  <nav class="mobile-navigation" aria-label="Navegação inferior">
 
+    <a href="../index.html">
+      <span>
+        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
+            fill="#202023" />
+        </svg>
+      </span>
+      Início
+    </a>
+
+    <a href="biblioteca.html">
+      <span>
+        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
+            fill="#202023" />
+        </svg>
+      </span>
+      Biblioteca
+    </a>
+
+    <a href="doacoes.html">
+      <span>
+        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39 8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
+            fill="#202023" />
+        </svg>
+      </span>
+      Doações
+    </a>
+
+    <a href="profissionais.html">
+      <span>
+        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
+            fill="#202023" />
+        </svg>
+      </span>
+      Profissionais
+    </a>
+
+    <a  href="perfil.html" class="selected" aria-current="page">
+      <span>
+        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M6.5 7.5c0 3.035 2.465 5.5 5.5 5.5s5.5-2.465 5.5-5.5S15.035 2 12 2a5.503 5.503 0 0 0-5.5 5.5Zm1.5 0c0-2.205 1.795-4 4-4s4 1.795 4 4-1.795 4-4 4-4-1.795-4-4Zm10.57 10.91 1.015 3.785 1.45-.39-1.015-3.785a4.762 4.762 0 0 0-4.59-3.52H8.57a4.752 4.752 0 0 0-4.59 3.52l-1.015 3.785 1.45.39 1.015-3.785A3.253 3.253 0 0 1 8.57 16h6.86c1.47 0 2.76.99 3.14 2.41Z"
+            fill="#202023" />
+        </svg>
+      </span>
+      Perfil
+    </a>
+
+  </nav>
+
+  <dialog class="edit-dialog" id="editDialog" aria-labelledby="editTitle">
+    <form id="editForm">
+      <h2 id="editTitle">Editar perfil</h2>
+      <label>Nome <input name="nome" maxlength="60"></label>
+      <label>Pronome
+        <select name="pronome">
+          <option value="nao-informar">Prefiro não informar</option>
+          <option value="ela/dela">Ela/dela</option>
+          <option value="ele/dele">Ele/dele</option>
+          <option value="elu/delu">Elu/delu</option>
+        </select>
+      </label>
+      <fieldset><legend>Meus temas</legend><label><input type="checkbox" name="temas" value="Saúde Mental"> Saúde Mental</label><label><input type="checkbox" name="temas" value="Identidade"> Identidade</label><label><input type="checkbox" name="temas" value="Higiene"> Higiene</label><label><input type="checkbox" name="temas" value="Bem-estar"> Bem-estar</label><label><input type="checkbox" name="temas" value="Saúde Sexual"> Saúde Sexual</label></fieldset>
+      <button type="submit" class="main-button">Salvar</button>
+      <button type="button" class="link-button" id="editCancel">Cancelar</button>
+    </form>
+  </dialog>
+
+  <script src="../javascript/conta.js"></script>
+  <script>if (!Nexo.usuario()) Nexo.entrar();</script>
+  <script src="../javascript/conta-ui.js"></script>
+  <script src="../javascript/acessibilidade.js"></script>
+  <script src="../javascript/perfil.js"></script>
 </body>
 
 </html>
