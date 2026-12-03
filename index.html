@@ -1,34 +1,600 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tela de início do projeto Nexo">
+    <meta name="theme-color" content="#2c732c">
+    <meta name="description"
+        content="Nexo: um espaço leve e confiável para jovens aprenderem sobre autocuidado, higiene pessoal, saúde mental e saúde sexual.">
 
-    <title>Nexo | Início</title>
-    <link rel="stylesheet" href="css/inicio.css">
+    <title>Nexo | Home</title>
+
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/index.css">
 </head>
-<body>
-    <div class="cartao-inicial">
-        <header class="cabecalho">
-            <img
-    class="logo"
-    src="img/projeto nexo img.jpeg"
-    alt="Logo do Nexo: flor de lótus rosa e folhas verdes"
->
-            <h1>Nexo</h1>
-        </header>
 
-        <main class="conteudo">
-            <div class="descricao">
-                <p>Conhecimento que conecta</p>
-                <p>Saúde que transforma</p>
+<body>
+
+    <!-- ========== CABEÇALHO ========== -->
+    <header class="header" id="header">
+        <div class="container nav">
+
+            <a class="brand" href="/index.html" aria-label="Nexo - início">
+                <span class="brand-mark">
+                    <img src="../img/logo.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
+                </span>
+                Nexo
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false"
+                aria-controls="navLinks">☰</button>
+
+            <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+                <a href="#sobre">Sobre</a>
+                <a href="#temas">Temas</a>
+                <a href="#conteudos">Assuntos</a>
+                <a href="#profissionais">Profissionais</a>
+                <a href="#doacoes">Doações</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="btn btn-outline" href="/pages/login.html">Entrar</a>
+                <a class="btn btn-primary" href="/pages/cadastro.html">Criar conta <span aria-hidden="true">↗</span></a>
             </div>
 
-            <a class="botao-jornada" href="html/03-login.html">
-                Iniciar jornada
-            </a>
-        </main>
-    </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ========== HERO ========== -->
+        <section class="hero" id="inicio">
+            <div class="container hero-grid">
+
+                <div class="hero-copy">
+                    <span class="eyebrow">Olá, meu bem!</span>
+                    <h1>Se cuidar é um ato de <span>liberdade.</span></h1>
+                    <p>Informação confiável, sem tabu e sem julgamentos. Aprenda sobre higiene pessoal, saúde sexual e
+                        bem-estar
+                        no seu ritmo.</p>
+
+                    <form class="search" id="searchForm" action="/pages/biblioteca.html" role="search">
+                        <label for="barraPesquisa" class="visually-hidden">Buscar por conteúdos</label>
+                        <input type="search" id="barraPesquisa" name="barraPesquisa" placeholder="O que está buscando?"
+                            autocomplete="off">
+                        <button type="submit" aria-label="Pesquisar">
+                            <img src="../img/lupa-pesquisa.png" alt="">
+                        </button>
+                    </form>
+                    <p class="search-hint" id="searchHint" role="status"></p>
+
+                    <div class="hero-buttons">
+                        <a class="btn btn-primary" href="#conteudos">Quero aprender <span
+                                aria-hidden="true">→</span></a>
+                        <a class="btn btn-outline" href="#sobre">Conheça o projeto</a>
+                    </div>
+
+                    <div class="trust-note"><span aria-hidden="true">✳</span> Informação clara para escolhas mais
+                        conscientes.
+                    </div>
+                </div>
+
+                <div class="hero-art" aria-hidden="true">
+                    <div class="art-orbit"></div>
+                    <div class="floating one"><span>🌱</span> Autocuidado sem pressão</div>
+                    <div class="art-card">
+                        <div class="art-top"><strong>Seu cuidado, seu ritmo</strong><span class="art-icon">💜</span>
+                        </div>
+                        <div class="progress-label"><span>Conhecimento em construção</span><span>72%</span></div>
+                        <div class="progress"><span></span></div>
+                        <div class="art-tip"><span>💡</span>
+                            <div><b>Dica do dia</b><small>Pequenos hábitos podem fazer uma grande diferença na sua
+                                    saúde.</small></div>
+                        </div>
+                    </div>
+                    <div class="floating two"><span>💚</span> Aqui não existe pergunta boba</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== DESTAQUES (CARROSSEL) ========== -->
+        <section class="highlights" aria-label="Destaques" aria-roledescription="carrossel">
+            <div class="container">
+
+                <div class="carousel" id="carousel" tabindex="0">
+                    <div class="banner">
+                        <a href="/pages/biblioteca.html">
+                            <img src="../img/Coleção de Autocuidado em Feltro.png"
+                                alt="Coleção de autocuidado em feltro">
+                        </a>
+                    </div>
+                    <div class="banner">
+                        <a href="/pages/biblioteca.html">
+                            <img src="../img/Kit Colorido de Saúde Sexual no Brasil.png"
+                                alt="Kit colorido de saúde sexual">
+                        </a>
+                    </div>
+                    <div class="banner">
+                        <a href="/pages/profissionais.html">
+                            <img src="../img/Pins de Ansiedade e Apoio Emocional.png"
+                                alt="Pins de ansiedade e apoio emocional">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="carousel-dots" id="carouselDots">
+                    <button type="button" aria-label="Mostrar destaque 1" aria-current="true"></button>
+                    <button type="button" aria-label="Mostrar destaque 2"></button>
+                    <button type="button" aria-label="Mostrar destaque 3"></button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== RECOMENDADO PARA VOCÊ ========== -->
+        <section class="section recommended" id="recomendado">
+            <div class="container">
+                <h2 class="section-title">Recomendado para você</h2>
+                <div class="reco-grid">
+                    <a href="/pages/biblioteca.html" class="reco-card">
+                        <img src="../img/caixa.png" alt="Conteúdo recomendado 1">
+                    </a>
+                    <a href="/pages/biblioteca.html" class="reco-card">
+                        <img src="../img/caixa.png" alt="Conteúdo recomendado 2">
+                    </a>
+                    <a href="/pages/biblioteca.html" class="reco-card">
+                        <img src="../img/caixa.png" alt="Conteúdo recomendado 1">
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SOBRE ========== -->
+        <section class="section about" id="sobre">
+            <div class="container about-grid">
+
+                <div class="about-visual">
+                    <div class="about-emoji">
+                        <img src="../img/logo.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
+                    </div>
+                    <div class="about-sticker">Conhecimento é cuidado!</div>
+                </div>
+
+                <div class="about-copy">
+                    <span class="eyebrow">Por que existimos?</span>
+                    <h2>Saúde se aprende. Cuidado se constrói.</h2>
+                    <p>A adolescência e o início da vida adulta trazem muitas dúvidas — e nem sempre é fácil encontrar
+                        respostas
+                        seguras. O Nexo nasceu para tornar esse aprendizado mais simples, acolhedor e acessível.</p>
+
+                    <div class="feature-list">
+                        <div class="feature">
+                            <span class="feature-icon" aria-hidden="true">🔎</span>
+                            <div>
+                                <h3>Informação sem tabu</h3>
+                                <p>Conteúdos diretos, com linguagem simples e respeito às diferenças.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon" aria-hidden="true">🧼</span>
+                            <div>
+                                <h3>Hábitos para o dia a dia</h3>
+                                <p>Dicas práticas de higiene, prevenção e bem-estar.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon" aria-hidden="true">🤝</span>
+                            <div>
+                                <h3>Autonomia com responsabilidade</h3>
+                                <p>Aprenda a reconhecer informações confiáveis e quando buscar atendimento.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== EXPLORE OS TEMAS ========== -->
+        <section class="section themes" id="temas">
+            <div class="container">
+                <h2 class="section-title">Explore os temas</h2>
+                <div class="theme-grid">
+                    <a href="/pages/biblioteca.html" class="theme-card">
+                        <img src="../img/caixa bem-estar (2).png" alt="Tema: bem-estar">
+                    </a>
+                    <a href="/pages/biblioteca.html" class="theme-card">
+                        <img src="../img/caixa autocuidado.png" alt="Tema: autocuidado">
+                    </a>
+                    <a href="/pages/doacoes.html" class="theme-card">
+                        <img src="../img/caixa comunidade.png" alt="Tema: comunidade">
+                    </a>
+                    <a href="#nexo-agenda" class="theme-card">
+                        <img src="../img/caixa eventos (2).png" alt="Tema: agenda de eventos">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ASSUNTOS ========== -->
+        <section class="section topics" id="conteudos">
+            <div class="container">
+                <div class="center-heading">
+                    <span class="eyebrow">Explore e descubra</span>
+                    <h2>Assuntos importantes, explicados de boa.</h2>
+                    <p>Comece por onde fizer mais sentido para você. Aprender sobre saúde também é uma forma de se
+                        conhecer.</p>
+                </div>
+
+                <div class="topic-grid">
+                    <article class="topic-card">
+                        <div class="topic-icon" aria-hidden="true">🧴</div>
+                        <h3>Higiene pessoal</h3>
+                        <p>Cuidados com o corpo, pele, cabelo, boca e higiene íntima de forma segura.</p>
+                        <a class="topic-link" href="/pages/biblioteca.html">Explorar conteúdo <span
+                                aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="topic-card">
+                        <div class="topic-icon" aria-hidden="true">🛡️</div>
+                        <h3>IST e prevenção</h3>
+                        <p>Entenda o que são as infecções sexualmente transmissíveis, formas de prevenção, testagem e
+                            tratamento.
+                        </p>
+                        <a class="topic-link" href="/pages/biblioteca.html">Explorar conteúdo <span
+                                aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="topic-card">
+                        <div class="topic-icon" aria-hidden="true">🧠</div>
+                        <h3>Saúde emocional</h3>
+                        <p>Reconheça emoções, respeite seus limites e conheça caminhos para pedir apoio.</p>
+                        <a class="topic-link" href="/pages/biblioteca.html">Explorar conteúdo <span
+                                aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="topic-card">
+                        <div class="topic-icon" aria-hidden="true">💬</div>
+                        <h3>Relacionamentos</h3>
+                        <p>Converse sobre respeito, consentimento, comunicação e relações saudáveis.</p>
+                        <a class="topic-link" href="/pages/biblioteca.html">Explorar conteúdo <span
+                                aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="topic-card">
+                        <div class="topic-icon" aria-hidden="true">🩺</div>
+                        <h3>Prevenção e saúde</h3>
+                        <p>Saiba mais sobre vacinação, consultas de rotina, exames e serviços de saúde.</p>
+                        <a class="topic-link" href="/pages/biblioteca.html">Explorar conteúdo <span
+                                aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="topic-card">
+                        <div class="topic-icon" aria-hidden="true">🌿</div>
+                        <h3>Corpo e mudanças</h3>
+                        <p>Conheça as transformações do corpo e aprenda a lidar com elas sem comparação.</p>
+                        <a class="topic-link" href="/pages/biblioteca.html">Explorar conteúdo <span
+                                aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PROFISSIONAIS ========== -->
+        <section class="section professionals" id="profissionais">
+            <div class="container">
+
+                <div class="center-heading">
+                    <span class="eyebrow">Atendimento gratuito</span>
+                    <h2>Encontre o atendimento humanizado que você merece, <span>sem custos.</span></h2>
+                </div>
+
+                <div class="pro-grid">
+                    <article class="pro-card">
+                        <div class="pro-info">
+                            <span class="pro-avatar" data-initials="HS">
+                                <img src="../img/profissionais/helena.png" alt="Dra. Helena Souza">
+                            </span>
+                            <div>
+                                <h3>Dra. Helena Souza</h3>
+                                <p>Ginecologia · atendimento gratuito</p>
+                            </div>
+                        </div>
+
+                        <p class="schedule-label">Próximos horários</p>
+                        <div class="schedule-options" role="group" aria-label="Horários de Dra. Helena Souza">
+                            <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
+                        </div>
+
+                        <button type="button" class="appointment-button" data-professional="Dra. Helena Souza"
+                            data-specialty="Ginecologia">Agendar consulta</button>
+                        <p class="pro-feedback" role="status"></p>
+                    </article>
+
+                    <article class="pro-card">
+                        <div class="pro-info">
+                            <span class="pro-avatar" data-initials="LA">
+                                <img src="../img/profissionais/lucas.png" alt="Dr. Lucas Almeida">
+                            </span>
+                            <div>
+                                <h3>Dr. Lucas Almeida</h3>
+                                <p>Psicologia · atendimento gratuito</p>
+                            </div>
+                        </div>
+
+                        <p class="schedule-label">Próximos horários</p>
+                        <div class="schedule-options" role="group" aria-label="Horários de Dr. Lucas Almeida">
+                            <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
+                        </div>
+
+                        <button type="button" class="appointment-button" data-professional="Dr. Lucas Almeida"
+                            data-specialty="Psicologia">Agendar consulta</button>
+                        <p class="pro-feedback" role="status"></p>
+                    </article>
+
+                    <article class="pro-card">
+                        <div class="pro-info">
+                            <span class="pro-avatar" data-initials="CS">
+                                <img src="../img/profissionais/carlos.png" alt="Dr. Carlos Silva">
+                            </span>
+                            <div>
+                                <h3>Dr. Carlos Silva</h3>
+                                <p>Urologia · atendimento gratuito</p>
+                            </div>
+                        </div>
+
+                        <p class="schedule-label">Próximos horários</p>
+                        <div class="schedule-options" role="group" aria-label="Horários de Dr. Carlos Silva">
+                            <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
+                        </div>
+
+                        <button type="button" class="appointment-button" data-professional="Dr. Carlos Silva"
+                            data-specialty="Urologia">Agendar consulta</button>
+                        <p class="pro-feedback" role="status"></p>
+                    </article>
+                </div>
+
+                <div class="pro-more">
+                    <a class="btn btn-outline" href="/pages/profissionais.html">Ver todos os profissionais <span
+                            aria-hidden="true">→</span></a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== DOAÇÕES ========== -->
+        <section class="section donations" id="doacoes">
+            <div class="container">
+
+                <div class="center-heading">
+                    <h2>Sua <span>generosidade</span> pode fazer a diferença!</h2>
+                </div>
+
+                <div class="campaign-grid">
+
+                    <article class="campaign-card" data-meta="5000" data-arrecadado="3100">
+                        <h3>Kits de higiene para adolescentes</h3>
+                        <p>Arrecadação de absorventes e itens de cuidado para jovens da rede pública.</p>
+
+                        <div class="progress-bar" role="progressbar" aria-label="Progresso da campanha">
+                            <div class="progress-fill"></div>
+                        </div>
+
+                        <div class="campaign-footer">
+                            <span class="campaign-value"></span>
+                            <span class="campaign-percent"></span>
+                        </div>
+
+                        <a class="btn btn-donate" href="/pages/doacoes.html">Quero ajudar</a>
+                    </article>
+
+                    <article class="campaign-card" data-meta="8000" data-arrecadado="200">
+                        <h3>Doação de Cestas Básicas</h3>
+                        <p>Contribua para levar alimentos essenciais às famílias que precisam de apoio.</p>
+
+                        <div class="progress-bar" role="progressbar" aria-label="Progresso da campanha">
+                            <div class="progress-fill"></div>
+                        </div>
+
+                        <div class="campaign-footer">
+                            <span class="campaign-value"></span>
+                            <span class="campaign-percent"></span>
+                        </div>
+
+                        <a class="btn btn-donate" href="/pages/doacoes.html">Quero ajudar</a>
+                    </article>
+
+                    <article class="campaign-card" data-meta="6200" data-arrecadado="1500">
+                        <h3>Bazar Beneficente</h3>
+                        <p>Participe desta iniciativa e ajude a transformar doações em novas oportunidades.</p>
+
+                        <div class="progress-bar" role="progressbar" aria-label="Progresso da campanha">
+                            <div class="progress-fill"></div>
+                        </div>
+
+                        <div class="campaign-footer">
+                            <span class="campaign-value"></span>
+                            <span class="campaign-percent"></span>
+                        </div>
+
+                        <a class="btn btn-donate" href="/pages/doacoes.html">Quero ajudar</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <!-- ========== CALÊNDARIO ========== -->
+        <section class="nexo-agenda" id="nexo-agenda">
+
+            <div class="agenda-header">
+                <h2>Agenda Nexo</h2>
+                <p>Acompanhe e organize eventos da comunidade.</p>
+            </div>
+
+            <div class="agenda-grid">
+
+                <div class="agenda-calendar-card">
+
+                    <div class="agenda-calendar-header">
+
+                        <button id="agendaPrev">
+                            ❮
+                        </button>
+
+                        <h3 id="agendaMonth"></h3>
+
+                        <button id="agendaNext">
+                            ❯
+                        </button>
+
+                    </div>
+
+                    <div class="agenda-weekdays">
+
+                        <div>Dom</div>
+                        <div>Seg</div>
+                        <div>Ter</div>
+                        <div>Qua</div>
+                        <div>Qui</div>
+                        <div>Sex</div>
+                        <div>Sáb</div>
+
+                    </div>
+
+                    <div id="agendaDays" class="agenda-days"></div>
+
+                </div>
+
+                <div class="agenda-sidebar">
+
+                    <h3>Próximos Eventos</h3>
+
+                    <div id="agendaUpcoming"></div>
+
+                </div>
+
+            </div>
+
+            <div class="agenda-events-day">
+
+                <h3>Eventos da Data Selecionada</h3>
+
+                <div id="agendaSelectedEvents">
+                    Selecione uma data.
+                </div>
+
+            </div>
+
+            <div class="agenda-form">
+
+                <h3>Criar / Editar Evento</h3>
+
+                <div class="agenda-selected-date">
+
+                    📅 <span id="agendaSelectedDate">
+                        Nenhuma data selecionada
+                    </span>
+
+                </div>
+
+                <input type="text" id="agendaTitle" placeholder="Título">
+
+                <input type="time" id="agendaTime">
+
+                <textarea id="agendaDescription" placeholder="Descrição do evento"></textarea>
+
+                <div class="agenda-actions">
+
+                    <button id="agendaSave">
+                        Salvar Evento
+                    </button>
+
+                    <button id="agendaUpdate">
+                        Atualizar Evento
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========== CHAMADA FINAL ========== -->
+        <section class="cta-section" id="acesso">
+            <div class="container">
+                <div class="cta-box">
+                    <div class="cta-copy">
+                        <h2>Curiosidade é o primeiro passo. Bora cuidar de você?</h2>
+                        <p>Crie sua conta para acompanhar conteúdos, salvar dicas e continuar aprendendo no seu tempo.
+                        </p>
+                    </div>
+                    <a class="btn" href="/pages/cadastro.html">Criar minha conta <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <a class="brand" href="#inicio">
+                    <span class="brand-mark">
+                        <img src="../img/logo-nexo.jpeg" alt="">
+                    </span>
+                    Nexo
+                </a>
+                <div class="footer-links">
+                    <a href="/pages/biblioteca.html">Biblioteca</a>
+                    <a href="/pages/eventos.html">Eventos</a>
+                    <a href="/pages/profissionais.html">Profissionais</a>
+                    <a href="/pages/doacoes.html">Doações</a>
+                    <a href="/pages/perfil.html">Perfil</a>
+                    <a href="/pages/login.html">Login</a>
+                </div>
+                <p>© 2026 Nexo.</p>
+            </div>
+            <p class="disclaimer">Conteúdo educativo: não substitui consulta, diagnóstico ou orientação de profissionais
+                de
+                saúde. Em caso de dúvida sobre IST, prevenção ou sintomas, procure uma unidade de saúde ou serviço
+                especializado. No Brasil, o SUS oferece testagem, prevenção e tratamento.</p>
+        </div>
+    </footer>
+
+    <!-- ========== MODAL: CONFIRMAR AGENDAMENTO ========== -->
+    <dialog class="appointment-modal" id="proModal" aria-labelledby="proModalTitle">
+        <h2 id="proModalTitle">Confirmar agendamento</h2>
+        <p>Confira os dados da sua consulta.</p>
+
+        <div class="modal-details">
+            <p><strong>Profissional:</strong> <span id="proModalName"></span></p>
+            <p><strong>Especialidade:</strong> <span id="proModalSpecialty"></span></p>
+            <p><strong>Horário:</strong> <span id="proModalTime"></span></p>
+            <p>Atendimento gratuito</p>
+        </div>
+
+        <p class="modal-note">Agendamento simulado para fins acadêmicos.</p>
+
+        <div class="modal-actions">
+            <button type="button" id="proCancel">Cancelar</button>
+            <button type="button" id="proConfirm">Confirmar</button>
+        </div>
+    </dialog>
+
+    <script src="../javascript/index.js"></script>
+
 </body>
+
 </html>
