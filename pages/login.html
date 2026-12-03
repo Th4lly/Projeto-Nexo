@@ -26,7 +26,7 @@
     </section>
 
     <div class="login-card">
-        <form id="loginForm">
+        <form id="loginForm" novalidate>
             <label for="email">E-mail</label>
             <input
                 type="email"
@@ -42,7 +42,7 @@
                 type="password"
                 id="password"
                 name="password"
-                placeholder="Crie uma senha"
+                placeholder="Sua senha"
                 autocomplete="current-password"
                 required
             >
@@ -53,7 +53,7 @@
             </label>
 
             <p>
-                <a href="forgot-password.html">Esqueceu sua senha?</a>
+                <a href="#" onclick="alert('Recuperação de senha: em breve.'); return false;">Esqueceu sua senha?</a>
             </p>
 
             <button type="submit">Entrar</button>
@@ -85,11 +85,20 @@
         </form>
     </div>
 
+    <script src="../javascript/conta.js"></script>
     <script>
+        document.getElementById("loginForm").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const { email, remember } = event.target.elements;
+            Nexo.entrar({ email: email.value, lembrar: remember.checked });
+            location.href = "perfil.html";
+        });
+
         function handleCredentialResponse(response) {
             console.log("Resposta de login recebida do Google.");
             // Para autenticar o usuário de verdade, valide o token no servidor.
         }
     </script>
+  <script src="../javascript/acessibilidade.js"></script>
 </body>
 </html>
