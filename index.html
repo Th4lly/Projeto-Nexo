@@ -43,6 +43,7 @@
                 <a href="#conteudos">Assuntos</a>
                 <a href="#profissionais">Profissionais</a>
                 <a href="#doacoes">Doações</a>
+                <a class="so-celular" id="entrarMenu" href="pages/login.html">Entrar</a>
             </nav>
 
             <div class="nav-actions">
@@ -593,8 +594,19 @@
         </div>
     </dialog>
 
+    <script src="javascript/conta.js"></script>
+    <script>
+        if (Nexo.usuario()) {
+            const [entrar, conta] = document.querySelectorAll('.nav-actions a');
+            entrar.remove();
+            document.getElementById('entrarMenu').remove();
+            conta.href = 'pages/perfil.html';
+            conta.textContent = 'Meu perfil';
+        }
+    </script>
     <script src="javascript/index.js"></script>
 
+  <script src="javascript/acessibilidade.js"></script>
 </body>
 
 </html>
