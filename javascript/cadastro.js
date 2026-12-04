@@ -69,42 +69,21 @@ cpf.addEventListener("input", function () {
 
 /* VALIDAÇÃO DO FORMULÁRIO */
 
+/* ENTRADA LIVRE: nenhum campo é obrigatório nesta fase de testes */
+
 const formulario = document.getElementById("registerForm");
-const email = document.getElementById("email");
-const feedback = document.getElementById("feedback");
 
 formulario.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    feedback.style.color = "#a12626";
+    Nexo.entrar({
+        email: document.getElementById("email").value,
+        nome: document.getElementById("fullName").value.trim(),
+        pronome: document.getElementById("pronoun").value,
+        nascimento: dia.value && mes.value && ano.value
+            ? { dia: Number(dia.value), mes: Number(mes.value), ano: Number(ano.value) }
+            : null
+    });
 
-    const nascimento = new Date(
-        Number(ano.value),
-        Number(mes.value) - 1,
-        Number(dia.value)
-    );
-
-    const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (nascimento > new Date()) {
-        feedback.textContent = "Informe uma data de nascimento válida.";
-        return;
-    }
-
-    if (cpf.value.replace(/\D/g, "").length !== 11) {
-        feedback.textContent = "Informe os 11 números do CPF.";
-        return;
-    }
-
-    if (!formatoEmail.test(email.value.trim())) {
-        feedback.textContent = "Informe um e-mail válido.";
-        return;
-    }
-
-    feedback.style.color = "#2f4d2f";
-    feedback.textContent = "Dados validados com sucesso!";
-
-    setTimeout(() => {
-        window.location.href = "../index.html";
-    }, 1500);
+    location.href = "perfil.html";
 });

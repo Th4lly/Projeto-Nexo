@@ -6,6 +6,7 @@ const articles = [
     description: "Hábitos simples para manter uma rotina saudável.",
     time: "4 min",
     accent: "#6d205d",
+    image: "../img/higieneintima.jpeg",
     source: "Fonte: SPSP - Sociedade de pediatria de São paulo",
     subtitle: "Higiene íntima sem mistério: os cuidados diários para meninos e meninas",
     reference: "Referencia: https://spsp.org.br/cuidados_e_higiene_intima_nas_adolescentes/",
@@ -22,6 +23,7 @@ const articles = [
     description: "Saiba quais sâo os principais tipos de doenças e formas de prevenção.",
     time: "5 min",
     accent: "#2e5034",
+    image: "../img/saúdesexual.jpeg",
     source: "Fonte: IFF Fio cruz - Instituto nacional da saúde da mulher, da criança e do adolescente",
     subtitle: "Infecções silenciosas e vacinas: como proteger sua saúde hoje e no futuro?",
     reference: "Referência: https://www.iff.fiocruz.br/index.php/pt/?view=article&id=236:adolescentes-e-saude-sexual-e-reprodutiva&catid=8",
@@ -38,6 +40,7 @@ const articles = [
     description: "Um corpo saúdavel funciona melhor.",
     time: "6 min",
     accent: "#ee7b80",
+    image: "../img/examesderotina.jpeg",
     source: "Fonte: Sancet - Medicina Diagnóstica",
     subtitle: " Quando ir ao médico? Os exames de rotina que todo jovem deveria fazer",
     reference: "Referência: https://sancet.com.br/blog/medicina-diagnostica/saude-do-adolescente/",
@@ -54,6 +57,7 @@ const articles = [
     description: "Como começar uma conversa sobre sentimentos.",
     time: "3 min",
     accent: "#263c78",
+    image: "../img/saudemental.jpeg",
     source: "Fonte: Pepsic - Periodicos de psicologia",
     subtitle: "Mente acelerada e cobrança constante: como lidar com a ansiedade na juventude?",
     reference: "Referência: https://pepsic.bvsalud.org/scielo.php?script=sci_arttext&pid=S1807-25262018000100004",
@@ -70,6 +74,7 @@ const articles = [
     description: "sugestões para equilibrar descanso e rotina.",
     time: "4 min",
     accent: "#263c78",
+    image: "../img/higenedocorpo.jpeg",
     source: "Fonte: Instituto federal tocantins",
     subtitle: "Acne, suor e noites mal dormidas: o guia prático para cuidar do corpo",
     reference: "Referência: https://portal.ifto.edu.br/ifto/reitoria/pro-reitorias/proae/assistencia-estudantil/programa-de-assistencia-estudantil/cartilha-higiene-pessoal.pdf",
@@ -201,8 +206,29 @@ function renderArticles() {
 }
 
 
+function renderCoverImage(container, article) {
+  container.innerHTML = "";
+  container.style.background =
+    `linear-gradient(135deg, ${article.accent}66, #b8a18b)`;
+
+  const imageSrc = (article.image || "").trim();
+  if (!imageSrc) return;
+
+  const img = document.createElement("img");
+  img.src = imageSrc;
+  img.alt = article.imageAlt || article.title.trim();
+  img.loading = "lazy";
+  img.addEventListener("error", () => {
+    img.remove();
+  });
+
+  container.appendChild(img);
+}
+
 function openArticleModal(article) {
   selectedArticle = article;
+
+  renderCoverImage(document.querySelector("#modal-cover"), article);
 
   document.querySelector("#modal-category").textContent =
     article.category;
@@ -256,8 +282,7 @@ function showFullArticle(article) {
   document.querySelector("#full-subtitle").textContent =
     article.subtitle;
 
-  document.querySelector("#full-cover").style.background =
-    `linear-gradient(135deg, ${article.accent}66, #b8a18b)`;
+  renderCoverImage(document.querySelector("#full-cover"), article);
 
   document.querySelector("#full-reference").textContent =
     article.reference;

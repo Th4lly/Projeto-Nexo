@@ -1,0 +1,6 @@
+.ouvir { position: fixed; z-index: 30; left: 12px; bottom: 80px; padding: 10px 16px; border: 2px solid #fff; border-radius: 24px; background: #6b205c; color: #fff; font: 600 13px Inter, Arial, sans-serif; cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, .3); }
+.ouvir[hidden] { display: none; }
+html.alto-contraste { --muted: #111; --text: #000; --ink: #000; --border: #222; --line: #222; }
+html.alto-contraste :is(p, small, label, .box, .article-card, .professional-card, .campaign-card) { color: #000; }
+html.alto-contraste :is(.box, .article-card, .professional-card, .campaign-card, .filter, .schedule-button, input, select) { border: 2px solid #000; }
+html.alto-contraste :focus-visible { outline: 4px solid #000; outline-offset: 2px; }

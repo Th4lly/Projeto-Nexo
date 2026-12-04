@@ -1,0 +1,97 @@
+/* NEXO — estilos compartilhados: cores, topo, menus, hovers e foco.
+   Mude uma cor aqui e ela muda no projeto inteiro. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --green: #2e5034;
+  --green-dark: #24402a;
+  --green-light: #68a96d;
+  --purple: #6b205c;
+  --purple-dark: #511647;
+  --pink: #a73584;
+  --text: #171817;
+  --muted: #696d68;
+  --background: #f7f8f6;
+  --surface: #ffffff;
+  --border: #e2e4e0;
+  --shadow-hover: 0 7px 16px rgba(0, 0, 0, 0.1);
+  --topbar-h: 56px;
+  --sidebar-w: 190px;
+  --bottombar-h: 66px;
+}
+
+/* Temas escolhidos no Perfil */
+:root[data-theme="lavanda"] { --green: #4a2574; --green-dark: #371a58; --green-light: #8b5cf6; }
+:root[data-theme="pessego"] { --green: #9a3412; --green-dark: #7c2a0e; --green-light: #f97316; }
+:root[data-theme="ceu"]     { --green: #1e40af; --green-dark: #17328a; --green-light: #38bdf8; }
+
+/* Acessibilidade */
+:root[data-a11y="true"] { --muted: #2f322e; --border: #4b4f4a; --text: #000000; zoom: 1.08; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--background);
+  padding: var(--topbar-h) 0 calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px));
+}
+
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* Hover e foco padrão */
+button:not(:disabled) { transition: background-color .2s, color .2s, filter .2s, transform .2s, box-shadow .2s; }
+button:not(:disabled):hover { filter: brightness(0.94); }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+.nx-top {
+  position: fixed; inset: 0 0 auto 0; z-index: 15; height: var(--topbar-h);
+  display: flex; align-items: center; gap: 14px; padding: 0 20px; color: #fff;
+  background: linear-gradient(90deg, var(--green) 0%, var(--green) 45%, var(--green-light) 100%);
+}
+.nx-top .nx-title { flex: 1; font-size: 17px; font-weight: 600; }
+.nx-brand { display: none; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; margin-right: auto; }
+.nx-brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.nx-back { background: none; border: 0; color: #fff; font-size: 22px; padding: 4px; }
+.nx-avatar {
+  width: 34px; height: 34px; display: grid; place-items: center; overflow: hidden;
+  border: 2px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(255,255,255,.18); font-weight: 700;
+}
+.nx-avatar svg { width: 100%; height: 100%; }
+
+.nx-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.nx-side { display: none; }
+.nx-bottom {
+  position: fixed; inset: auto 0 0 0; z-index: 15;
+  height: calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--surface); border-top: 1px solid var(--border);
+}
+.nx-bottom a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: var(--muted); }
+.nx-bottom a:hover { color: var(--green); background: #f0f1ef; }
+.nx-bottom a[aria-current="page"] { color: var(--green); font-weight: 700; }
+
+@media (min-width: 860px) {
+  body { padding: var(--topbar-h) 0 0 var(--sidebar-w); }
+  .nx-bottom, .nx-back, .nx-top .nx-title { display: none; }
+  .nx-brand { display: flex; }
+  .nx-side {
+    display: flex; flex-direction: column; position: fixed; z-index: 14;
+    top: var(--topbar-h); bottom: 0; left: 0; width: var(--sidebar-w);
+    background: #f0f1ef; border-right: 1px solid var(--border);
+  }
+  .nx-side p { padding: 22px 22px 10px; font-size: 11px; font-weight: 700; }
+  .nx-side a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 20px; border-right: 3px solid transparent; }
+  .nx-side a:hover { background: #e7e9e6; }
+  .nx-side a[aria-current="page"] { background: #e3e5e2; border-right-color: var(--purple); font-weight: 600; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
