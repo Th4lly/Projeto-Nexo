@@ -67,7 +67,6 @@ cpf.addEventListener("input", function () {
     cpf.value = valor;
 });
 
-
 /* VALIDAÇÃO DO FORMULÁRIO */
 
 const formulario = document.getElementById("registerForm");
@@ -79,17 +78,33 @@ formulario.addEventListener("submit", function (event) {
 
     feedback.style.color = "#a12626";
 
-    const nascimento = new Date(ano.value, mes.value - 1, dia.value);
+    const nascimento = new Date(
+        Number(ano.value),
+        Number(mes.value) - 1,
+        Number(dia.value)
+    );
+
     const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (nascimento > new Date()) {
         feedback.textContent = "Informe uma data de nascimento válida.";
-    } else if (cpf.value.replace(/\D/g, "").length !== 11) {
-        feedback.textContent = "Informe os 11 números do CPF.";
-    } else if (!formatoEmail.test(email.value)) {
-        feedback.textContent = "Informe um e-mail válido.";
-    } else {
-        feedback.style.color = "#2f4d2f";
-        feedback.textContent = "Dados validados com sucesso!";
+        return;
     }
+
+    if (cpf.value.replace(/\D/g, "").length !== 11) {
+        feedback.textContent = "Informe os 11 números do CPF.";
+        return;
+    }
+
+    if (!formatoEmail.test(email.value.trim())) {
+        feedback.textContent = "Informe um e-mail válido.";
+        return;
+    }
+
+    feedback.style.color = "#2f4d2f";
+    feedback.textContent = "Dados validados com sucesso!";
+
+    setTimeout(() => {
+        window.location.href = "../index.html";
+    }, 1500);
 });
