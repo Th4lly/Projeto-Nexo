@@ -1,12 +1,334 @@
 // =========================================
 // NEXO | HOME
-// Menu mobile, carrossel de destaques, busca e destaque do menu
+// Menu, carrossel, busca, sessão e agenda
 // =========================================
 
 (function () {
     'use strict';
 
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    // ---------- Controle de sessão ----------
+
+    var usuario = Nexo.usuario();
+    var navActions = document.querySelector('.nav-actions');
+    var entrarMenu = document.getElementById('entrarMenu');
+    var saudacao = document.getElementById('saudacao');
+
+    var accountMenu = null;
+    var accountToggle = null;
+    var accountDropdown = null;
+    var accountAvatar = null;
+    var accountName = null;
+
+    // ---------- Menu da conta ----------
+
+    function definirMenuConta(aberto) {
+        if (!accountToggle || !accountDropdown) return;
+
+        accountToggle.setAttribute(
+            'aria-expanded',
+            String(aberto)
+        );
+
+        accountDropdown.hidden = !aberto;
+    }
+
+    if (usuario) {
+
+        var primeiroNome = usuario.nome.trim().split(/\s+/)[0];
+
+        navActions.innerHTML = `
+            <div class="account-menu" id="accountMenu">
+
+                <button
+                    class="account-toggle"
+                    id="accountToggle"
+                    type="button"
+                    aria-label="Minha conta"
+                    aria-expanded="false"
+                    aria-controls="accountDropdown">
+
+                    <span
+                        class="account-avatar"
+                        id="accountAvatar"
+                        aria-hidden="true">
+                    </span>
+
+                    <span class="account-info">
+
+                        <span class="account-name" id="accountName"></span>
+
+                        <span class="account-label">
+                            Minha conta
+                        </span>
+
+                    </span>
+
+                    <svg
+                        class="account-chevron"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <path d="m6 9 6 6 6-6"></path>
+
+                    </svg>
+
+                </button>
+
+                <div
+                    class="account-dropdown"
+                    id="accountDropdown"
+                    hidden>
+
+                    <a href="pages/perfil.html">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <circle cx="12" cy="8" r="4"></circle>
+
+                            <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+
+                        </svg>
+
+                        Meu perfil
+
+                    </a>
+
+                    <a href="#nexo-agenda">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="16"
+                                rx="2">
+                            </rect>
+
+                            <path d="M16 3v4"></path>
+
+                            <path d="M8 3v4"></path>
+
+                            <path d="M3 10h18"></path>
+
+                        </svg>
+
+                        Minha agenda
+
+                    </a>
+
+                    <div class="account-divider"></div>
+
+                    <button
+                        class="account-logout"
+                        id="sairConta"
+                        type="button">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <path d="M10 17l5-5-5-5"></path>
+
+                            <path d="M15 12H3"></path>
+
+                            <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"></path>
+
+                        </svg>
+
+                        Sair da conta
+
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        accountMenu = document.getElementById('accountMenu');
+
+        accountToggle = document.getElementById('accountToggle');
+
+        accountDropdown = document.getElementById('accountDropdown');
+
+        accountAvatar = document.getElementById('accountAvatar');
+
+        accountName = document.getElementById('accountName');
+
+        // ---------- Personalização da conta ----------
+
+        function atualizarContaHeader(conta) {
+            var nome = conta.nome.trim().split(/\s+/)[0];
+
+            accountName.textContent = 'Olá, ' + nome + '!';
+
+            accountToggle.setAttribute(
+                'aria-label',
+                'Minha conta de ' + nome
+            );
+
+            // Reutiliza a função de avatar da equipe
+
+            desenharAvatar(accountAvatar, conta);
+
+            if (saudacao) {
+                saudacao.textContent = 'Olá, ' + nome + '!';
+            }
+        }
+
+        atualizarContaHeader(usuario);
+
+        // Evita duplicidade no menu mobile
+
+        entrarMenu.hidden = true;
+
+        // ---------- Abrir e fechar menu da conta ----------
+
+        accountToggle.addEventListener('click', function () {
+            var aberto =
+                accountToggle.getAttribute('aria-expanded') === 'true';
+
+            definirMenu(false);
+
+            definirMenuConta(!aberto);
+        });
+
+        accountDropdown.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                definirMenuConta(false);
+            });
+        });
+
+        // Fecha ao clicar fora
+
+        document.addEventListener('click', function (e) {
+            if (!accountMenu.contains(e.target)) {
+                definirMenuConta(false);
+            }
+        });
+
+        // Fecha com Esc
+
+        document.addEventListener('keydown', function (e) {
+            if (
+                e.key === 'Escape' &&
+                accountToggle.getAttribute('aria-expanded') === 'true'
+            ) {
+                definirMenuConta(false);
+
+                accountToggle.focus();
+            }
+        });
+
+        // ---------- Encerrar sessão ----------
+
+        function sairConta(e) {
+            e.preventDefault();
+
+            Nexo.sair();
+
+            window.location.replace('index.html');
+        }
+
+        document.getElementById('sairConta')
+            .addEventListener('click', sairConta);
+
+        // ---------- Chamada final ----------
+
+        var chamadaFinal = document.querySelector('.cta-box .btn');
+
+        if (chamadaFinal) {
+            chamadaFinal.href = 'pages/perfil.html';
+
+            chamadaFinal.textContent = 'Acessar minha conta';
+        }
+
+        // Oculta o login no rodapé
+
+        document.querySelectorAll('.footer-links a').forEach(function (link) {
+            if (link.getAttribute('href') === 'pages/login.html') {
+                link.hidden = true;
+            }
+        });
+    }
+
+    // ---------- Proteção dos links ----------
+
+    function verificarLogin(e) {
+        if (!Nexo.usuario()) {
+            e.preventDefault();
+
+            abrirModalAcesso();
+        }
+    }
+
+    document.querySelectorAll('a[href^="pages/"]').forEach(function (link) {
+        var destino = link.getAttribute('href');
+
+        if (
+            destino !== 'pages/login.html' &&
+            destino !== 'pages/cadastro.html'
+        ) {
+            link.addEventListener('click', verificarLogin);
+        }
+    });
+
+    document.querySelectorAll('a[href="#nexo-agenda"]').forEach(function (link) {
+        link.addEventListener('click', verificarLogin);
+    });
+
+    // Atualiza a página ao retornar pelo navegador
+
+    window.addEventListener('pageshow', function () {
+        var usuarioAtual = Nexo.usuario();
+
+        if (
+            (usuarioAtual ? usuarioAtual.id : null) !==
+            (usuario ? usuario.id : null)
+        ) {
+            window.location.reload();
+
+            return;
+        }
+
+        // Atualiza nome e avatar ao retornar do perfil
+
+        if (usuarioAtual && accountAvatar) {
+            atualizarContaHeader(usuarioAtual);
+
+            aplicarConta();
+        }
+
+        definirMenuConta(false);
+    });
 
     // ---------- Cabeçalho: sombra ao rolar ----------
 
@@ -16,7 +338,10 @@
         header.classList.toggle('scrolled', window.scrollY > 8);
     }
 
-    window.addEventListener('scroll', atualizarCabecalho, { passive: true });
+    window.addEventListener('scroll', atualizarCabecalho, {
+        passive: true
+    });
+
     atualizarCabecalho();
 
     // ---------- Menu mobile ----------
@@ -26,12 +351,20 @@
 
     function definirMenu(aberto) {
         navLinks.classList.toggle('open', aberto);
+
         menuButton.setAttribute('aria-expanded', String(aberto));
-        menuButton.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+
+        menuButton.setAttribute(
+            'aria-label',
+            aberto ? 'Fechar menu' : 'Abrir menu'
+        );
+
         menuButton.textContent = aberto ? '×' : '☰';
     }
 
     menuButton.addEventListener('click', function () {
+        definirMenuConta(false);
+
         definirMenu(!navLinks.classList.contains('open'));
     });
 
@@ -41,10 +374,15 @@
         });
     });
 
-    // fecha com Esc ou ao clicar fora
+    // Fecha com Esc ou ao clicar fora
+
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        if (
+            e.key === 'Escape' &&
+            navLinks.classList.contains('open')
+        ) {
             definirMenu(false);
+
             menuButton.focus();
         }
     });
@@ -55,6 +393,14 @@
             !navLinks.contains(e.target) &&
             !menuButton.contains(e.target)
         ) {
+            definirMenu(false);
+        }
+    });
+
+    // Fecha o menu mobile ao retornar para o desktop
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 950) {
             definirMenu(false);
         }
     });
@@ -70,7 +416,10 @@
                     if (!entrada.isIntersecting) return;
 
                     linksDoMenu.forEach(function (link) {
-                        if (link.getAttribute('href') === '#' + entrada.target.id) {
+                        if (
+                            link.getAttribute('href') ===
+                            '#' + entrada.target.id
+                        ) {
                             link.setAttribute('aria-current', 'true');
                         } else {
                             link.removeAttribute('aria-current');
@@ -82,7 +431,12 @@
         );
 
         linksDoMenu.forEach(function (link) {
-            var secao = document.querySelector(link.getAttribute('href'));
+            var destino = link.getAttribute('href');
+
+            if (destino === '#') return;
+
+            var secao = document.querySelector(destino);
+
             if (secao) observador.observe(secao);
         });
     }
@@ -94,9 +448,19 @@
     var dica = document.getElementById('searchHint');
 
     form.addEventListener('submit', function (e) {
+        if (!Nexo.usuario()) {
+            e.preventDefault();
+
+            abrirModalAcesso();
+
+            return;
+        }
+
         if (campo.value.trim() === '') {
             e.preventDefault();
+
             dica.textContent = 'Digite algo para buscar.';
+
             campo.focus();
         }
     });
@@ -105,85 +469,26 @@
         dica.textContent = '';
     });
 
-    // ---------- Profissionais: horários e agendamento (simulado) ----------
+    // ---------- Profissionais ----------
 
-    var modalPro = document.getElementById('proModal');
-    var modalNome = document.getElementById('proModalName');
-    var modalEsp = document.getElementById('proModalSpecialty');
-    var modalHora = document.getElementById('proModalTime');
-    var cartaoAtual = null;
-    var horarioAtual = '';
+    // Se a foto não carregar, mostra as iniciais
 
-    // se a foto não carregar, mostra as iniciais
     document.querySelectorAll('.pro-avatar').forEach(function (avatar) {
         var img = avatar.querySelector('img');
+
         if (!img) return;
 
         function mostrarIniciais() {
             img.remove();
+
             avatar.textContent = avatar.dataset.initials || '';
         }
 
         img.addEventListener('error', mostrarIniciais);
-        if (img.complete && img.naturalWidth === 0) mostrarIniciais();
-    });
 
-    document.querySelectorAll('.pro-card').forEach(function (card) {
-        var botoes = card.querySelectorAll('.schedule-button');
-        var feedback = card.querySelector('.pro-feedback');
-        var agendar = card.querySelector('.appointment-button');
-
-        function limparFeedback() {
-            feedback.textContent = '';
-            feedback.classList.remove('success');
+        if (img.complete && img.naturalWidth === 0) {
+            mostrarIniciais();
         }
-
-        botoes.forEach(function (botao) {
-            botao.addEventListener('click', function () {
-                var estavaMarcado = botao.getAttribute('aria-pressed') === 'true';
-
-                botoes.forEach(function (b) {
-                    b.setAttribute('aria-pressed', 'false');
-                });
-
-                botao.setAttribute('aria-pressed', estavaMarcado ? 'false' : 'true');
-                limparFeedback();
-            });
-        });
-
-        agendar.addEventListener('click', function () {
-            var marcado = card.querySelector('.schedule-button[aria-pressed="true"]');
-
-            if (!marcado) {
-                feedback.classList.remove('success');
-                feedback.textContent = 'Escolha um horário antes de agendar.';
-                return;
-            }
-
-            cartaoAtual = card;
-            horarioAtual = marcado.textContent.trim();
-
-            modalNome.textContent = agendar.dataset.professional;
-            modalEsp.textContent = agendar.dataset.specialty;
-            modalHora.textContent = horarioAtual;
-            modalPro.showModal();
-        });
-    });
-
-    document.getElementById('proCancel').addEventListener('click', function () {
-        modalPro.close();
-    });
-
-    modalPro.addEventListener('click', function (e) {
-        if (e.target === modalPro) modalPro.close();
-    });
-
-    document.getElementById('proConfirm').addEventListener('click', function () {
-        var feedback = cartaoAtual.querySelector('.pro-feedback');
-        feedback.classList.add('success');
-        feedback.textContent =
-            'Consulta agendada com ' + modalNome.textContent + ' (' + horarioAtual + ').';
-        modalPro.close();
     });
 
     // ---------- Doações: valores e barra de progresso ----------
@@ -199,13 +504,19 @@
     campanhas.forEach(function (card) {
         var meta = Number(card.dataset.meta);
         var arrecadado = Number(card.dataset.arrecadado);
-        var porcentagem = meta > 0 ? Math.min(100, Math.round((arrecadado / meta) * 100)) : 0;
+
+        var porcentagem = meta > 0
+            ? Math.min(100, Math.round((arrecadado / meta) * 100))
+            : 0;
 
         card.querySelector('.campaign-value').textContent =
             moeda.format(arrecadado) + ' de ' + moeda.format(meta);
-        card.querySelector('.campaign-percent').textContent = porcentagem + '%';
+
+        card.querySelector('.campaign-percent').textContent =
+            porcentagem + '%';
 
         var barra = card.querySelector('.progress-bar');
+
         barra.setAttribute('aria-valuemin', '0');
         barra.setAttribute('aria-valuemax', '100');
         barra.setAttribute('aria-valuenow', String(porcentagem));
@@ -214,16 +525,19 @@
     });
 
     function preencherBarra(card) {
-        card.querySelector('.progress-fill').style.width = card.dataset.porcentagem + '%';
+        card.querySelector('.progress-fill').style.width =
+            card.dataset.porcentagem + '%';
     }
 
-    // a barra enche quando o card aparece na tela
+    // A barra enche quando o card aparece na tela
+
     if ('IntersectionObserver' in window) {
         var observadorBarras = new IntersectionObserver(
             function (entradas, obs) {
                 entradas.forEach(function (entrada) {
                     if (entrada.isIntersecting) {
                         preencherBarra(entrada.target);
+
                         obs.unobserve(entrada.target);
                     }
                 });
@@ -242,6 +556,7 @@
 
     var carrossel = document.getElementById('carousel');
     var bolinhas = document.querySelectorAll('#carouselDots button');
+
     var total = bolinhas.length;
     var atual = 0;
     var timer = null;
@@ -259,28 +574,37 @@
 
     function irPara(indice) {
         atual = (indice + total) % total;
+
         carrossel.scrollTo({
             left: carrossel.clientWidth * atual,
             behavior: reduceMotion ? 'auto' : 'smooth'
         });
+
         marcarBolinha(atual);
     }
 
-    // acompanha o arraste com o dedo / rolagem manual
+    // Acompanha o arraste com o dedo / rolagem manual
+
     var aguardando = false;
 
     carrossel.addEventListener(
         'scroll',
         function () {
             if (aguardando) return;
+
             aguardando = true;
 
             window.requestAnimationFrame(function () {
-                var indice = Math.round(carrossel.scrollLeft / carrossel.clientWidth);
+                var indice = Math.round(
+                    carrossel.scrollLeft / carrossel.clientWidth
+                );
+
                 if (indice !== atual) {
                     atual = indice;
+
                     marcarBolinha(atual);
                 }
+
                 aguardando = false;
             });
         },
@@ -290,26 +614,39 @@
     bolinhas.forEach(function (bolinha, n) {
         bolinha.addEventListener('click', function () {
             irPara(n);
+
             reiniciarAutoplay();
         });
     });
 
-    // setas do teclado quando o carrossel está focado
+    // Setas do teclado quando o carrossel está focado
+
     carrossel.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight') {
             e.preventDefault();
+
             irPara(atual + 1);
+
             reiniciarAutoplay();
         } else if (e.key === 'ArrowLeft') {
             e.preventDefault();
+
             irPara(atual - 1);
+
             reiniciarAutoplay();
         }
     });
 
     function iniciarAutoplay() {
-        if (reduceMotion || pausado || document.hidden) return;
+        if (
+            reduceMotion ||
+            pausado ||
+            document.hidden ||
+            document.getElementById('accessModal').open
+        ) return;
+
         clearInterval(timer);
+
         timer = setInterval(function () {
             irPara(atual + 1);
         }, 5000);
@@ -317,34 +654,41 @@
 
     function pararAutoplay() {
         clearInterval(timer);
+
         timer = null;
     }
 
     function reiniciarAutoplay() {
         pararAutoplay();
+
         iniciarAutoplay();
     }
 
-    // pausa quando a pessoa está interagindo
+    // Pausa quando a pessoa está interagindo
+
     var area = carrossel.closest('.highlights');
 
     area.addEventListener('mouseenter', function () {
         pausado = true;
+
         pararAutoplay();
     });
 
     area.addEventListener('mouseleave', function () {
         pausado = false;
+
         iniciarAutoplay();
     });
 
     area.addEventListener('focusin', function () {
         pausado = true;
+
         pararAutoplay();
     });
 
     area.addEventListener('focusout', function () {
         pausado = false;
+
         iniciarAutoplay();
     });
 
@@ -372,379 +716,715 @@
         }
     });
 
-    // mantém o slide certo se a janela mudar de tamanho
+    // Pausa o carrossel enquanto o modal estiver aberto
+
+    document.getElementById('accessModal')
+        .addEventListener('accessopen', pararAutoplay);
+
+    document.getElementById('accessModal')
+        .addEventListener('close', iniciarAutoplay);
+
+    // Mantém o slide certo se a janela mudar de tamanho
+
     window.addEventListener('resize', function () {
         carrossel.scrollLeft = carrossel.clientWidth * atual;
     });
 
     iniciarAutoplay();
+
 })();
 
-//calêndario
-document.addEventListener("DOMContentLoaded",()=>{
+// =========================================
+// MODAL DE ACESSO
+// Login e cadastro
+// =========================================
 
-let currentDate = new Date();
+const accessModal = document.getElementById('accessModal');
 
-let selectedDate = null;
+const accessClose = document.getElementById('accessClose');
 
-let editingId = null;
+const accessContinue = document.getElementById('accessContinue');
 
-let events =
-JSON.parse(
-localStorage.getItem("nexoAgenda")
-) || [];
+// ---------- Abrir modal ----------
 
-const calendar =
-document.getElementById("agendaDays");
+function abrirModalAcesso() {
+    if (accessModal.open) return;
 
-const monthText =
-document.getElementById("agendaMonth");
+    accessModal.showModal();
 
-function saveStorage(){
-
-    localStorage.setItem(
-        "nexoAgenda",
-        JSON.stringify(events)
-    );
-
+    accessModal.dispatchEvent(new Event('accessopen'));
 }
 
-function renderCalendar(){
+// ---------- Fechar modal ----------
 
-    calendar.innerHTML = "";
+function fecharModalAcesso() {
+    if (accessModal.open) {
+        accessModal.close();
+    }
+}
 
-    const year =
-    currentDate.getFullYear();
+// Fecha pelo X
 
-    const month =
-    currentDate.getMonth();
+accessClose.addEventListener('click', fecharModalAcesso);
 
-    const names = [
-        "Janeiro","Fevereiro","Março",
-        "Abril","Maio","Junho",
-        "Julho","Agosto","Setembro",
-        "Outubro","Novembro","Dezembro"
-    ];
+// Fecha pelo botão Continuar navegando
 
-    monthText.textContent =
-    `${names[month]} ${year}`;
+accessContinue.addEventListener('click', fecharModalAcesso);
 
-    const firstDay =
-    new Date(year,month,1).getDay();
+// Fecha ao clicar fora do modal
 
-    const lastDay =
-    new Date(year,month+1,0).getDate();
+accessModal.addEventListener('click', function (e) {
+    if (e.target === accessModal) {
+        fecharModalAcesso();
+    }
+});
 
-    for(let i=0;i<firstDay;i++){
+// A tecla Esc fecha o modal naturalmente
+// pelo comportamento padrão do elemento dialog.
 
-        const blank =
-        document.createElement("div");
+// =========================================
+// AGENDA NEXO
+// Eventos pessoais e consultas agendadas
+// =========================================
 
-        calendar.appendChild(blank);
+document.addEventListener('DOMContentLoaded', () => {
 
+    let currentDate = new Date();
+
+    currentDate.setDate(1);
+
+    let selectedDate = null;
+
+    let editingId = null;
+
+    const calendar = document.getElementById('agendaDays');
+
+    const monthText = document.getElementById('agendaMonth');
+
+    const titleInput = document.getElementById('agendaTitle');
+
+    const timeInput = document.getElementById('agendaTime');
+
+    const descriptionInput = document.getElementById('agendaDescription');
+
+    const saveButton = document.getElementById('agendaSave');
+
+    const updateButton = document.getElementById('agendaUpdate');
+
+    const selectedDateText = document.getElementById('agendaSelectedDate');
+
+    const agendaForm = document.querySelector('.agenda-form');
+
+    const feedback = document.createElement('p');
+
+    feedback.className = 'agenda-feedback';
+
+    feedback.setAttribute('role', 'status');
+
+    agendaForm.appendChild(feedback);
+
+    // ---------- Controle de acesso ----------
+
+    function verificarLogin() {
+        if (!Nexo.usuario()) {
+            abrirModalAcesso();
+
+            return false;
+        }
+
+        return true;
     }
 
-    for(let day=1; day<=lastDay; day++){
+    // ---------- Eventos do usuário ----------
 
-        const element =
-        document.createElement("div");
+    function getEvents() {
+        const usuario = Nexo.usuario();
 
-        element.classList.add(
-            "agenda-day"
+        if (!usuario) return [];
+
+        return Array.isArray(usuario.eventos)
+            ? usuario.eventos
+            : [];
+    }
+
+    function getConsultas() {
+        const usuario = Nexo.usuario();
+
+        if (!usuario) return [];
+
+        const consultas = Array.isArray(usuario.consultas)
+            ? usuario.consultas
+            : [];
+
+        return consultas.map(consulta => ({
+            id: consulta.id,
+            title: 'Consulta com ' + consulta.profissional,
+            time: consulta.horario,
+            date: consulta.data,
+            description: consulta.especialidade,
+            tipo: 'consulta'
+        }));
+    }
+
+    function getAllEvents() {
+        return [...getEvents(), ...getConsultas()];
+    }
+
+    function saveStorage(events) {
+        Nexo.atualizar({
+            eventos: events
+        });
+    }
+
+    // ---------- Formatação de datas ----------
+
+    function formatDate(date) {
+        const year = date.getFullYear();
+
+        const month = String(
+            date.getMonth() + 1
+        ).padStart(2, '0');
+
+        const day = String(
+            date.getDate()
+        ).padStart(2, '0');
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function displayDate(date) {
+        const partes = date.split('-');
+
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    // ---------- Calendário ----------
+
+    function renderCalendar() {
+        calendar.innerHTML = '';
+
+        const year = currentDate.getFullYear();
+
+        const month = currentDate.getMonth();
+
+        const names = [
+            'Janeiro', 'Fevereiro', 'Março',
+            'Abril', 'Maio', 'Junho',
+            'Julho', 'Agosto', 'Setembro',
+            'Outubro', 'Novembro', 'Dezembro'
+        ];
+
+        monthText.textContent = `${names[month]} ${year}`;
+
+        const firstDay = new Date(year, month, 1).getDay();
+
+        const lastDay = new Date(year, month + 1, 0).getDate();
+
+        const events = getAllEvents();
+
+        const today = formatDate(new Date());
+
+        for (let i = 0; i < firstDay; i++) {
+            const blank = document.createElement('div');
+
+            calendar.appendChild(blank);
+        }
+
+        for (let day = 1; day <= lastDay; day++) {
+            const element = document.createElement('button');
+
+            element.type = 'button';
+
+            element.classList.add('agenda-day');
+
+            element.textContent = day;
+
+            const date = formatDate(
+                new Date(year, month, day)
+            );
+
+            element.setAttribute(
+                'aria-label',
+                displayDate(date)
+            );
+
+            if (events.some(event => event.date === date)) {
+                element.classList.add('has-event');
+            }
+
+            if (date === today) {
+                element.classList.add('today');
+            }
+
+            if (date === selectedDate) {
+                element.classList.add('selected');
+            }
+
+            element.onclick = () => {
+                if (!verificarLogin()) return;
+
+                selectedDate = date;
+
+                clearForm();
+
+                selectedDateText.textContent = displayDate(date);
+
+                renderCalendar();
+
+                renderSelectedEvents();
+            };
+
+            calendar.appendChild(element);
+        }
+    }
+
+    // ---------- Cards de eventos e consultas ----------
+
+    function createEventCard(event, showActions) {
+        const card = document.createElement('div');
+
+        card.className = 'agenda-card';
+
+        const title = document.createElement('strong');
+
+        title.textContent = event.title;
+
+        const date = document.createElement('p');
+
+        date.textContent = displayDate(event.date);
+
+        const time = document.createElement('p');
+
+        time.textContent = event.time;
+
+        const description = document.createElement('small');
+
+        description.textContent = event.description || '';
+
+        card.appendChild(title);
+
+        card.appendChild(date);
+
+        card.appendChild(time);
+
+        card.appendChild(description);
+
+        if (event.tipo === 'consulta') {
+            card.classList.add('agenda-consulta');
+
+            const label = document.createElement('p');
+
+            label.className = 'agenda-consulta-label';
+
+            label.textContent = 'Consulta agendada';
+
+            card.appendChild(label);
+
+            if (showActions) {
+                const link = document.createElement('a');
+
+                link.href = 'pages/profissionais.html';
+
+                link.className = 'agenda-consulta-link';
+
+                link.textContent = 'Gerenciar consulta';
+
+                link.addEventListener('click', function (e) {
+                    if (!verificarLogin()) {
+                        e.preventDefault();
+                    }
+                });
+
+                card.appendChild(link);
+            }
+
+        } else if (showActions) {
+            const actions = document.createElement('div');
+
+            const editButton = document.createElement('button');
+
+            editButton.type = 'button';
+
+            editButton.className = 'agenda-edit';
+
+            editButton.textContent = 'Editar';
+
+            editButton.onclick = () => editarEvento(event.id);
+
+            const deleteButton = document.createElement('button');
+
+            deleteButton.type = 'button';
+
+            deleteButton.className = 'agenda-delete';
+
+            deleteButton.textContent = 'Excluir';
+
+            deleteButton.onclick = () => deletarEvento(event.id);
+
+            actions.appendChild(editButton);
+
+            actions.appendChild(deleteButton);
+
+            card.appendChild(actions);
+        }
+
+        return card;
+    }
+
+    // ---------- Eventos da data selecionada ----------
+
+    function renderSelectedEvents() {
+        const container = document.getElementById(
+            'agendaSelectedEvents'
         );
 
-        element.textContent = day;
+        container.innerHTML = '';
 
-        const date =
-        `${year}-${month+1}-${day}`;
+        if (!Nexo.usuario()) {
+            container.textContent =
+                'Entre na sua conta para visualizar seus compromissos.';
 
-        if(
-            events.some(
-                e=>e.date===date
-            )
-        ){
-            element.classList.add(
-                "has-event"
-            );
+            return;
         }
 
-        const today =
-        new Date();
+        if (!selectedDate) {
+            container.textContent = 'Selecione uma data.';
 
-        if(
-            day===today.getDate() &&
-            month===today.getMonth() &&
-            year===today.getFullYear()
-        ){
-            element.classList.add(
-                "today"
-            );
+            return;
         }
 
-        element.onclick = ()=>{
+        const list = getAllEvents()
+            .filter(event => event.date === selectedDate)
+            .sort((a, b) => a.time.localeCompare(b.time));
 
-            document
-            .querySelectorAll(
-                ".agenda-day"
-            )
-            .forEach(d=>
-                d.classList.remove(
-                    "selected"
-                ));
+        if (!list.length) {
+            container.textContent =
+                'Nenhum evento ou consulta nessa data.';
 
-            element.classList.add(
-                "selected"
+            return;
+        }
+
+        list.forEach(event => {
+            container.appendChild(
+                createEventCard(event, true)
             );
-
-            selectedDate = date;
-
-            document
-            .getElementById(
-                "agendaSelectedDate"
-            ).textContent =
-            date;
-
-            renderSelectedEvents();
-        };
-
-        calendar.appendChild(element);
-    }
-}
-
-function renderSelectedEvents(){
-
-    const container =
-    document.getElementById(
-        "agendaSelectedEvents"
-    );
-
-    container.innerHTML = "";
-
-    const list =
-    events.filter(
-        e=>e.date===selectedDate
-    );
-
-    if(!list.length){
-
-        container.innerHTML =
-        "Nenhum evento nessa data.";
-
-        return;
+        });
     }
 
-    list.forEach(event=>{
+    // ---------- Próximos compromissos ----------
 
-        container.innerHTML += `
+    function renderUpcoming() {
+        const container = document.getElementById('agendaUpcoming');
 
-        <div class="agenda-card">
+        container.innerHTML = '';
 
-            <strong>${event.title}</strong>
+        if (!Nexo.usuario()) {
+            const message = document.createElement('p');
 
-            <p>${event.time}</p>
+            message.textContent =
+                'Faça login para acompanhar seus eventos e consultas.';
 
-            <small>${event.description}</small>
+            const button = document.createElement('button');
 
-            <br>
+            button.type = 'button';
 
-            <button
-            class="agenda-edit"
-            onclick="editarEvento(${event.id})">
+            button.className = 'btn btn-primary';
 
-            Editar
+            button.textContent = 'Acessar minha agenda';
 
-            </button>
+            button.addEventListener('click', abrirModalAcesso);
 
-            <button
-            class="agenda-delete"
-            onclick="deletarEvento(${event.id})">
+            container.appendChild(message);
 
-            Excluir
+            container.appendChild(button);
 
-            </button>
+            return;
+        }
 
-        </div>
+        const now = new Date();
 
-        `;
+        const upcoming = getAllEvents()
+            .filter(event => {
+                const date = new Date(
+                    event.date + 'T' + event.time
+                );
+
+                return date >= now;
+            })
+            .sort((a, b) => {
+                return new Date(a.date + 'T' + a.time) -
+                    new Date(b.date + 'T' + b.time);
+            })
+            .slice(0, 5);
+
+        if (!upcoming.length) {
+            container.textContent =
+                'Você não possui próximos compromissos.';
+
+            return;
+        }
+
+        upcoming.forEach(event => {
+            container.appendChild(
+                createEventCard(event, false)
+            );
+        });
+    }
+
+    // ---------- Limpar formulário ----------
+
+    function clearForm() {
+        editingId = null;
+
+        titleInput.value = '';
+
+        timeInput.value = '';
+
+        descriptionInput.value = '';
+
+        feedback.textContent = '';
+
+        saveButton.hidden = false;
+
+        updateButton.hidden = true;
+    }
+
+    // ---------- Validação ----------
+
+    function validarEvento() {
+        if (!selectedDate) {
+            feedback.textContent = 'Selecione uma data no calendário.';
+
+            return false;
+        }
+
+        if (!titleInput.value.trim()) {
+            feedback.textContent = 'Informe o título do evento.';
+
+            titleInput.focus();
+
+            return false;
+        }
+
+        if (!timeInput.value) {
+            feedback.textContent = 'Informe o horário do evento.';
+
+            timeInput.focus();
+
+            return false;
+        }
+
+        const dataEvento = new Date(
+            selectedDate + 'T' + timeInput.value
+        );
+
+        if (dataEvento <= new Date()) {
+            feedback.textContent =
+                'Escolha uma data e um horário futuros.';
+
+            return false;
+        }
+
+        return true;
+    }
+
+    // ---------- Editar evento ----------
+
+    function editarEvento(id) {
+        if (!verificarLogin()) return;
+
+        const event = getEvents().find(
+            event => event.id === id
+        );
+
+        if (!event) return;
+
+        editingId = id;
+
+        selectedDate = event.date;
+
+        selectedDateText.textContent = displayDate(event.date);
+
+        titleInput.value = event.title;
+
+        timeInput.value = event.time;
+
+        descriptionInput.value = event.description;
+
+        feedback.textContent = '';
+
+        saveButton.hidden = true;
+
+        updateButton.hidden = false;
+
+        agendaForm.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
+        titleInput.focus();
+    }
+
+    // ---------- Excluir evento ----------
+
+    function deletarEvento(id) {
+        if (!verificarLogin()) return;
+
+        if (!confirm('Deseja excluir este evento?')) return;
+
+        const events = getEvents().filter(
+            event => event.id !== id
+        );
+
+        saveStorage(events);
+
+        clearForm();
+
+        renderCalendar();
+
+        renderSelectedEvents();
+
+        renderUpcoming();
+
+        feedback.textContent = 'Evento excluído com sucesso!';
+    }
+
+    // ---------- Criar evento ----------
+
+    saveButton.addEventListener('click', () => {
+        if (!verificarLogin()) return;
+
+        if (!validarEvento()) return;
+
+        const events = getEvents();
+
+        events.push({
+            id: Date.now(),
+            title: titleInput.value.trim(),
+            time: timeInput.value,
+            description: descriptionInput.value.trim(),
+            date: selectedDate,
+            tipo: 'evento'
+        });
+
+        saveStorage(events);
+
+        clearForm();
+
+        renderCalendar();
+
+        renderSelectedEvents();
+
+        renderUpcoming();
+
+        feedback.textContent = 'Evento criado com sucesso!';
     });
-}
 
-function renderUpcoming(){
+    // ---------- Atualizar evento ----------
 
-    const container =
-    document.getElementById(
-        "agendaUpcoming"
-    );
+    updateButton.addEventListener('click', () => {
+        if (!verificarLogin()) return;
 
-    container.innerHTML="";
+        if (!editingId) return;
 
-    events
-    .sort((a,b)=>
-        new Date(a.date) -
-        new Date(b.date)
-    )
-    .slice(0,5)
-    .forEach(event=>{
+        if (!validarEvento()) return;
 
-        container.innerHTML+=`
+        const events = getEvents();
 
-        <div class="agenda-card">
+        const event = events.find(
+            event => event.id === editingId
+        );
 
-            <strong>${event.title}</strong>
+        if (!event) return;
 
-            <p>${event.date}</p>
+        event.title = titleInput.value.trim();
 
-            <small>${event.time}</small>
+        event.time = timeInput.value;
 
-        </div>
+        event.description = descriptionInput.value.trim();
 
-        `;
+        event.date = selectedDate;
+
+        saveStorage(events);
+
+        clearForm();
+
+        renderCalendar();
+
+        renderSelectedEvents();
+
+        renderUpcoming();
+
+        feedback.textContent = 'Evento atualizado com sucesso!';
     });
 
-}
+    // ---------- Navegação entre meses ----------
 
-window.editarEvento = function(id){
+    document.getElementById('agendaPrev').onclick = () => {
+        if (!verificarLogin()) return;
 
-    const event =
-    events.find(
-        e=>e.id===id
-    );
+        currentDate.setMonth(
+            currentDate.getMonth() - 1
+        );
 
-    editingId = id;
+        renderCalendar();
+    };
 
-    document.getElementById(
-        "agendaTitle"
-    ).value =
-    event.title;
+    document.getElementById('agendaNext').onclick = () => {
+        if (!verificarLogin()) return;
 
-    document.getElementById(
-        "agendaTime"
-    ).value =
-    event.time;
+        currentDate.setMonth(
+            currentDate.getMonth() + 1
+        );
 
-    document.getElementById(
-        "agendaDescription"
-    ).value =
-    event.description;
-}
+        renderCalendar();
+    };
 
-window.deletarEvento = function(id){
+    // ---------- Proteção dos campos da agenda ----------
 
-    if(!confirm(
-        "Deseja excluir?"
-    )) return;
+    [titleInput, timeInput, descriptionInput].forEach(input => {
 
-    events =
-    events.filter(
-        e=>e.id!==id
-    );
+        // Impede o preenchimento enquanto estiver deslogado
 
-    saveStorage();
+        input.readOnly = !Nexo.usuario();
+
+        input.addEventListener('click', () => {
+            verificarLogin();
+        });
+
+        // Permite abrir o modal pelo teclado
+
+        input.addEventListener('keydown', e => {
+            if (
+                !Nexo.usuario() &&
+                (e.key === 'Enter' || e.key === ' ')
+            ) {
+                e.preventDefault();
+
+                abrirModalAcesso();
+            }
+        });
+
+    });
+
+    // ---------- Inicialização ----------
+
+    clearForm();
 
     renderCalendar();
+
     renderSelectedEvents();
+
     renderUpcoming();
-}
 
-document.getElementById(
-"agendaSave"
-)
-.addEventListener("click",()=>{
+    // Atualiza os compromissos ao retornar para a Home
 
-    if(!selectedDate) return;
+    window.addEventListener('pageshow', () => {
+        renderCalendar();
 
-    events.push({
+        renderSelectedEvents();
 
-        id:Date.now(),
-
-        title:
-        document.getElementById(
-        "agendaTitle"
-        ).value,
-
-        time:
-        document.getElementById(
-        "agendaTime"
-        ).value,
-
-        description:
-        document.getElementById(
-        "agendaDescription"
-        ).value,
-
-        date:selectedDate
-
+        renderUpcoming();
     });
-
-    saveStorage();
-
-    renderCalendar();
-    renderSelectedEvents();
-    renderUpcoming();
-
-});
-
-document.getElementById(
-"agendaUpdate"
-)
-.addEventListener("click",()=>{
-
-    if(!editingId) return;
-
-    const event =
-    events.find(
-        e=>e.id===editingId
-    );
-
-    event.title =
-    document.getElementById(
-    "agendaTitle"
-    ).value;
-
-    event.time =
-    document.getElementById(
-    "agendaTime"
-    ).value;
-
-    event.description =
-    document.getElementById(
-    "agendaDescription"
-    ).value;
-
-    saveStorage();
-
-    renderSelectedEvents();
-
-    renderUpcoming();
-
-});
-
-document
-.getElementById("agendaPrev")
-.onclick=()=>{
-
-currentDate.setMonth(
-currentDate.getMonth()-1
-);
-
-renderCalendar();
-
-};
-
-document
-.getElementById("agendaNext")
-.onclick=()=>{
-
-currentDate.setMonth(
-currentDate.getMonth()+1
-);
-
-renderCalendar();
-
-};
-
-renderCalendar();
-
-renderUpcoming();
 
 });
