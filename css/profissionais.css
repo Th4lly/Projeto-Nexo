@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
@@ -58,6 +59,7 @@ a {
 /* LAYOUT GERAL */
 
 .app {
+  position: relative;
   display: flex;
   min-height: 100vh;
 }
@@ -71,9 +73,10 @@ a {
 /* MENU LATERAL */
 
 .sidebar {
+  position: relative;
   width: 176px;
   flex-shrink: 0;
-  background: #f0f1ef;
+  background: #f2f3f1;
   border-right: 1px solid var(--border);
 }
 
@@ -82,57 +85,66 @@ a {
   padding: 0 22px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   color: white;
-  background: linear-gradient(
-    100deg,
-    var(--green),
-    var(--green-light)
-  );
+  background: transparent;
 }
 
 .brand img {
-  width: 50px;
-  height: 50px;
-  padding: 8px;
-  border-radius: 50%;
-  background: linear-gradient(
-    100deg,
-    var(--green),
-    var(--green-light)
-  );
-  object-fit: contain;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 0;
+    background: transparent;
 }
 
 .brand span:first-child {
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
 }
 
 .brand-leaf {
-  font-size: 25px;
-  opacity: 0.7;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid #d7e2ea;
+    border-radius: 50%;
+    background: white;
+    opacity: 1;
 }
 
 .sidebar-title {
-  padding: 22px 23px 10px;
+  padding: 26px 22px 14px;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
+  gap: 6px;
+  padding: 0 10px;
 }
 
 .nav-item {
-  min-height: 42px;
-  padding: 0 20px;
+  position: relative;
+  min-height: 46px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 12px;
-  border-right: 3px solid transparent;
+  border-radius: 9px;
+  transition: background-color 0.2s ease;
 }
 
 .nav-item:hover {
@@ -140,15 +152,32 @@ a {
 }
 
 .nav-item.active {
-  background: #e3e5e2;
-  border-right-color: var(--purple);
+  background: #eee3eb;
+  color: var(--purple);
   font-weight: 600;
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--purple);
+}
+
+.nav-item.active svg path {
+  fill: var(--purple);
 }
 
 .nav-icon {
   width: 20px;
   flex-shrink: 0;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 20px;
   color: #4c514c;
 }
@@ -157,32 +186,175 @@ a {
 /* CABEÇALHO DESKTOP */
 
 .desktop-header {
+  position: relative;
   height: 54px;
   padding: 0 26px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  background: linear-gradient(
-    100deg,
-    var(--green),
-    var(--green-light)
-  );
+  background: transparent;
+  z-index: 10;
 }
 
 .desktop-header .brand {
   display: none;
 }
 
+@media (min-width: 621px) {
+
+  .app::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    background: linear-gradient(
+      100deg,
+      var(--green),
+      var(--green-light)
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sidebar .brand {
+    position: relative;
+    z-index: 2;
+  }
+
+}
+
 .profile-avatar {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
+  overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.7);
   border-radius: 50%;
   background: #d9c0a5;
   color: #513e31;
   font-weight: 700;
+}
+
+
+/* MENU PERSONALIZADO DA CONTA */
+
+.account-menu {
+  position: relative;
+}
+
+.account-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.account-toggle:hover,
+.account-toggle[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.account-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: #e2e8e0;
+  color: var(--green);
+}
+
+.account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-label {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.account-chevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.account-toggle[aria-expanded="true"] .account-chevron {
+  transform: rotate(180deg);
+}
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 220px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  color: var(--text);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+}
+
+.account-dropdown svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+  background: #f2f4f1;
+}
+
+.account-divider {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--border);
+}
+
+.account-dropdown .account-logout {
+  color: #b42318;
+}
+
+.account-dropdown .account-logout:hover {
+  background: #fff0ef;
 }
 
 
@@ -1087,6 +1259,19 @@ a {
     width: 145px;
   }
 
+  .sidebar-nav {
+    padding: 0 7px;
+  }
+
+  .nav-item {
+    padding: 0 9px;
+    gap: 8px;
+  }
+
+  .brand {
+    padding: 0 18px;
+  }
+
   .professionals-page {
     padding: 28px 24px 18px;
   }
@@ -1413,9 +1598,21 @@ a {
 .modal-actions button:focus-visible,
 .booked-actions button:focus-visible,
 .success-actions button:focus-visible,
-.success-actions a:focus-visible {
+.success-actions a:focus-visible,
+.nav-item:focus-visible,
+.brand:focus-visible,
+.profile-avatar:focus-visible,
+.account-toggle:focus-visible,
+.account-dropdown a:focus-visible,
+.account-dropdown button:focus-visible {
   outline: 2px solid var(--purple);
   outline-offset: 3px;
+}
+
+.account-toggle:focus-visible,
+.desktop-header .profile-avatar:focus-visible,
+.brand:focus-visible {
+  outline-color: white;
 }
 
 
