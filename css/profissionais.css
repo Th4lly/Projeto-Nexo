@@ -54,6 +54,7 @@ a {
   clip: rect(0, 0, 0, 0);
 }
 
+
 /* LAYOUT GERAL */
 
 .app {
@@ -65,6 +66,7 @@ a {
   flex: 1;
   min-width: 0;
 }
+
 
 /* MENU LATERAL */
 
@@ -151,6 +153,7 @@ a {
   color: #4c514c;
 }
 
+
 /* CABEÇALHO DESKTOP */
 
 .desktop-header {
@@ -182,6 +185,7 @@ a {
   font-weight: 700;
 }
 
+
 /* PÁGINA DE PROFISSIONAIS */
 
 .professionals-page {
@@ -212,6 +216,7 @@ a {
 .professionals-intro strong {
   color: var(--green);
 }
+
 
 /* CARDS DOS PROFISSIONAIS */
 
@@ -282,6 +287,7 @@ a {
   line-height: 1.4;
 }
 
+
 /* HORÁRIOS DISPONÍVEIS */
 
 .schedule-label {
@@ -314,6 +320,41 @@ a {
   color: white;
 }
 
+
+/* ESCOLHER OUTRA DATA */
+
+.calendar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 12px auto 0;
+  padding: 7px 10px;
+  border: none;
+  background: transparent;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.calendar-button:hover {
+  text-decoration: underline;
+}
+
+.selected-schedule {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #eaf0e8;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+}
+
+
 /* BOTÃO DE AGENDAMENTO */
 
 .appointment-button {
@@ -333,6 +374,7 @@ a {
   background: #24402a;
 }
 
+
 /* MENSAGENS DE RETORNO */
 
 .appointment-feedback {
@@ -351,6 +393,92 @@ a {
   font-weight: 500;
 }
 
+
+/* CONSULTA AGENDADA */
+
+.appointment-booked {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.booked-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.booked-status span {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-size: 13px;
+}
+
+.booked-details {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  line-height: 1.6;
+}
+
+.booked-date {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.booked-time {
+  margin-top: 4px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.booked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.booked-actions button {
+  flex: 1;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.reschedule-button {
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: white;
+}
+
+.reschedule-button:hover {
+  background: #24402a;
+}
+
+.cancel-booking-button {
+  border: 1px solid var(--purple);
+  background: transparent;
+  color: var(--purple);
+}
+
+.cancel-booking-button:hover {
+  background: #f5eaf2;
+}
+
+
 /* ANIMAÇÃO DE ENTRADA */
 
 @keyframes cardEntrance {
@@ -365,6 +493,7 @@ a {
   }
 }
 
+
 /* EFEITO HOVER DOS CARDS */
 
 @media (hover: hover) and (pointer: fine) {
@@ -376,6 +505,7 @@ a {
 
 }
 
+
 /* MODAL DE AGENDAMENTO */
 
 .appointment-modal {
@@ -383,11 +513,12 @@ a {
   inset: 0;
   margin: auto;
   width: calc(100% - 36px);
-  max-width: 420px;
+  max-width: 480px;
   max-height: 90vh;
+  max-height: 90dvh;
   height: fit-content;
   overflow-y: auto;
-  padding: 26px;
+  padding: 28px;
   border: none;
   border-radius: 20px;
   background: white;
@@ -400,7 +531,8 @@ a {
 }
 
 .appointment-modal::backdrop {
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
 }
 
 .appointment-modal h2 {
@@ -413,6 +545,66 @@ a {
 .appointment-modal p {
   font-size: 14px;
   line-height: 1.6;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.modal-header h2 {
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--muted);
+  font-size: 25px;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+.modal-close:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.modal-professional {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 20px 0;
+}
+
+.modal-professional-photo {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e6eee4;
+  object-fit: cover;
+}
+
+.modal-professional h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modal-professional p {
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .modal-details {
@@ -473,11 +665,419 @@ a {
   background: #24402a;
 }
 
+
+/* CALENDÁRIO DE AGENDAMENTO */
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 0 14px;
+}
+
+.calendar-header h3 {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.calendar-header button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--green);
+  font-size: 25px;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+.calendar-header button:hover:not(:disabled) {
+  background: #eaf0e8;
+}
+
+.calendar-header button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 8px;
+}
+
+.calendar-weekdays span {
+  padding: 5px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.calendar-day {
+  width: 100%;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #e6eee4;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.calendar-day:hover:not(:disabled),
+.calendar-day.active,
+.calendar-day[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+
+.calendar-day:disabled {
+  background: transparent;
+  color: #a4a7a3;
+  font-weight: 400;
+  cursor: not-allowed;
+}
+
+.calendar-day.today {
+  border-color: var(--green);
+}
+
+.calendar-empty {
+  min-height: 40px;
+}
+
+
+/* LEGENDA DO CALENDÁRIO */
+
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 16px 0;
+}
+
+.calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.calendar-legend i {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border-radius: 4px;
+}
+
+.legend-available {
+  background: #e6eee4;
+}
+
+.legend-selected {
+  background: var(--green);
+}
+
+
+/* HORÁRIOS DO CALENDÁRIO */
+
+.calendar-schedules {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.calendar-schedules h3 {
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.calendar-schedules p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.calendar-times {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.calendar-time {
+  min-height: 38px;
+  padding: 8px;
+  border: 1px solid var(--green);
+  border-radius: 24px;
+  background: white;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.calendar-time:hover:not(:disabled),
+.calendar-time.active,
+.calendar-time[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+
+.calendar-time:disabled {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.calendar-summary {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #eaf0e8;
+}
+
+.calendar-summary p {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.calendar-summary strong {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* DETALHES DA CONFIRMAÇÃO */
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.detail-row + .detail-row {
+  margin-top: 18px;
+}
+
+.detail-row svg {
+  flex-shrink: 0;
+  color: var(--green);
+}
+
+.detail-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-row span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.detail-row strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+
+/* BOTÕES DOS MODAIS */
+
+.modal-primary,
+.modal-secondary,
+.modal-danger {
+  min-height: 44px;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.modal-primary {
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: white;
+}
+
+.modal-primary:hover:not(:disabled) {
+  background: #24402a;
+}
+
+.modal-secondary {
+  border: 1px solid var(--green);
+  background: white;
+  color: var(--green);
+}
+
+.modal-secondary:hover {
+  background: #edf2ec;
+}
+
+.modal-danger {
+  border: 1px solid var(--purple);
+  background: var(--purple);
+  color: white;
+}
+
+.modal-danger:hover {
+  background: #541849;
+}
+
+.modal-primary:disabled {
+  border-color: #aeb9ae;
+  background: #aeb9ae;
+  cursor: not-allowed;
+}
+
+
+/* TELA DE AGENDAMENTO REALIZADO */
+
+.success-heading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.success-icon {
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border: 10px solid #e6eee4;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  animation: successEntrance 0.35s ease backwards;
+}
+
+.success-heading h2 {
+  margin-bottom: 10px;
+  color: var(--green);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.success-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.success-details {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.success-details .modal-professional {
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.success-details .detail-row + .detail-row {
+  margin-top: 14px;
+}
+
+.success-details .detail-row strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.agenda-notice {
+  margin-top: 16px;
+  padding: 13px;
+  border-radius: 10px;
+  background: #eaf0e8;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.continue-button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--green);
+  border-radius: 24px;
+  background: white;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.continue-button:hover {
+  background: #edf2ec;
+}
+
+.success-modal .modal-note {
+  margin-top: 16px;
+  text-align: center;
+}
+
+
+/* ANIMAÇÃO DE CONFIRMAÇÃO */
+
+@keyframes successEntrance {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
 /* NAVEGAÇÃO MOBILE */
 
 .mobile-navigation {
   display: none;
 }
+
 
 /* RESPONSIVIDADE - TABLET */
 
@@ -497,6 +1097,7 @@ a {
   }
 
 }
+
 
 /* RESPONSIVIDADE - MOBILE */
 
@@ -521,6 +1122,7 @@ a {
     min-height: calc(100dvh - 72px);
     padding: 0 18px 24px;
   }
+
 
   /* CABEÇALHO MOBILE */
 
@@ -562,6 +1164,7 @@ a {
     display: none;
   }
 
+
   /* CONTEÚDO MOBILE */
 
   .professionals-intro {
@@ -593,6 +1196,7 @@ a {
     line-height: 1.5;
   }
 
+
   /* HORÁRIOS MOBILE */
 
   .schedule-label {
@@ -608,6 +1212,12 @@ a {
     padding: 9px 8px;
   }
 
+  .calendar-button {
+    min-height: 40px;
+    margin-top: 8px;
+  }
+
+
   /* AGENDAMENTO MOBILE */
 
   .appointment-button {
@@ -616,9 +1226,15 @@ a {
     padding: 10px 22px;
   }
 
+  .booked-actions button {
+    min-height: 44px;
+  }
+
+
   /* MODAL MOBILE */
 
   .appointment-modal {
+    width: calc(100% - 28px);
     padding: 22px;
   }
 
@@ -633,6 +1249,35 @@ a {
   .modal-actions {
     gap: 10px;
   }
+
+  .modal-professional-photo {
+    width: 52px;
+    height: 52px;
+  }
+
+
+  /* CALENDÁRIO MOBILE */
+
+  .calendar-day {
+    min-height: 38px;
+  }
+
+  .calendar-time {
+    min-height: 42px;
+  }
+
+
+  /* CONFIRMAÇÃO MOBILE */
+
+  .success-heading h2 {
+    font-size: 22px;
+  }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+  }
+
 
   /* MENU INFERIOR */
 
@@ -676,6 +1321,7 @@ a {
 
 }
 
+
 /* CELULARES MENORES */
 
 @media (max-width: 360px) {
@@ -705,7 +1351,47 @@ a {
   }
 
   .appointment-modal {
-    padding: 18px;
+    width: calc(100% - 20px);
+    padding: 16px;
+  }
+
+  .calendar-weekdays,
+  .calendar-days {
+    gap: 3px;
+  }
+
+  .calendar-weekdays span {
+    font-size: 10px;
+  }
+
+  .calendar-day {
+    min-height: 34px;
+    font-size: 12px;
+  }
+
+  .calendar-legend {
+    gap: 10px;
+  }
+
+  .calendar-times {
+    gap: 5px;
+  }
+
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .modal-actions button {
+    min-width: 110px;
+    font-size: 13px;
+  }
+
+  .booked-actions {
+    flex-direction: column;
+  }
+
+  .success-details {
+    padding: 14px;
   }
 
   .mobile-navigation a {
@@ -713,6 +1399,25 @@ a {
   }
 
 }
+
+
+/* ACESSIBILIDADE DOS ELEMENTOS */
+
+.schedule-button:focus-visible,
+.appointment-button:focus-visible,
+.calendar-button:focus-visible,
+.calendar-day:focus-visible,
+.calendar-time:focus-visible,
+.calendar-header button:focus-visible,
+.modal-close:focus-visible,
+.modal-actions button:focus-visible,
+.booked-actions button:focus-visible,
+.success-actions button:focus-visible,
+.success-actions a:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+
 
 /* ACESSIBILIDADE DAS ANIMAÇÕES */
 

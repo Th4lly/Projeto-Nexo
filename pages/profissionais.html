@@ -65,7 +65,7 @@
           <span class="nav-icon">
             <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
-                d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39a5.974 5.974 0 0 0 0 0l8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
+                d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39a5.974 5.974 0 0 0 0 0l8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.095 0 2.075.44 2.8 1.14.725-.7 1.705-1.14 2.8-1.14 2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
                 fill="#202023" />
             </svg>
           </span>
@@ -117,7 +117,7 @@
 
           <!-- Dra. Helena Souza -->
 
-          <article class="professional-card">
+          <article class="professional-card" data-professional="helena">
 
             <div class="professional-info">
               <span class="professional-avatar">
@@ -130,17 +130,58 @@
               </div>
             </div>
 
-            <p class="schedule-label">Próximos horários</p>
+            <div class="booking-options">
 
-            <div class="schedule-options" role="group" aria-label="Horários de Dra. Helena Souza">
-              <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
-              <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
-              <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
+              <p class="schedule-label">Próximos horários</p>
+
+              <div class="schedule-options" role="group" aria-label="Horários de Dra. Helena Souza">
+                <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
+                <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
+                <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
+              </div>
+
+              <button type="button" class="calendar-button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2"/>
+                  <path d="M16 3v4M8 3v4M3 10h18"/>
+                </svg>
+                Escolher outra data
+              </button>
+
+              <p class="selected-schedule" hidden></p>
+
+              <button type="button" class="appointment-button">
+                Agendar consulta
+              </button>
+
             </div>
 
-            <button type="button" class="appointment-button">
-              Agendar consulta
-            </button>
+            <!-- Consulta agendada -->
+
+            <div class="appointment-booked" hidden>
+
+              <p class="booked-status">
+                <span aria-hidden="true">✓</span>
+                Consulta agendada
+              </p>
+
+              <div class="booked-details">
+                <p class="booked-date"></p>
+                <p class="booked-time"></p>
+              </div>
+
+              <div class="booked-actions">
+                <button type="button" class="reschedule-button">
+                  Reagendar
+                </button>
+
+                <button type="button" class="cancel-booking-button">
+                  Cancelar consulta
+                </button>
+              </div>
+
+            </div>
 
             <p class="appointment-feedback" role="status"></p>
 
@@ -148,7 +189,7 @@
 
           <!-- Dr. Lucas Almeida -->
 
-          <article class="professional-card">
+          <article class="professional-card" data-professional="lucas">
 
             <div class="professional-info">
               <span class="professional-avatar">
@@ -161,17 +202,58 @@
               </div>
             </div>
 
-            <p class="schedule-label">Próximos horários</p>
+            <div class="booking-options">
 
-            <div class="schedule-options" role="group" aria-label="Horários de Dr. Lucas Almeida">
-              <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
-              <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
-              <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
+              <p class="schedule-label">Próximos horários</p>
+
+              <div class="schedule-options" role="group" aria-label="Horários de Dr. Lucas Almeida">
+                <button type="button" class="schedule-button" aria-pressed="false">Ter 09h</button>
+                <button type="button" class="schedule-button" aria-pressed="false">Qui 14h</button>
+                <button type="button" class="schedule-button" aria-pressed="false">Sex 11h</button>
+              </div>
+
+              <button type="button" class="calendar-button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2"/>
+                  <path d="M16 3v4M8 3v4M3 10h18"/>
+                </svg>
+                Escolher outra data
+              </button>
+
+              <p class="selected-schedule" hidden></p>
+
+              <button type="button" class="appointment-button">
+                Agendar consulta
+              </button>
+
             </div>
 
-            <button type="button" class="appointment-button">
-              Agendar consulta
-            </button>
+            <!-- Consulta agendada -->
+
+            <div class="appointment-booked" hidden>
+
+              <p class="booked-status">
+                <span aria-hidden="true">✓</span>
+                Consulta agendada
+              </p>
+
+              <div class="booked-details">
+                <p class="booked-date"></p>
+                <p class="booked-time"></p>
+              </div>
+
+              <div class="booked-actions">
+                <button type="button" class="reschedule-button">
+                  Reagendar
+                </button>
+
+                <button type="button" class="cancel-booking-button">
+                  Cancelar consulta
+                </button>
+              </div>
+
+            </div>
 
             <p class="appointment-feedback" role="status"></p>
 
@@ -179,7 +261,7 @@
 
           <!-- Dr. Carlos Silva -->
 
-          <article class="professional-card">
+          <article class="professional-card" data-professional="carlos">
 
             <div class="professional-info">
               <span class="professional-avatar">
@@ -192,17 +274,58 @@
               </div>
             </div>
 
-            <p class="schedule-label">Próximos horários</p>
+            <div class="booking-options">
 
-            <div class="schedule-options" role="group" aria-label="Horários de Dr. Carlos Silva">
-              <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
-              <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
-              <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
+              <p class="schedule-label">Próximos horários</p>
+
+              <div class="schedule-options" role="group" aria-label="Horários de Dr. Carlos Silva">
+                <button type="button" class="schedule-button" aria-pressed="false">Seg 08h</button>
+                <button type="button" class="schedule-button" aria-pressed="false">Qua 15h</button>
+                <button type="button" class="schedule-button" aria-pressed="false">Qui 17h</button>
+              </div>
+
+              <button type="button" class="calendar-button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2"/>
+                  <path d="M16 3v4M8 3v4M3 10h18"/>
+                </svg>
+                Escolher outra data
+              </button>
+
+              <p class="selected-schedule" hidden></p>
+
+              <button type="button" class="appointment-button">
+                Agendar consulta
+              </button>
+
             </div>
 
-            <button type="button" class="appointment-button">
-              Agendar consulta
-            </button>
+            <!-- Consulta agendada -->
+
+            <div class="appointment-booked" hidden>
+
+              <p class="booked-status">
+                <span aria-hidden="true">✓</span>
+                Consulta agendada
+              </p>
+
+              <div class="booked-details">
+                <p class="booked-date"></p>
+                <p class="booked-time"></p>
+              </div>
+
+              <div class="booked-actions">
+                <button type="button" class="reschedule-button">
+                  Reagendar
+                </button>
+
+                <button type="button" class="cancel-booking-button">
+                  Cancelar consulta
+                </button>
+              </div>
+
+            </div>
 
             <p class="appointment-feedback" role="status"></p>
 
@@ -246,7 +369,7 @@
       <span>
         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
-            d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39 8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
+            d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39a5.974 5.974 0 0 0 0 0l8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.535 0 2.92.875 3.59 2.255a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 7.59 1.745c0 1.07-.415 2.075-1.17 2.83Z"
             fill="#202023" />
         </svg>
       </span>
@@ -277,32 +400,189 @@
 
   </nav>
 
-  <!-- Modal de agendamento -->
+  <!-- Modal de seleção de data e horário -->
+
+  <dialog class="appointment-modal calendar-modal" id="calendarModal" aria-labelledby="calendarTitle">
+
+    <div class="modal-header">
+
+      <h2 id="calendarTitle">Escolher data e horário</h2>
+
+      <button type="button" class="modal-close" id="closeCalendar" aria-label="Fechar calendário">
+        ×
+      </button>
+
+    </div>
+
+    <div class="modal-professional">
+
+      <img id="calendarPhoto" class="modal-professional-photo" alt="">
+
+      <div>
+        <h3 id="calendarProfessional"></h3>
+        <p id="calendarSpecialty"></p>
+      </div>
+
+    </div>
+
+    <!-- Navegação entre os meses -->
+
+    <div class="calendar-header">
+
+      <button type="button" id="previousMonth" aria-label="Mês anterior">
+        ‹
+      </button>
+
+      <h3 id="calendarMonth" aria-live="polite"></h3>
+
+      <button type="button" id="nextMonth" aria-label="Próximo mês">
+        ›
+      </button>
+
+    </div>
+
+    <!-- Dias da semana -->
+
+    <div class="calendar-weekdays" aria-hidden="true">
+      <span>Dom</span>
+      <span>Seg</span>
+      <span>Ter</span>
+      <span>Qua</span>
+      <span>Qui</span>
+      <span>Sex</span>
+      <span>Sáb</span>
+    </div>
+
+    <!-- Dias gerados pelo JavaScript -->
+
+    <div class="calendar-days" id="calendarDays"></div>
+
+    <div class="calendar-legend">
+
+      <span>
+        <i class="legend-available" aria-hidden="true"></i>
+        Disponível
+      </span>
+
+      <span>
+        <i class="legend-selected" aria-hidden="true"></i>
+        Selecionado
+      </span>
+
+    </div>
+
+    <!-- Horários disponíveis -->
+
+    <div class="calendar-schedules">
+
+      <h3>Horários disponíveis</h3>
+
+      <p id="calendarDateLabel" aria-live="polite">
+        Selecione uma data no calendário.
+      </p>
+
+      <div class="calendar-times" id="calendarTimes" role="group" aria-label="Horários disponíveis"></div>
+
+    </div>
+
+    <div class="calendar-summary" id="calendarSummary" hidden>
+
+      <p>Data e horário selecionados</p>
+
+      <strong id="calendarSelected"></strong>
+
+    </div>
+
+    <p class="appointment-feedback" id="calendarFeedback" role="status"></p>
+
+    <div class="modal-actions">
+
+      <button type="button" class="modal-secondary" id="cancelCalendar">
+        Voltar
+      </button>
+
+      <button type="button" class="modal-primary" id="selectCalendar" disabled>
+        Selecionar
+      </button>
+
+    </div>
+
+  </dialog>
+
+  <!-- Modal de confirmação de agendamento -->
 
   <dialog class="appointment-modal" id="appointmentModal" aria-labelledby="modalTitle">
 
-    <h2 id="modalTitle">Confirmar agendamento</h2>
+    <div class="modal-header">
 
-    <p>Confira os dados da sua consulta.</p>
+      <h2 id="modalTitle">Confirmar agendamento</h2>
+
+      <button type="button" class="modal-close" id="closeAppointment" aria-label="Fechar confirmação">
+        ×
+      </button>
+
+    </div>
+
+    <p id="modalDescription">
+      Confira os dados da sua consulta antes de confirmar.
+    </p>
+
+    <div class="modal-professional">
+
+      <img id="modalPhoto" class="modal-professional-photo" alt="">
+
+      <div>
+        <h3 id="modalProfessional"></h3>
+        <p id="modalSpecialty"></p>
+      </div>
+
+    </div>
 
     <div class="modal-details">
 
-      <p>
-        <strong>Profissional:</strong>
-        <span id="modalProfessional"></span>
-      </p>
+      <div class="detail-row">
 
-      <p>
-        <strong>Especialidade:</strong>
-        <span id="modalSpecialty"></span>
-      </p>
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/>
+          <path d="M16 3v4M8 3v4M3 10h18"/>
+        </svg>
 
-      <p>
-        <strong>Horário:</strong>
-        <span id="modalSchedule"></span>
-      </p>
+        <div>
+          <span>Data da consulta</span>
+          <strong id="modalDate"></strong>
+        </div>
 
-      <p>Atendimento gratuito</p>
+      </div>
+
+      <div class="detail-row">
+
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+
+        <div>
+          <span>Horário</span>
+          <strong id="modalSchedule"></strong>
+        </div>
+
+      </div>
+
+      <div class="detail-row">
+
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1.1-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>
+        </svg>
+
+        <div>
+          <span>Valor da consulta</span>
+          <strong>Atendimento gratuito</strong>
+        </div>
+
+      </div>
 
     </div>
 
@@ -310,25 +590,181 @@
       Agendamento simulado para fins acadêmicos.
     </p>
 
+    <p class="appointment-feedback" id="modalFeedback" role="status"></p>
+
     <div class="modal-actions">
 
       <button type="button" id="cancelAppointment">
-        Cancelar
+        Voltar
       </button>
 
       <button type="button" id="confirmAppointment">
-        Confirmar
+        Confirmar consulta
       </button>
 
     </div>
 
   </dialog>
 
-  <script src="../javascript/profissionais.js"></script>
+  <!-- Modal de agendamento realizado -->
+
+  <dialog class="appointment-modal success-modal" id="successModal" aria-labelledby="successTitle">
+
+    <div class="success-heading">
+
+      <div class="success-icon" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="m5 12 4 4L19 6"/>
+        </svg>
+      </div>
+
+      <h2 id="successTitle">Consulta agendada!</h2>
+
+      <p id="successMessage">
+        Seu agendamento foi realizado com sucesso.
+        Mais um passo no cuidado com você.
+      </p>
+
+    </div>
+
+    <div class="success-details">
+
+      <div class="modal-professional">
+
+        <img id="successPhoto" class="modal-professional-photo" alt="">
+
+        <div>
+          <h3 id="successProfessional"></h3>
+          <p id="successSpecialty"></p>
+        </div>
+
+      </div>
+
+      <div class="detail-row">
+
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/>
+          <path d="M16 3v4M8 3v4M3 10h18"/>
+        </svg>
+
+        <strong id="successDate"></strong>
+
+      </div>
+
+      <div class="detail-row">
+
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+
+        <strong id="successSchedule"></strong>
+
+      </div>
+
+      <div class="detail-row">
+
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1.1-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>
+        </svg>
+
+        <strong>Atendimento gratuito</strong>
+
+      </div>
+
+    </div>
+
+    <div class="agenda-notice" id="agendaNotice">
+      Sua consulta foi adicionada à sua agenda Nexo.
+    </div>
+
+    <div class="success-actions">
+
+      <a href="../index.html#nexo-agenda" class="modal-primary" id="viewAgenda">
+        Ver minha agenda
+      </a>
+
+      <button type="button" class="continue-button" id="closeSuccess">
+        Continuar navegando
+      </button>
+
+    </div>
+
+    <p class="modal-note">
+      Agendamento demonstrativo.
+    </p>
+
+  </dialog>
+
+  <!-- Modal de cancelamento de consulta -->
+
+  <dialog class="appointment-modal" id="cancelModal" aria-labelledby="cancelTitle">
+
+    <div class="modal-header">
+
+      <h2 id="cancelTitle">Cancelar consulta?</h2>
+
+      <button type="button" class="modal-close" id="closeCancel" aria-label="Fechar cancelamento">
+        ×
+      </button>
+
+    </div>
+
+    <p>
+      Tem certeza de que deseja cancelar este agendamento?
+    </p>
+
+    <div class="modal-details">
+
+      <p>
+        <strong>Profissional:</strong>
+        <span id="cancelProfessional"></span>
+      </p>
+
+      <p>
+        <strong>Data:</strong>
+        <span id="cancelDate"></span>
+      </p>
+
+      <p>
+        <strong>Horário:</strong>
+        <span id="cancelSchedule"></span>
+      </p>
+
+    </div>
+
+    <p class="modal-note">
+      Você poderá realizar um novo agendamento posteriormente.
+    </p>
+
+    <p class="appointment-feedback" id="cancelFeedback" role="status"></p>
+
+    <div class="modal-actions">
+
+      <button type="button" class="modal-secondary" id="keepAppointment">
+        Manter consulta
+      </button>
+
+      <button type="button" class="modal-danger" id="confirmCancellation">
+        Sim, cancelar
+      </button>
+
+    </div>
+
+  </dialog>
+
+  <!-- Scripts -->
 
   <script src="../javascript/conta.js"></script>
   <script src="../javascript/conta-ui.js"></script>
-
+  <script src="../javascript/profissionais.js"></script>
   <script src="../javascript/acessibilidade.js"></script>
+
 </body>
+
 </html>
