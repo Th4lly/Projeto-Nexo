@@ -95,9 +95,23 @@ header h1 {
     line-height: 1.5;
 }
 
+/* Organização dos botões no mobile */
+
+.botoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 40px;
+}
+
 .botao-jornada,
 .tenho-conta {
-    margin-top: 40px;
+    width: 170px;
+    margin-top: 0;
     padding: 10px 22px;
 
     border: 0;
@@ -112,6 +126,7 @@ header h1 {
 
     cursor: pointer;
     text-decoration: none;
+    text-align: center;
 
     display: inline-block;
     transition: all 0.2s ease-in-out;
@@ -130,8 +145,7 @@ header h1 {
 }
 
 .cards-desktop,
-.descricao,
-.tenho-conta {
+.descricao {
     display: none;
 }
 
@@ -237,6 +251,7 @@ header h1 {
 
     .botao-jornada,
     .tenho-conta {
+        width: auto;
         margin-top: 0;
         padding: 14px 28px;
 
