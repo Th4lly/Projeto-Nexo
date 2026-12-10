@@ -173,15 +173,15 @@
                 <div class="reco-grid">
 
                     <a href="pages/biblioteca.html" class="reco-card">
-                        <img src="img/caixa.png" alt="Conteúdo recomendado 1">
+                        <img src="/img/colagens/collagem megafone.png" alt="Conteúdo recomendado 1">
                     </a>
 
                     <a href="pages/biblioteca.html" class="reco-card">
-                        <img src="img/caixa.png" alt="Conteúdo recomendado 2">
+                        <img src="/img/colagens/collagem menino lendo.png" alt="Conteúdo recomendado 2">
                     </a>
 
-                    <a href="pages/biblioteca.html" class="reco-card">
-                        <img src="img/caixa.png" alt="Conteúdo recomendado 3">
+                    <a href="pages/forum.html" class="reco-card">
+                        <img src="/img/colagens/collagem vai no seu tempo.png" alt="Conteúdo recomendado 3">
                     </a>
 
                 </div>
@@ -441,6 +441,7 @@
         </section>
 
         <!-- ========== DOAÇÕES ========== -->
+
         <section class="section donations" id="doacoes">
             <div class="container">
 
@@ -514,31 +515,24 @@
         <!-- ========== CALENDÁRIO ========== -->
         <section class="nexo-agenda" id="nexo-agenda">
 
+            <!-- Cabeçalho da seção -->
             <div class="agenda-header">
                 <h2>Agenda Nexo</h2>
                 <p>Acompanhe suas consultas e organize seus eventos e compromissos pessoais.</p>
             </div>
 
+            <!-- Calendário + próximos compromissos -->
             <div class="agenda-grid">
 
                 <div class="agenda-calendar-card">
 
                     <div class="agenda-calendar-header">
-
-                        <button type="button" id="agendaPrev" aria-label="Mês anterior">
-                            ❮
-                        </button>
-
+                        <button type="button" id="agendaPrev" aria-label="Mês anterior">❮</button>
                         <h3 id="agendaMonth"></h3>
-
-                        <button type="button" id="agendaNext" aria-label="Próximo mês">
-                            ❯
-                        </button>
-
+                        <button type="button" id="agendaNext" aria-label="Próximo mês">❯</button>
                     </div>
 
                     <div class="agenda-weekdays">
-
                         <div>Dom</div>
                         <div>Seg</div>
                         <div>Ter</div>
@@ -546,7 +540,6 @@
                         <div>Qui</div>
                         <div>Sex</div>
                         <div>Sáb</div>
-
                     </div>
 
                     <div id="agendaDays" class="agenda-days"></div>
@@ -554,60 +547,44 @@
                 </div>
 
                 <div class="agenda-sidebar">
-
                     <h3>Próximos Compromissos</h3>
-
                     <div id="agendaUpcoming"></div>
-
                 </div>
 
             </div>
 
-            <div class="agenda-events-day">
+            <!-- Compromissos do dia + formulário, lado a lado -->
+            <div class="agenda-bottom">
 
-                <h3>Compromissos da Data Selecionada</h3>
-
-                <div id="agendaSelectedEvents">
-                    Selecione uma data.
+                <div class="agenda-events-day">
+                    <h3>Compromissos da Data Selecionada</h3>
+                    <div id="agendaSelectedEvents">Selecione uma data.</div>
                 </div>
 
-            </div>
+                <div class="agenda-form">
+                    <h3>Criar / Editar Evento</h3>
 
-            <div class="agenda-form">
+                    <div class="agenda-selected-date">
+                        📅 <span id="agendaSelectedDate">Nenhuma data selecionada</span>
+                    </div>
 
-                <h3>Criar / Editar Evento</h3>
+                    <input type="text" id="agendaTitle" placeholder="Título do evento" aria-label="Título do evento">
 
-                <div class="agenda-selected-date">
+                    <input type="time" id="agendaTime" aria-label="Horário do evento">
 
-                    📅 <span id="agendaSelectedDate">
-                        Nenhuma data selecionada
-                    </span>
+                    <textarea id="agendaDescription" placeholder="Descrição do evento"
+                        aria-label="Descrição do evento"></textarea>
 
-                </div>
-
-                <input type="text" id="agendaTitle" placeholder="Título do evento" aria-label="Título do evento">
-
-                <input type="time" id="agendaTime" aria-label="Horário do evento">
-
-                <textarea id="agendaDescription" placeholder="Descrição do evento"
-                    aria-label="Descrição do evento"></textarea>
-
-                <div class="agenda-actions">
-
-                    <button type="button" id="agendaSave">
-                        Salvar Evento
-                    </button>
-
-                    <button type="button" id="agendaUpdate" hidden>
-                        Atualizar Evento
-                    </button>
+                    <div class="agenda-actions">
+                        <button type="button" id="agendaSave">Salvar Evento</button>
+                        <button type="button" id="agendaUpdate" hidden>Atualizar Evento</button>
+                    </div>
 
                 </div>
 
             </div>
 
         </section>
-
         <!-- ========== CHAMADA FINAL ========== -->
         <section class="cta-section" id="acesso">
             <div class="container">
