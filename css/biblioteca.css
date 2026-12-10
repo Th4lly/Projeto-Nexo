@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
@@ -864,13 +865,16 @@ a {
   }
 
   .mobile-header {
+    position: relative;
+    z-index: 11;
+
     min-height: 56px;
     margin: 0 -18px 12px;
     padding: 0 18px;
 
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 8px;
 
     background: linear-gradient(
       100deg,
@@ -883,6 +887,7 @@ a {
 
   .mobile-header h1 {
     flex: 1;
+    min-width: 0;
     font-size: 17px;
     font-weight: 500;
   }
@@ -898,6 +903,48 @@ a {
   .mobile-header .profile-avatar {
     width: 30px;
     height: 30px;
+    flex-shrink: 0;
+  }
+
+  /* Menu da conta no mobile */
+
+  .mobile-header .account-menu {
+    flex-shrink: 0;
+    max-width: 50%;
+  }
+
+  .mobile-header .account-toggle {
+    min-height: 44px;
+    max-width: 100%;
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .mobile-header .account-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mobile-header .account-name {
+    max-width: 85px;
+    font-size: 11px;
+  }
+
+  .mobile-header .account-label {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .mobile-header .account-chevron {
+    width: 14px;
+    height: 14px;
+  }
+
+  .mobile-header .account-dropdown {
+    top: calc(100% + 8px);
+    right: 0;
+    width: 220px;
+    max-width: calc(100vw - 36px);
   }
 
   .page-heading {
@@ -951,6 +998,8 @@ a {
     padding: 8px 0;
   }
 
+  /* Navegação inferior */
+
   .mobile-navigation {
     position: fixed;
     z-index: 10;
@@ -976,6 +1025,7 @@ a {
     flex: 1;
     min-width: 0;
     min-height: 44px;
+    padding: 0 2px;
 
     display: flex;
     flex-direction: column;
@@ -984,12 +1034,17 @@ a {
     gap: 5px;
 
     color: #70736f;
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .mobile-navigation a span {
     font-size: 19px;
     line-height: 1;
+  }
+
+  .mobile-navigation a svg {
+    width: 22px;
+    height: 22px;
   }
 
   .mobile-navigation a.selected {
@@ -1099,9 +1154,34 @@ a {
   }
 }
 
+/* Celulares menores */
+
 @media (max-width: 360px) {
-  .mobile-navigation a {
+
+  .mobile-header {
+    gap: 5px;
+  }
+
+  .mobile-header h1 {
+    font-size: 15px;
+  }
+
+  .mobile-header .account-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mobile-header .account-name {
+    max-width: 65px;
     font-size: 10px;
+  }
+
+  .mobile-header .account-label {
+    font-size: 9px;
+  }
+
+  .mobile-navigation a {
+    font-size: 9px;
   }
 }
 
