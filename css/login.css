@@ -1,3 +1,4 @@
+
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
 :root {
@@ -9,7 +10,7 @@
     --cor-verde: #2f4d2f;
     --cor-destaque: #5b1d48;
     --cor-cartao: #f8fbff;
-    --cor-campo: #a8b8ae;
+    --cor-campo: #c4d0c5;
     --cor-divisoria: #d8cbd5;
 }
 
@@ -21,143 +22,285 @@
 
 body {
     min-height: 100vh;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     padding: 20px 28px;
+
     background: var(--cor-verde);
+
     font-family: var(--fonte-primaria);
     color: var(--cor-texto-primaria);
 }
 
 /* Cabeçalho */
+
 body > section {
-    width: min(100%, 360px);
-    padding: 28px 20px 0;
+    width: min(100%, 400px);
+
+    padding: 32px 24px 0;
+
     border-radius: 20px 20px 0 0;
+
     background-color: var(--cor-cartao);
+
     text-align: center;
 }
 
 .logo {
     display: block;
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 8px;
-    border-radius: 50%;
-    background-color: #ffffff;
+
+    width: 130px;
+    max-width: 100%;
+    height: auto;
+
+    margin: 0 auto 12px;
+
+    border-radius: 0;
+    background-color: transparent;
+
     object-fit: contain;
 }
 
 body > section h1 {
-    margin-bottom: 2px;
-    font-size: 30px;
+    margin-bottom: 4px;
+
+    font-size: 36px;
     font-weight: 600;
 }
 
 .subtitle {
-    font-size: 16px;
+    font-size: 20px;
 }
 
 body > section p:last-child {
-    margin-top: 2px;
-    font-size: 11px;
+    margin-top: 4px;
+    font-size: 14px;
 }
 
 /* Cartão do formulário */
+
 .login-card {
-    width: min(100%, 360px);
-    padding: 22px 20px 30px;
+    width: min(100%, 400px);
+
+    padding: 28px 24px 36px;
+
     border-radius: 0 0 20px 20px;
+
     background-color: var(--cor-cartao);
 }
 
 #loginForm {
     display: flex;
     flex-direction: column;
+
     width: 100%;
 }
 
 #loginForm > label[for="email"],
 #loginForm > label[for="password"] {
-    margin: 10px 0 4px;
-    font-size: 12px;
-    font-weight: 500;
+    margin: 16px 0 7px;
+
+    font-size: 15px;
+    font-weight: 600;
 }
 
-#loginForm input[type="email"],
-#loginForm input[type="password"] {
+/* Campos de e-mail e senha */
+
+.input-icon,
+.password-box {
+    display: flex;
+    align-items: center;
+
     width: 100%;
-    height: 40px;
-    padding: 0 14px;
-    border: 0;
-    border-radius: 999px;
-    outline: none;
+    height: 48px;
+
+    padding: 0 16px;
+
+    border: 1px solid rgba(47, 77, 47, 0.15);
+    border-radius: 28px;
+
     background-color: var(--cor-campo);
+
+    transition: background-color 0.2s ease;
+}
+
+.input-icon > i,
+.password-box > i {
+    flex-shrink: 0;
+
+    font-size: 19px;
+    color: var(--cor-verde);
+}
+
+.input-icon input,
+.password-box input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0 12px;
+
+    border: none;
+    outline: none;
+
+    background-color: transparent;
+
     color: var(--cor-texto-primaria);
+
     font: inherit;
-    font-size: 11px;
+    font-size: 14px;
 }
 
 #loginForm input::placeholder {
-    color: #66736b;
+    color: #454f46;
 }
 
-#loginForm input[type="email"]:focus,
-#loginForm input[type="password"]:focus {
-    box-shadow: 0 0 0 2px var(--cor-verde);
+.input-icon:focus-within,
+.password-box:focus-within {
+    outline: 2px solid var(--cor-verde);
+    outline-offset: 2px;
+
+    background-color: #e0e8e1;
 }
 
-/* Lembre de mim */
-#loginForm > label[for="remember"] {
+/* Mostrar e ocultar senha */
+
+.toggle-password {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 36px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: transparent;
+
+    color: var(--cor-verde);
+    font-size: 19px;
+
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: var(--cor-destaque);
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--cor-verde);
+    outline-offset: 2px;
+}
+
+/* Opções de login */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 16px;
+}
+
+/* Lembrar meu e-mail */
+
+.login-options label {
     display: flex;
     align-items: center;
+
     gap: 8px;
-    margin-top: 12px;
-    font-size: 11px;
+
+    font-size: 13px;
+
+    cursor: pointer;
 }
 
 #remember {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
     accent-color: var(--cor-verde);
+
+    cursor: pointer;
 }
 
 /* Esqueceu a senha */
-#loginForm > p:nth-of-type(1) {
-    margin-top: -18px;
-    text-align: right;
-    font-size: 10px;
+
+.forgot-password {
+    font-size: 13px;
 }
 
 a {
     color: var(--cor-verde);
 }
 
-#loginForm > p:nth-of-type(1) a,
-#loginForm > p:nth-of-type(3) a {
+.forgot-password a,
+.register-link a {
     text-decoration: underline;
 }
 
-/* Botão Entrar */
-#loginForm > button {
-    width: 65%;
-    min-height: 40px;
-    align-self: center;
-    margin-top: 28px;
-    border: 0;
-    border-radius: 999px;
-    background-color: var(--cor-destaque);
-    color: var(--cor-texto-secundaria);
-    font: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
+.forgot-password a:hover,
+.register-link a:hover {
+    color: var(--cor-destaque);
 }
 
-#loginForm > button:hover {
+/* Feedback do formulário */
+
+.feedback {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.feedback:not(:empty) {
+    margin-top: 18px;
+}
+
+/* Botão Entrar */
+
+#loginForm > button {
+    width: 75%;
+    min-height: 48px;
+
+    align-self: center;
+
+    margin-top: 30px;
+
+    border: none;
+    border-radius: 28px;
+
+    background-color: var(--cor-destaque);
+    color: var(--cor-texto-secundaria);
+
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: filter 0.2s ease,
+                transform 0.2s ease;
+}
+
+#loginForm > button:hover:not(:disabled) {
     filter: brightness(1.1);
+    transform: translateY(-2px);
 }
 
 #loginForm > button:focus-visible {
@@ -165,62 +308,60 @@ a {
     outline-offset: 3px;
 }
 
-/* Separador "ou" */
-#loginForm > p:nth-of-type(2) {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 12px 0;
-    font-size: 10px;
+#loginForm > button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
 }
 
-#loginForm > p:nth-of-type(2)::before,
-#loginForm > p:nth-of-type(2)::after {
-    height: 1px;
-    flex: 1;
-    background-color: var(--cor-divisoria);
-    content: "";
-}
-
-/* Botão de login do Google */
-.google-signin {
-    display: flex;
-    justify-content: center;
-    margin: 8px auto;
+.feedback:not(:empty) + button {
+    margin-top: 18px;
 }
 
 /* Link para cadastro */
-#loginForm > p:nth-of-type(3) {
-    margin-top: 14px;
+
+.register-link {
+    margin-top: 26px;
+
     text-align: center;
-    font-size: 10px;
+    font-size: 13px;
 }
 
-/* Desktop: cartão horizontal, compacto e alinhado */
+.register-link a {
+    font-weight: 600;
+}
+
+/* Desktop: cartão horizontal e alinhado */
+
 @media (min-width: 700px) {
+
     body {
         display: grid;
+
         grid-template-columns: repeat(
             2,
-            minmax(0, min(330px, calc((100vw - 64px) / 2)))
+            minmax(0, min(420px, calc((100vw - 64px) / 2)))
         );
+
         justify-content: center;
         align-content: center;
         align-items: stretch;
+
         padding: 32px;
+
         background: linear-gradient(
-    to bottom,
-    var(--cor-verde) 0%,
-    var(--cor-verde) 48%,
-    var(--cor-destaque) 100%
-);
+            to bottom,
+            var(--cor-verde) 0%,
+            var(--cor-verde) 48%,
+            var(--cor-destaque) 100%
+        );
     }
 
     body > section,
     .login-card {
         width: 100%;
         max-width: none;
-        min-height: 430px;
+        min-height: 480px;
+
         background-color: var(--cor-cartao);
     }
 
@@ -229,25 +370,33 @@ a {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        padding: 28px;
+
+        padding: 32px;
+
         border-radius: 20px 0 0 20px;
+
         text-align: center;
     }
 
     .login-card {
         display: flex;
         align-items: center;
-        padding: 28px;
+
+        padding: 36px;
+
         border-radius: 0 20px 20px 0;
     }
 
     #loginForm {
         width: 100%;
     }
+
 }
 
 /* Celular: conteúdo empilhado */
+
 @media (max-width: 699px) {
+
     body {
         display: flex;
         flex-direction: column;
@@ -255,7 +404,7 @@ a {
 
     body > section,
     .login-card {
-        width: min(100%, 360px);
+        width: min(100%, 400px);
     }
 
     body > section {
@@ -265,12 +414,62 @@ a {
     .login-card {
         border-radius: 0 0 20px 20px;
     }
+
+    .logo {
+        width: 105px;
+        height: auto;
+    }
+
+    body > section h1 {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 17px;
+    }
+
+    body > section p:last-child {
+        font-size: 12px;
+    }
+
+    .login-options label,
+    .forgot-password,
+    .register-link {
+        font-size: 12px;
+    }
+
+}
+
+/* Ajuste para celulares menores */
+
+@media (max-width: 380px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .login-card {
+        padding: 24px 20px 28px;
+    }
+
+    .login-options {
+        gap: 8px;
+    }
+
+    .login-options label,
+    .forgot-password {
+        font-size: 11px;
+    }
+
 }
 
 /* Ajuste para telas baixas */
+
 @media (max-height: 650px) {
+
     body {
         padding-top: 16px;
         padding-bottom: 16px;
     }
+
 }

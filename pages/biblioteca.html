@@ -1,16 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="theme-color" content="#2e5034">
-
   <title>Nexo | Biblioteca</title>
-
-  <link rel="icon" type="image/png" href="../img/favicon.png">
-
+  <link rel="icon" href="../img/favicon.png">
   <link rel="stylesheet" href="../css/biblioteca.css">
 </head>
 
@@ -19,17 +16,19 @@
   <div class="app">
 
     <aside class="sidebar">
-      <a href="/index.html" class="brand">
+
+      <a href="../index.html" class="brand">
         <span>Nexo</span>
         <span class="brand-leaf" aria-hidden="true">
-          <img class="logo" src="../img/projeto nexo img.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
+          <img class="logo" src="../img/logo.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
         </span>
       </a>
 
       <p class="sidebar-title">Menu</p>
 
       <nav class="sidebar-nav" aria-label="Menu principal">
-        <a href="/index.html" class="nav-item">
+
+        <a href="../index.html" class="nav-item">
           <span class="nav-icon">
             <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -40,7 +39,7 @@
           <span>Home</span>
         </a>
 
-        <a href="/pages/biblioteca.html" class="nav-item active">
+        <a href="biblioteca.html" class="nav-item active" aria-current="page">
           <span class="nav-icon">
             <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -51,7 +50,7 @@
           <span>Biblioteca</span>
         </a>
 
-        <a href="/pages/profissionais.html" class="nav-item">
+        <a href="profissionais.html" class="nav-item">
           <span class="nav-icon">
             <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path fill-rule="evenodd" clip-rule="evenodd"
@@ -62,12 +61,13 @@
           <span>Profissionais</span>
         </a>
 
-        <a href="/pages/doacoes.html" class="nav-item">
+        <a href="doacoes.html" class="nav-item">
           <span class="nav-icon">
-            <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39 8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
-                fill="#202023" />
+            <svg width="24" height="24" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>
             </svg>
           </span>
           <span>Doações</span>
@@ -81,27 +81,31 @@
                         </svg>
                     </span>Comunidade</a>
       </nav>
+
     </aside>
 
     <main class="main-content">
 
       <header class="desktop-header">
+
         <a href="../index.html" class="brand">
           <span>Nexo</span>
           <span class="brand-leaf" aria-hidden="true">
-            <img class="logo" src="../img/projeto nexo img.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
+            <img class="logo" src="../img/logo.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
           </span>
         </a>
 
         <button class="profile-avatar" aria-label="Perfil">
           G
         </button>
+
       </header>
 
       <section class="library-page" id="library-page">
 
         <header class="mobile-header">
-          <a href="#" class="back-button" aria-label="Voltar">
+
+          <a href="../index.html" class="back-button" aria-label="Voltar">
             ←
           </a>
 
@@ -110,6 +114,7 @@
           <button class="profile-avatar" aria-label="Perfil">
             G
           </button>
+
         </header>
 
         <div class="page-heading">
@@ -117,6 +122,7 @@
         </div>
 
         <form class="search-form" role="search">
+
           <label for="search-input" class="visually-hidden">
             Buscar artigos
           </label>
@@ -126,6 +132,7 @@
           <button type="submit" aria-label="Buscar">
             ⌕
           </button>
+
         </form>
 
         <div class="filters" aria-label="Categorias">
@@ -193,7 +200,6 @@
         <div class="article-body">
 
           <div class="article-cover" id="full-cover" role="img" aria-label="Imagem ilustrativa do artigo">
-
           </div>
 
           <div class="article-text">
@@ -216,7 +222,7 @@
 
   <nav class="mobile-navigation" aria-label="Navegação inferior">
 
-    <a href="/index.html">
+    <a href="../index.html">
       <span>
         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
@@ -227,7 +233,7 @@
       Início
     </a>
 
-    <a href="#" class="selected">
+    <a href="biblioteca.html" class="selected" aria-current="page">
       <span>
         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
@@ -238,18 +244,19 @@
       Biblioteca
     </a>
 
-    <a href="/pages/doacoes.html">
+    <a href="doacoes.html">
       <span>
-        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39 8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
-            fill="#202023" />
+        <svg width="24" height="24" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>
         </svg>
       </span>
       Doações
     </a>
 
-    <a href="/pages/profissionais.html">
+    <a href="profissionais.html">
       <span>
         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path fill-rule="evenodd" clip-rule="evenodd"
@@ -260,7 +267,7 @@
       Profissionais
     </a>
 
-    <a href="/pages/perfil.html">
+    <a href="perfil.html">
       <span>
         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path fill-rule="evenodd" clip-rule="evenodd"
@@ -282,7 +289,6 @@
       </button>
 
       <div class="modal-cover" id="modal-cover" role="img">
-
       </div>
 
       <div class="modal-content">
@@ -312,12 +318,11 @@
 
   </div>
 
-  <script src="../javascript/biblioteca.js"></script>
-
   <script src="../javascript/conta.js"></script>
   <script src="../javascript/conta-ui.js"></script>
-
+  <script src="../javascript/biblioteca.js"></script>
   <script src="../javascript/acessibilidade.js"></script>
+
 </body>
 
 </html>

@@ -1,16 +1,21 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXO || Doações</title>
+    <meta name="theme-color" content="#2e5034">
+
+    <title>Nexo | Doações</title>
+
     <link rel="stylesheet" href="../css/doacoes.css">
+    <link rel="icon" type="image/png" href="../img/favicon.png">
 </head>
 
 <body>
 
-    <!-- ========== SPRITE DE ÍCONES (declarados 1x, usados no mobile e no desktop) ========== -->
+    <!-- ÍCONES REUTILIZÁVEIS -->
+
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 
         <symbol id="i-inicio" viewBox="0 0 24 24">
@@ -24,8 +29,13 @@
         </symbol>
 
         <symbol id="i-doacoes" viewBox="0 0 24 24">
-            <path fill="currentColor"
-                d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39 8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z" />
+            <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" />
         </symbol>
 
         <symbol id="i-profissionais" viewBox="0 0 24 24">
@@ -40,52 +50,66 @@
 
     </svg>
 
-    <!-- ========== TOPO ========== -->
-    <header class="topbar">
+    <div class="app">
 
-        <!-- topo mobile -->
-        <div class="topbar-mobile">
-            <a href="../index.html" class="back-button" aria-label="Voltar">←</a>
-            <h1 class="apoiar">Quer apoiar?</h1>
-        </div>
+        <!-- MENU LATERAL -->
 
-        <!-- topo desktop -->
-        <div class="topbar-desktop">
+        <aside class="sidebar">
+
             <a href="../index.html" class="brand">
                 <span>Nexo</span>
-                <img src="../img/projeto nexo img.jpeg" alt="Logo Nexo">
-            </a>
-            <a href="perfil.html" class="profile-avatar" aria-label="Perfil">G</a>
-        </div>
 
-    </header>
-
-    <!-- ========== SIDEBAR (só desktop) ========== -->
-    <aside class="sidebar">
-
-        <p class="sidebar-title">Menu</p>
-
-        <nav class="sidebar-nav">
-
-            <a href="/index.html">
-                <svg class="icon" aria-hidden="true"><use href="#i-inicio" /></svg>
-                Home
+                <span class="brand-leaf" aria-hidden="true">
+                    <img
+                        class="logo"
+                        src="../img/logo.jpeg"
+                        alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
+                </span>
             </a>
 
-            <a href="/pages/biblioteca.html">
-                <svg class="icon" aria-hidden="true"><use href="#i-biblioteca" /></svg>
-                Biblioteca
-            </a>
+            <p class="sidebar-title">Menu</p>
 
-            <a href="/pages/profissionais.html">
-                <svg class="icon" aria-hidden="true"><use href="#i-profissionais" /></svg>
-                Profissionais
-            </a>
+            <nav class="sidebar-nav" aria-label="Menu principal">
 
-            <a href="/pages/doacoes.html" class="selected" aria-current="page">
-                <svg class="icon" aria-hidden="true"><use href="#i-doacoes" /></svg>
-                Doações
-            </a>
+                <a href="../index.html" class="nav-item">
+                    <span class="nav-icon">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-inicio" />
+                        </svg>
+                    </span>
+
+                    <span>Home</span>
+                </a>
+
+                <a href="biblioteca.html" class="nav-item">
+                    <span class="nav-icon">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-biblioteca" />
+                        </svg>
+                    </span>
+
+                    <span>Biblioteca</span>
+                </a>
+
+                <a href="profissionais.html" class="nav-item">
+                    <span class="nav-icon">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-profissionais" />
+                        </svg>
+                    </span>
+
+                    <span>Profissionais</span>
+                </a>
+
+                <a href="doacoes.html" class="nav-item active" aria-current="page">
+                    <span class="nav-icon">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-doacoes" />
+                        </svg>
+                    </span>
+
+                    <span>Doações</span>
+                </a>
 
               <a class="nav-item active" href="/pages/forum.html" aria-current="page"><span class="nav-icon">
                         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -97,109 +121,207 @@
 
         </nav>
 
-    </aside>
+        </aside>
 
-    <!-- ========== CONTEÚDO ( serve mobile e desktop) ========== -->
-    <main class="donation-page">
+        <main class="main-content">
 
-        <section class="hero-section">
-            <h2 class="section-title">
-                Sua <span>generosidade</span> pode fazer a diferença!
-            </h2>
-        </section>
+            <!-- CABEÇALHO DESKTOP -->
 
-        <section class="campaign-list">
+            <header class="desktop-header">
 
-            <article class="campaign-card" data-meta="5000" data-arrecadado="3100">
-                <h3>Kits de higiene para adolescentes</h3>
-                <p>Arrecadação de absorventes e itens de cuidado para jovens da rede pública.</p>
+                <a href="../index.html" class="brand">
+                    <span>Nexo</span>
 
-                <div class="progress-bar">
-                    <div class="progress-fill"></div>
+                    <span class="brand-leaf" aria-hidden="true">
+                        <img
+                            class="logo"
+                            src="../img/logo.jpeg"
+                            alt="Logo do Nexo">
+                    </span>
+                </a>
+
+                <a href="perfil.html" class="profile-avatar" aria-label="Perfil">
+                    G
+                </a>
+
+            </header>
+
+            <!-- CONTEÚDO DA PÁGINA -->
+
+            <section class="donation-page">
+
+                <!-- CABEÇALHO MOBILE -->
+
+                <header class="mobile-header">
+
+                    <a href="../index.html" class="back-button" aria-label="Voltar">
+                        ←
+                    </a>
+
+                    <h1>Doações</h1>
+
+                    <a href="perfil.html" class="profile-avatar" aria-label="Perfil">
+                        G
+                    </a>
+
+                </header>
+
+                <div class="page-heading">
+                    <h1>Doações</h1>
                 </div>
 
-                <div class="campaign-footer">
-                    <span class="campaign-value"></span>
-                    <span class="campaign-percent"></span>
-                </div>
+                <section class="hero-section">
 
-                <button class="donate-button" type="button">Quero ajudar</button>
-            </article>
+                    <h2 class="section-title">
+                        Sua <span>generosidade</span> pode fazer a diferença!
+                    </h2>
 
-            <article class="campaign-card" data-meta="8000" data-arrecadado="200">
-                <h3>Doação de Cestas Básicas</h3>
-                <p>Contribua para levar alimentos essenciais às famílias que precisam de apoio.</p>
+                </section>
 
-                <div class="progress-bar">
-                    <div class="progress-fill"></div>
-                </div>
+                <!-- CAMPANHAS -->
 
-                <div class="campaign-footer">
-                    <span class="campaign-value"></span>
-                    <span class="campaign-percent"></span>
-                </div>
+                <section class="campaign-list" aria-label="Campanhas de doação">
 
-                <button class="donate-button" type="button">Quero ajudar</button>
-            </article>
+                    <article class="campaign-card" data-meta="5000" data-arrecadado="3100">
 
-            <article class="campaign-card" data-meta="6200" data-arrecadado="1500">
-                <h3>Bazar Beneficente</h3>
-                <p>Participe desta iniciativa e ajude a transformar doações em novas oportunidades.</p>
+                        <h3>Kits de higiene para adolescentes</h3>
 
-                <div class="progress-bar">
-                    <div class="progress-fill"></div>
-                </div>
+                        <p>
+                            Arrecadação de absorventes e itens de cuidado para jovens da rede pública.
+                        </p>
 
-                <div class="campaign-footer">
-                    <span class="campaign-value"></span>
-                    <span class="campaign-percent"></span>
-                </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
 
-                <button class="donate-button" type="button">Quero ajudar</button>
-            </article>
+                        <div class="campaign-footer">
+                            <span class="campaign-value"></span>
+                            <span class="campaign-percent"></span>
+                        </div>
 
-        </section>
+                        <button class="donate-button" type="button">
+                            Quero ajudar
+                        </button>
 
-    </main>
+                    </article>
 
-    <!-- ========== MENU INFERIOR (só mobile) ========== -->
-    <footer class="footer-nav">
-        <nav>
+                    <article class="campaign-card" data-meta="8000" data-arrecadado="200">
 
-            <a href="/index.html">
-                <svg class="icon" aria-hidden="true"><use href="#i-inicio" /></svg>
-                Início
-            </a>
+                        <h3>Doação de Cestas Básicas</h3>
 
-            <a href="/pages/biblioteca.html">
-                <svg class="icon" aria-hidden="true"><use href="#i-biblioteca" /></svg>
-                Biblioteca
-            </a>
+                        <p>
+                            Contribua para levar alimentos essenciais às famílias que precisam de apoio.
+                        </p>
 
-            <a href="/pages/doacoes.html" class="active" aria-current="page">
-                <svg class="icon" aria-hidden="true"><use href="#i-doacoes" /></svg>
-                Doações
-            </a>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
 
-            <a href="/pages/profissionais.html">
-                <svg class="icon" aria-hidden="true"><use href="#i-profissionais" /></svg>
-                Profissionais
-            </a>
+                        <div class="campaign-footer">
+                            <span class="campaign-value"></span>
+                            <span class="campaign-percent"></span>
+                        </div>
 
-            <a href="/pages/perfil.html">
-                <svg class="icon" aria-hidden="true"><use href="#i-perfil" /></svg>
-                Perfil
-            </a>
+                        <button class="donate-button" type="button">
+                            Quero ajudar
+                        </button>
 
-        </nav>
-    </footer>
+                    </article>
 
+                    <article class="campaign-card" data-meta="6200" data-arrecadado="1500">
+
+                        <h3>Bazar Beneficente</h3>
+
+                        <p>
+                            Participe desta iniciativa e ajude a transformar doações em novas oportunidades.
+                        </p>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+
+                        <div class="campaign-footer">
+                            <span class="campaign-value"></span>
+                            <span class="campaign-percent"></span>
+                        </div>
+
+                        <button class="donate-button" type="button">
+                            Quero ajudar
+                        </button>
+
+                    </article>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- MENU INFERIOR MOBILE -->
+
+    <nav class="mobile-navigation" aria-label="Navegação inferior">
+
+        <a href="../index.html">
+            <span>
+                <svg class="icon" aria-hidden="true">
+                    <use href="#i-inicio" />
+                </svg>
+            </span>
+
+            Início
+        </a>
+
+        <a href="biblioteca.html">
+            <span>
+                <svg class="icon" aria-hidden="true">
+                    <use href="#i-biblioteca" />
+                </svg>
+            </span>
+
+            Biblioteca
+        </a>
+
+        <a href="doacoes.html" class="selected" aria-current="page">
+            <span>
+                <svg class="icon" aria-hidden="true">
+                    <use href="#i-doacoes" />
+                </svg>
+            </span>
+
+            Doações
+        </a>
+
+        <a href="profissionais.html">
+            <span>
+                <svg class="icon" aria-hidden="true">
+                    <use href="#i-profissionais" />
+                </svg>
+            </span>
+
+            Profissionais
+        </a>
+
+        <a href="perfil.html">
+            <span>
+                <svg class="icon" aria-hidden="true">
+                    <use href="#i-perfil" />
+                </svg>
+            </span>
+
+            Perfil
+        </a>
+
+    </nav>
+
+    <!-- SCRIPTS -->
+
+    <script src="../javascript/conta.js"></script>
+    <script src="../javascript/conta-ui.js"></script>
     <script src="../javascript/doacoes.js"></script>
+    <script src="../javascript/acessibilidade.js"></script>
 
-  <script src="../javascript/conta.js"></script>
-  <script src="../javascript/conta-ui.js"></script>
-
-  <script src="../javascript/acessibilidade.js"></script>
 </body>
 
 </html>
