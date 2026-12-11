@@ -1,4 +1,7 @@
 
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 /* ---------- 1. Variáveis ---------- */
 
 :root {
@@ -22,9 +25,9 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--text);
   font-family: 'Inter', Arial, sans-serif;
+  color: var(--text);
+  background: var(--background);
   font-size: 14px;
 }
 
@@ -44,6 +47,18 @@ a {
   text-decoration: none;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
 :focus-visible {
   outline: 3px solid var(--purple);
   outline-offset: 2px;
@@ -53,6 +68,7 @@ a {
 /* ---------- 3. Layout geral ---------- */
 
 .app {
+  position: relative;
   display: flex;
   min-height: 100vh;
 }
@@ -65,62 +81,81 @@ a {
 /* ---------- 4. Menu lateral ---------- */
 
 .sidebar {
+  position: relative;
   width: 176px;
   flex-shrink: 0;
-  background: #f0f1ef;
+  background: #f2f3f1;
   border-right: 1px solid var(--border);
 }
+
+/* Logo */
 
 .brand {
   height: 54px;
   padding: 0 22px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   color: white;
-  background: linear-gradient(100deg, var(--green), var(--green-light));
+  background: transparent;
 }
 
-.brand img{
-    width: 50px;
-    height: 50px;
-    padding: 8px;
-    margin-right: 8px;
-    border-radius: 50%;
-      background: linear-gradient(
-    100deg,
-    var(--green),
-    var(--green-light)
-
-  );
-    object-fit: contain;
-
-}
-
-.brand span {
-  font-size: 17px;
+.brand span:first-child {
+  font-size: 22px;
   font-weight: 600;
+  color: white;
+}
+
+.brand-leaf {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #d7e2ea;
+  border-radius: 50%;
+  background: white;
+  opacity: 1;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  background: transparent;
 }
 
 .sidebar-title {
-  padding: 22px 23px 10px;
+  padding: 26px 22px 14px;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
+  gap: 6px;
+  padding: 0 10px;
 }
 
 .nav-item {
-  min-height: 42px;
-  padding: 0 20px;
+  position: relative;
+  min-height: 46px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 12px;
-  border-right: 3px solid transparent;
+  border-radius: 9px;
+  transition: background-color 0.2s ease;
 }
 
 .nav-item:hover {
@@ -128,29 +163,97 @@ a {
 }
 
 .nav-item.active {
-  background: #e3e5e2;
-  border-right-color: var(--purple);
+  background: #eee3eb;
+  color: var(--purple);
   font-weight: 600;
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--purple);
 }
 
 .nav-icon {
   width: 20px;
-  text-align: center;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 20px;
-  color: #4c514c;
+  color: #202023;
+}
+
+.nav-icon svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.nav-item.active .nav-icon {
+  color: var(--purple);
+}
+
+.nav-item.active svg path[fill]:not([fill="none"]) {
+  fill: var(--purple);
 }
 
 /* ---------- 5. Cabeçalho desktop ---------- */
 
 .desktop-header {
+  position: relative;
   height: 54px;
   padding: 0 26px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  background: linear-gradient(100deg, var(--green), var(--green-light));
+  gap: 12px;
+  background: transparent;
+  z-index: 10;
 }
 
+@media (min-width: 621px) {
+  .app::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    background: linear-gradient(
+      100deg,
+      var(--green),
+      var(--green-light)
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sidebar .brand {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: #d9c0a5;
+  color: #513e31;
+  font-weight: 700;
+}
+
+/* Apelido do fórum no cabeçalho (classe própria, para o conta-ui.js não mexer) */
 .me-chip {
   display: flex;
   align-items: center;
@@ -160,94 +263,193 @@ a {
   font-weight: 600;
 }
 
-/* ---------- Menu da conta ---------- */
+.me-avatar {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: #d9c0a5;
+  color: #513e31;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.me-avatar svg,
+.me-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ---------- 6. Menu da conta ---------- */
 
 .account-menu {
-    position: absolute;
-    min-width: 0;
+  position: relative;
 }
 
 .account-toggle {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-height: 54px;
-    max-width: 240px;
-    padding: 7px 12px 7px 8px;
-    border: 1px solid #d6e4d6;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.9);
-    color: var(--ink);
-    cursor: pointer;
-    text-align: left;
-    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .account-toggle:hover,
 .account-toggle[aria-expanded="true"] {
-    background: white;
-    border-color: var(--green-600);
-    box-shadow: 0 4px 15px rgba(44, 115, 44, 0.08);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .account-avatar {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    border-radius: 50%;
-    background: var(--green-100);
-    color: var(--green-800);
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #e2e8e0;
+  color: var(--green);
 }
 
 .account-avatar img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Avatar da conta no fórum: círculo verde com ícone branco, igual ao das outras páginas */
+.account-avatar {
+  background: var(--green);
+  color: white;
+}
+
+.account-avatar svg {
+  width: 22px;
+  height: 22px;
 }
 
 .account-info {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .account-name {
-    display: block;
-    max-width: 140px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: var(--ink);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .account-label {
-    font-size: 0.74rem;
-    color: var(--muted);
-    white-space: nowrap;
+  font-size: 10px;
+  opacity: 0.85;
 }
 
 .account-chevron {
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
-    margin-left: 4px;
-    color: var(--muted);
-    transition: transform 0.2s;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
 }
 
 .account-toggle[aria-expanded="true"] .account-chevron {
-    transform: rotate(180deg);
+  transform: rotate(180deg);
 }
 
-/* ---------- 6. Página ---------- */
+/* Menu suspenso */
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 220px;
+  max-width: calc(100vw - 32px);
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  color: var(--text);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+  background: #f0f3ef;
+}
+
+.account-dropdown svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--green);
+}
+
+.account-divider {
+  height: 1px;
+  margin: 5px 8px;
+  background: var(--border);
+}
+
+.account-dropdown .account-logout,
+.account-dropdown .account-logout svg {
+  color: #b13c3c;
+}
+
+.account-dropdown .account-logout:hover {
+  background: #fff0f0;
+}
+
+.account-toggle:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.account-dropdown a:focus-visible,
+.account-dropdown button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* ---------- 7. Página ---------- */
 
 .library-page {
   min-height: calc(100vh - 54px);
@@ -287,7 +489,7 @@ a {
   font-weight: 600;
 }
 
-/* ---------- 7. Busca e filtros ---------- */
+/* ---------- 8. Busca e filtros ---------- */
 
 .search-form {
   position: relative;
@@ -362,7 +564,7 @@ a {
   background: rgba(255, 255, 255, 0.25);
 }
 
-/* ---------- Layout do conteúdo ---------- */
+/* ---------- 9. Layout do conteúdo ---------- */
 
 .layout {
   display: grid;
@@ -371,19 +573,26 @@ a {
   align-items: start;
 }
 
-/* Cards no estilo do site */
-
+/* Cards no estilo do site (mesma base do .article-card da Biblioteca) */
 .card {
+  --accent: var(--purple);
+
   min-height: 145px;
   padding: 17px 16px 14px;
+
   display: flex;
   flex-direction: column;
+
   border: 1px solid #e0e1de;
-  border-top: 4px solid var(--purple);
+  border-top: 4px solid var(--accent);
   border-radius: 19px;
+
   background: white;
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.09);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .card:hover {
@@ -391,7 +600,7 @@ a {
   box-shadow: 0 7px 16px rgba(0, 0, 0, 0.1);
 }
 
-/* ---------- 8. Novo post ---------- */
+/* ---------- 10. Novo post ---------- */
 
 .composer {
   margin-bottom: 22px;
@@ -483,7 +692,7 @@ a {
   display: block;
 }
 
-/* ---------- 9. Posts ---------- */
+/* ---------- 11. Posts ---------- */
 
 .feed {
   display: flex;
@@ -686,7 +895,7 @@ a {
   line-height: 1.6;
 }
 
-/* ---------- 10. Comentários ---------- */
+/* ---------- 12. Comentários ---------- */
 
 .comments {
   display: none;
@@ -778,7 +987,7 @@ a {
   font-size: 12px;
 }
 
-/* ---------- 11. Lateral ---------- */
+/* ---------- 13. Lateral ---------- */
 
 .side {
   display: flex;
@@ -856,7 +1065,7 @@ a {
   font-size: 10px;
 }
 
-/* ---------- 12. Rodapé ---------- */
+/* ---------- 14. Rodapé ---------- */
 
 footer {
   margin-top: auto;
@@ -874,7 +1083,7 @@ footer strong {
   color: var(--purple);
 }
 
-/* ---------- 13. Botão flutuante e toast ---------- */
+/* ---------- 15. Botão flutuante e toast ---------- */
 
 .fab {
   position: fixed;
@@ -921,16 +1130,32 @@ footer strong {
   transform: translate(-50%, 0);
 }
 
-/* ---------- 14. Navegação mobile ---------- */
+/* ---------- 16. Navegação mobile ---------- */
 
+.mobile-navigation {
+  display: none;
+}
 
-/* ---------- 15. Responsivo ---------- */
+/* ---------- 17. Responsivo ---------- */
 
 /* Tablet */
 
 @media (max-width: 1000px) {
   .sidebar {
     width: 145px;
+  }
+
+  .brand {
+    padding: 0 18px;
+  }
+
+  .sidebar-nav {
+    padding: 0 7px;
+  }
+
+  .nav-item {
+    padding: 0 9px;
+    gap: 8px;
   }
 
   .library-page {
@@ -945,6 +1170,7 @@ footer strong {
 /* Mobile */
 
 @media (max-width: 620px) {
+
   body {
     background: #f4f5f3;
   }
@@ -956,34 +1182,52 @@ footer strong {
 
   .app {
     display: block;
-    padding-bottom: 65px;
+    padding-bottom: calc(
+      72px + env(safe-area-inset-bottom, 0px)
+    );
   }
 
   .library-page {
-    min-height: calc(100vh - 65px);
+    min-height: calc(100vh - 72px);
+    min-height: calc(100dvh - 72px);
     padding: 0 18px 18px;
   }
 
   .mobile-header {
-    height: 56px;
+    min-height: 56px;
     margin: 0 -18px 12px;
     padding: 0 18px;
+
     display: flex;
     align-items: center;
     gap: 14px;
-    background: linear-gradient(100deg, var(--green), var(--green-light));
+
+    background: linear-gradient(
+      100deg,
+      var(--green),
+      var(--green-light)
+    );
+
     color: white;
   }
 
   .mobile-header h1 {
     flex: 1;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 500;
   }
 
-  .mobile-header .profile-avatar {
-    width: 27px;
-    height: 27px;
+  .back-button {
+    font-size: 23px;
+    min-width: 32px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-header .me-avatar {
+    width: 30px;
+    height: 30px;
   }
 
   .page-heading h1 {
@@ -1043,54 +1287,38 @@ footer strong {
 
   .mobile-navigation {
     position: fixed;
+    z-index: 10;
     bottom: 0;
     left: 0;
     right: 0;
 
-    height: 64px;
-    background: #fff;
-    border-top: 1px solid var(--border);
+    height: calc(
+      72px + env(safe-area-inset-bottom, 0px)
+    );
+
+    padding-bottom: env(safe-area-inset-bottom, 0px);
 
     display: flex;
     align-items: center;
     justify-content: space-around;
 
-    z-index: 9999;
+    background: white;
+    border-top: 1px solid var(--border);
   }
 
-  .mobile-navigation .nav-item {
-    flex: 1;
-
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    min-height: unset;
-    padding: 0;
-    margin: 0;
-    gap: 4px;
-
-    border-right: none;
-    background: transparent;
-  }
-
-  .mobile-navigation .nav-icon {
-    width: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
   .mobile-navigation a {
     flex: 1;
+    min-width: 0;
+    min-height: 44px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 5px;
+
     color: #70736f;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .mobile-navigation a span {
@@ -1102,7 +1330,19 @@ footer strong {
     color: var(--green);
     font-weight: 600;
   }
+
+  .mobile-navigation a.selected svg path[fill]:not([fill="none"]) {
+    fill: var(--green);
+  }
 }
+
+@media (max-width: 360px) {
+  .mobile-navigation a {
+    font-size: 10px;
+  }
+}
+
+/* Acessibilidade */
 
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -1,84 +1,133 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
-    <link rel="icon" href="data:," />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2e5034">
     <title>Nexo | Comunidade</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/forum.css" />
+    <link rel="icon" href="../img/favicon.png">
+    <link rel="stylesheet" href="../css/forum.css">
 </head>
 
 <body>
+
     <div class="app">
 
-        <!-- Menu lateral, igual ao do site -->
         <aside class="sidebar">
-            <a class="brand" href="/index.html" aria-label="Nexo — Início">
-                <span>Nexo</span>
-                <img src="/img/logo.jpeg" alt="Logo Nexo" />
 
+            <a href="../index.html" class="brand">
+                <span>Nexo</span>
+                <span class="brand-leaf" aria-hidden="true">
+                    <img class="logo" src="../img/logo.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
+                </span>
             </a>
-            <p class="sidebar-title">MENU</p>
+
+            <p class="sidebar-title">Menu</p>
+
             <nav class="sidebar-nav" aria-label="Menu principal">
-                <a class="nav-item" href="/index.html"><span class="nav-icon">
+
+                <a href="../index.html" class="nav-item">
+                    <span class="nav-icon">
                         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
                                 fill="#202023" />
-                        </svg></span>Home</a>
+                        </svg>
+                    </span>
+                    <span>Home</span>
+                </a>
 
-                <a class="nav-item" href="/pages/biblioteca.html"><span class="nav-icon">
+                <a href="biblioteca.html" class="nav-item">
+                    <span class="nav-icon">
                         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
                                 fill="#202023" />
-                        </svg></span>Biblioteca</a>
+                        </svg>
+                    </span>
+                    <span>Biblioteca</span>
+                </a>
 
-                <a class="nav-item" href="/pages/profissionais.html"><span class="nav-icon">
+                <a href="profissionais.html" class="nav-item">
+                    <span class="nav-icon">
                         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" clip-rule="evenodd"
                                 d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
                                 fill="#202023" />
-                        </svg></span>Profissionais</a>
+                        </svg>
+                    </span>
+                    <span>Profissionais</span>
+                </a>
 
-                <a class="nav-item" href="/pages/doacoes.html"><span class="nav-icon">
-                        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <a href="doacoes.html" class="nav-item">
+                    <span class="nav-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path
-                                d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39 8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
-                                fill="#202023" />
-                        </svg></span>Doações</a>
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" />
+                        </svg>
+                    </span>
+                    <span>Doações</span>
+                </a>
 
-                <a class="nav-item active" href="/pages/forum.html" aria-current="page"><span class="nav-icon">
+                <a href="forum.html" class="nav-item active" aria-current="page">
+                    <span class="nav-icon">
                         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" clip-rule="evenodd"
                                 d="M2.77 17.7c.155.065.32.095.48.095l.005-.005c.32 0 .64-.125.88-.365L6.56 15h8.19a2.755 2.755 0 0 0 2.75-2.75v-6.5A2.755 2.755 0 0 0 14.75 3h-10A2.755 2.755 0 0 0 2 5.75v10.795c0 .51.3.96.77 1.155ZM3.5 5.75c0-.69.56-1.25 1.25-1.25h10c.69 0 1.25.56 1.25 1.25v6.5c0 .69-.56 1.25-1.25 1.25H5.94L3.5 15.94V5.75Zm16.365 15.68c.24.24.56.365.885.365v.005A1.245 1.245 0 0 0 22 20.55V10.255a2.755 2.755 0 0 0-2.75-2.75H19v1.5h.25c.69 0 1.25.56 1.25 1.25v9.69l-1.94-1.94h-6.81c-.69 0-1.25-.56-1.25-1.25V16.5H9v.255a2.755 2.755 0 0 0 2.75 2.75h6.19l1.925 1.925Z"
                                 fill="#202023" />
                         </svg>
-                    </span>Comunidade</a>
+                    </span>
+                    <span>Comunidade</span>
+                </a>
+
             </nav>
+
         </aside>
 
-        <div class="main-content">
+        <main class="main-content">
 
-            <!-- Cabeçalho desktop -->
             <header class="desktop-header">
+
                 <div class="me-chip" title="Seu apelido nesta comunidade">
-                    <span class="profile-avatar" id="meAvatar">?</span>
+                    <span class="me-avatar" id="meAvatar">?</span>
                     <span id="meName">Visitante</span>
                 </div>
+                
+                <div class="account-menu">
+                    <button class="account-toggle" type="button" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Minha conta">
+                        <span class="account-avatar" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </span>
+
+                        <svg class="account-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                </div>
+
             </header>
 
-            <main class="library-page" id="topo">
+            <section class="library-page" id="topo">
 
-                <!-- Cabeçalho mobile -->
                 <header class="mobile-header">
+
+                    <a href="../index.html" class="back-button" aria-label="Voltar">
+                        ←
+                    </a>
+
                     <h1>Comunidade</h1>
-                    <span class="profile-avatar" id="meAvatarMobile">?</span>
+
+                    <span class="me-avatar" id="meAvatarMobile">?</span>
+
                 </header>
 
                 <div class="page-heading">
@@ -96,33 +145,71 @@
                     </span>
                 </div>
 
-                <div class="search-form" role="search">
-                    <input type="search" id="busca" placeholder="Buscar aqui" aria-label="Buscar no fórum" />
-                    <button type="button" aria-label="Buscar">⌕</button>
-                </div>
+                <form class="search-form" role="search">
+
+                    <label for="busca" class="visually-hidden">
+                        Buscar no fórum
+                    </label>
+
+                    <input type="search" id="busca" placeholder="Buscar aqui">
+
+                    <button type="submit" aria-label="Buscar">
+                        ⌕
+                    </button>
+
+                </form>
 
                 <div class="filters" role="tablist" aria-label="Filtrar o feed">
-                    <button class="filter tab active" data-tab="populares" role="tab"
-                        aria-selected="true">Populares</button>
-                    <button class="filter tab" data-tab="recentes" role="tab" aria-selected="false">Recentes</button>
-                    <button class="filter tab" data-tab="meus" role="tab" aria-selected="false">Meus posts <span
-                            class="count" id="countMeus">0</span></button>
-                    <button class="filter tab" data-tab="seguindo" role="tab" aria-selected="false">Seguindo <span
-                            class="count" id="countSeguindo">0</span></button>
-                    <button class="filter tab" data-tab="salvos" role="tab" aria-selected="false">Salvos <span
-                            class="count" id="countSalvos">0</span></button>
+
+                    <button class="filter tab active" data-tab="populares" role="tab" aria-selected="true">
+                        Populares
+                    </button>
+
+                    <button class="filter tab" data-tab="recentes" role="tab" aria-selected="false">
+                        Recentes
+                    </button>
+
+                    <button class="filter tab" data-tab="meus" role="tab" aria-selected="false">
+                        Meus posts <span class="count" id="countMeus">0</span>
+                    </button>
+
+                    <button class="filter tab" data-tab="seguindo" role="tab" aria-selected="false">
+                        Seguindo <span class="count" id="countSeguindo">0</span>
+                    </button>
+
+                    <button class="filter tab" data-tab="salvos" role="tab" aria-selected="false">
+                        Salvos <span class="count" id="countSalvos">0</span>
+                    </button>
+
                 </div>
 
                 <div class="filters filters-cats" aria-label="Filtrar por categoria">
-                    <button class="filter cat-chip active" data-cat="Todas">Todas</button>
-                    <button class="filter cat-chip" data-cat="Saúde Mental">Saúde Mental</button>
-                    <button class="filter cat-chip" data-cat="Higiene">Higiene</button>
-                    <button class="filter cat-chip" data-cat="Bem-estar">Bem-estar</button>
-                    <button class="filter cat-chip" data-cat="Saúde Sexual">Saúde Sexual</button>
+
+                    <button class="filter cat-chip active" data-cat="Todas">
+                        Todas
+                    </button>
+
+                    <button class="filter cat-chip" data-cat="Saúde Mental">
+                        Saúde Mental
+                    </button>
+
+                    <button class="filter cat-chip" data-cat="Higiene">
+                        Higiene
+                    </button>
+
+                    <button class="filter cat-chip" data-cat="Bem-estar">
+                        Bem-estar
+                    </button>
+
+                    <button class="filter cat-chip" data-cat="Saúde Sexual">
+                        Saúde Sexual
+                    </button>
+
                 </div>
 
                 <div class="layout">
                     <div>
+
                         <section class="card composer" id="novo-post" aria-labelledby="titulo-novo-post">
                             <h2 id="titulo-novo-post">Criar novo post</h2>
                             <p class="sub">Escolha um apelido, conte o que está na sua cabeça e publique. Seu apelido
@@ -160,6 +247,7 @@
                         </section>
 
                         <div class="feed" id="feed" aria-live="polite"></div>
+
                     </div>
 
                     <aside class="side">
@@ -191,50 +279,71 @@
                     <span><strong>Nexo</strong> — informação confiável, sem tabu e sem julgamentos.</span>
                     <span>Se cuidar é um ato de liberdade.</span>
                 </footer>
-            </main>
-        </div>
+
+            </section>
+
+        </main>
+
     </div>
 
-    <!-- Navegação mobile, igual à do site -->
-    <nav class="mobile-navigation" aria-label="Navegação mobile">
-        <a class="nav-item" href="/index.html"><span class="nav-icon">
+    <nav class="mobile-navigation" aria-label="Navegação inferior">
+
+        <a href="../index.html">
+            <span>
                 <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
                         fill="#202023" />
-                </svg></span>Home</a>
+                </svg>
+            </span>
+            Início
+        </a>
 
-        <a class="nav-item" href="/pages/biblioteca.html"><span class="nav-icon">
+        <a href="biblioteca.html">
+            <span>
                 <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
                         fill="#202023" />
-                </svg></span>Biblioteca</a>
+                </svg>
+            </span>
+            Biblioteca
+        </a>
 
-        <a class="nav-item" href="/pages/profissionais.html"><span class="nav-icon">
+        <a href="doacoes.html">
+            <span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" />
+                </svg>
+            </span>
+            Doações
+        </a>
+
+        <a href="profissionais.html">
+            <span>
                 <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fill-rule="evenodd" clip-rule="evenodd"
                         d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
                         fill="#202023" />
-                </svg></span>Profissionais</a>
+                </svg>
+            </span>
+            Profissionais
+        </a>
 
-        <a class="nav-item" href="/pages/doacoes.html"><span class="nav-icon">
-                <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39 8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
-                        fill="#202023" />
-                </svg></span>Doações</a>
-
-
-        <a class="nav-item active" href="/pages/forum.html" aria-current="page"><span class="nav-icon">
+        <a href="forum.html" class="selected" aria-current="page">
+            <span>
                 <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fill-rule="evenodd" clip-rule="evenodd"
                         d="M2.77 17.7c.155.065.32.095.48.095l.005-.005c.32 0 .64-.125.88-.365L6.56 15h8.19a2.755 2.755 0 0 0 2.75-2.75v-6.5A2.755 2.755 0 0 0 14.75 3h-10A2.755 2.755 0 0 0 2 5.75v10.795c0 .51.3.96.77 1.155ZM3.5 5.75c0-.69.56-1.25 1.25-1.25h10c.69 0 1.25.56 1.25 1.25v6.5c0 .69-.56 1.25-1.25 1.25H5.94L3.5 15.94V5.75Zm16.365 15.68c.24.24.56.365.885.365v.005A1.245 1.245 0 0 0 22 20.55V10.255a2.755 2.755 0 0 0-2.75-2.75H19v1.5h.25c.69 0 1.25.56 1.25 1.25v9.69l-1.94-1.94h-6.81c-.69 0-1.25-.56-1.25-1.25V16.5H9v.255a2.755 2.755 0 0 0 2.75 2.75h6.19l1.925 1.925Z"
                         fill="#202023" />
                 </svg>
-            </span>Comunidade</a>
+            </span>
+            Comunidade
+        </a>
 
-        <a href="/pages/perfil.html">
+        <a href="perfil.html">
             <span>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fill-rule="evenodd" clip-rule="evenodd"
@@ -251,12 +360,13 @@
 
     <div class="toast" id="toast" role="status"></div>
 
-    <script src="/javascript/forum.js"></script>
+    <script src="../javascript/forum.js"></script>
     <script src="../javascript/conta.js"></script>
     <script>if (!Nexo.usuario()) Nexo.entrar();</script>
     <script src="../javascript/conta-ui.js"></script>
     <script src="../javascript/acessibilidade.js"></script>
     <script src="../javascript/perfil.js"></script>
+
 </body>
 
 </html>

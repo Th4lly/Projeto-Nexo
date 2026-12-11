@@ -1,4 +1,8 @@
-
+/* ============================================================
+         FÓRUM NEXO — JavaScript puro, sem backend.
+         Tudo fica salvo no localStorage do navegador de quem visita:
+         posts, curtidas, salvos, autoras seguidas e o apelido.
+         ============================================================ */
 
       var CHAVE_POSTS = "nexo-forum-posts-v1";
       var CHAVE_ESTADO = "nexo-forum-estado-v1";
@@ -418,6 +422,10 @@
       document.getElementById("busca").addEventListener("input", function (ev) {
         termoBusca = ev.target.value.trim();
         render();
+      });
+      /* A busca é um <form> (padrão da Biblioteca): impedir o envio recarregar a página */
+      document.querySelector(".search-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
       });
 
       document.getElementById("fabNovo").addEventListener("click", function () {
