@@ -188,11 +188,9 @@ p {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: linear-gradient(
-        180deg,
-        #4c9a4c 0%,
-        #f8fcf8 100%
-    );
+    background: linear-gradient(180deg,
+            #4c9a4c 0%,
+            #f8fcf8 100%);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(215, 226, 234, 0.8);
     transition: box-shadow 0.2s;
@@ -505,7 +503,7 @@ p {
     color: var(--purple-700);
 }
 
-.hero-copy > p {
+.hero-copy>p {
     max-width: 540px;
     font-size: 1.08rem;
     line-height: 1.8;
@@ -803,149 +801,152 @@ p {
 
 
 .recommended .section-title {
-  text-align: center;
+    text-align: center;
 }
 
 .recommended .container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+
 }
 
 .reco-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
 }
 
 .reco-card {
-  display: block;
-  aspect-ratio: 291 / 285;
-  border-radius: 2rem;
-  overflow: hidden;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
+    aspect-ratio: 291 / 285;
+    border-radius: 2rem;
+    overflow: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .reco-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  -webkit-user-drag: none;
-  transition: transform 0.4s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    -webkit-user-drag: none;
+    transition: transform 0.4s ease;
 }
+
 .reco-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 34px rgba(23, 24, 23, 0.18);
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(23, 24, 23, 0.18);
 }
 
 .reco-card:hover img {
-  transform: scale(1.05);
+    transform: scale(1.05);
 }
 
 
 /* ---------- temas ---------- */
 
 .temas {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 3rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem 4rem;
 }
 
 .temas h2 {
 
-  margin-bottom: 16px;
-  color: var(--text);
-  font-size: 1.7rem;
-  font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+    font-size: 1.7rem;
+    font-weight: 700;
 }
 
 .temas-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
 }
 
 .tema-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 30px 18px 24px;
-  border-radius: 20px;
-  background: var(--card-bg);
-  color: var(--text);
-  text-align: center;
-  text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 30px 18px 24px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    color: var(--text);
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .tema-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 30px rgba(23, 24, 23, 0.12);
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(23, 24, 23, 0.12);
 }
 
 .tema-card:focus-visible {
-  outline: 2px solid var(--card-accent);
-  outline-offset: 3px;
+    outline: 2px solid var(--card-accent);
+    outline-offset: 3px;
 }
 
 .tema-ic {
-  width: 56px;
-  height: 56px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.65);
-  color: var(--card-accent);
-  transition: transform 0.25s ease;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--card-accent);
+    transition: transform 0.25s ease;
 }
 
 .tema-card:hover .tema-ic {
-  transform: scale(1.08);
+    transform: scale(1.08);
 }
 
 .tema-card h3 {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.35;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
 }
 
 .tema-link {
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--card-accent);
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--card-accent);
 }
 
 .tema-link svg {
-  transition: transform 0.25s ease;
+    transition: transform 0.25s ease;
 }
 
 .tema-card:hover .tema-link svg {
-  transform: translateX(3px);
+    transform: translateX(3px);
 }
 
 @media (max-width: 900px) {
-  .temas-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+    .temas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 480px) {
-  .temas-grid {
-    grid-template-columns: 1fr;
-  }
+    .temas-grid {
+        grid-template-columns: 1fr;
+    }
 
-  .reco-grid {
-    grid-template-columns: 1fr;
-  }
+    .reco-grid {
+        grid-template-columns: 1fr;
+    }
 }
+
 /* ---------- Sobre ---------- */
 
 .about-grid {
@@ -1012,7 +1013,7 @@ p {
     color: var(--green-950);
 }
 
-.about-copy > p {
+.about-copy>p {
     line-height: 1.85;
 }
 
@@ -1296,7 +1297,7 @@ p {
     line-height: 1.3;
 }
 
-.campaign-card > p {
+.campaign-card>p {
     margin-bottom: 22px;
     flex-grow: 1;
     font-size: 0.93rem;
@@ -1361,34 +1362,34 @@ p {
 /* ---------- 1. Estrutura ---------- */
 
 .nexo-agenda {
-  max-width: 68rem;
-  margin: 4rem auto;
-  padding: 0 2rem;
+    max-width: 68rem;
+    margin: 4rem auto;
+    padding: 0 2rem;
 }
 
 .agenda-header {
-  background: linear-gradient(135deg, var(--purple-500), #2c732c, #4ca64c);
-  color: white;
-  padding: 35px;
-  margin-bottom: 3rem;
-  border-radius: 1rem;
+    background: linear-gradient(135deg, var(--purple-500), #2c732c, #4ca64c);
+    color: white;
+    padding: 35px;
+    margin-bottom: 3rem;
+    border-radius: 1rem;
 }
 
 .agenda-header h2 {
-  color: white;
-  margin-bottom: 8px;
+    color: white;
+    margin-bottom: 8px;
 }
 
 .agenda-header p {
-  opacity: 0.9;
-  color: white;
+    opacity: 0.9;
+    color: white;
 }
 
 .agenda-events-day h3,
 .agenda-form h3,
 .agenda-sidebar h3 {
-  margin-bottom: 1.5rem;
-  color: #6d746c;
+    margin-bottom: 1.5rem;
+    color: #6d746c;
 }
 
 /* Cards base da agenda */
@@ -1397,275 +1398,276 @@ p {
 .agenda-sidebar,
 .agenda-events-day,
 .agenda-form {
-  background: white;
-  border: none;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-  padding: 2rem;
-  border-radius: 16px;
-  min-width: 0;
+    background: white;
+    border: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    border-radius: 16px;
+    min-width: 0;
 }
 
 /* Linha 1: calendário + próximos compromissos */
 
 .agenda-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr);
-  gap: 2rem;
-  margin-bottom: 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
 }
 
 /* Linha 2: compromissos do dia + formulário, lado a lado */
 
 .agenda-bottom {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
 }
 
 .agenda-bottom .agenda-events-day,
 .agenda-bottom .agenda-form {
-  margin: 0;
-  max-width: none;
+    margin: 0;
+    max-width: none;
 }
 
 /* ---------- 2. Calendário ---------- */
 
 .agenda-calendar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
 .agenda-calendar-header h3 {
-  text-align: center;
+    text-align: center;
 }
 
 .agenda-calendar-header button {
-  width: 45px;
-  height: 45px;
-  flex-shrink: 0;
-  border: none;
-  border-radius: 50%;
-  background: #2c732c;
-  color: #fff;
-  cursor: pointer;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #2c732c;
+    color: #fff;
+    cursor: pointer;
 }
 
 .agenda-weekdays,
 .agenda-days {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
 }
 
 .agenda-weekdays div {
-  text-align: center;
-  font-weight: 600;
-  color: #2c732c;
+    text-align: center;
+    font-weight: 600;
+    color: #2c732c;
 }
 
 .agenda-day {
-  width: 100%;
-  height: 4rem;
-  padding: 0;
-  border-radius: 14px;
-  background: #eff7ef;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: inherit;
-  font-size: 1rem;
-  color: var(--ink);
-  border: 1px solid transparent;
-  cursor: pointer;
-  position: relative;
-  transition: 0.3s;
+    width: 100%;
+    height: 4rem;
+    padding: 0;
+    border-radius: 14px;
+    background: #eff7ef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    border: 1px solid transparent;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
 }
 
 .agenda-day:hover {
-  background: #dff1df;
+    background: #dff1df;
 }
 
 .agenda-day.today {
-  background: #2c732c;
-  color: white;
+    background: #2c732c;
+    color: white;
 }
 
 .agenda-day.selected {
-  background: #a73584;
-  color: white;
+    background: #a73584;
+    color: white;
 }
 
 .agenda-day.has-event::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ff8f2c;
-  position: absolute;
-  bottom: 6px;
-  right: 6px;
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff8f2c;
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
 }
 
 /* ---------- 3. Cards de evento ---------- */
 
 .agenda-card {
-  background: #f6faf6;
-  border-left: 4px solid #2c732c;
-  padding: 1rem;
-  border-radius: 16px;
-  width: fit-content;
-  min-width: 0;
-  max-width: 20rem;
-  margin-top: 1rem;
-  overflow-wrap: anywhere;
+    background: #f6faf6;
+    border-left: 4px solid #2c732c;
+    padding: 1rem;
+    border-radius: 16px;
+    width: fit-content;
+    min-width: 0;
+    max-width: 20rem;
+    margin-top: 1rem;
+    overflow-wrap: anywhere;
 }
 
 .agenda-card button {
-  margin-top: 8px;
-  margin-right: 5px;
-  border: none;
-  padding: 6px 10px;
-  border-radius: 8px;
-  cursor: pointer;
+    margin-top: 8px;
+    margin-right: 5px;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
 }
 
 .agenda-edit,
 .agenda-delete {
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-weight: 600;
-  transition: 0.3s;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
 .agenda-edit {
-  background: #2c732c;
-  color: white;
+    background: #2c732c;
+    color: white;
 }
 
 .agenda-delete {
-  background: #e04a4a;
-  color: white;
+    background: #e04a4a;
+    color: white;
 }
 
 .agenda-edit:hover,
 .agenda-delete:hover {
-  transform: translateY(-2px);
+    transform: translateY(-2px);
 }
 
 /* ---------- 4. Consultas na agenda ---------- */
 
 .agenda-consulta {
-  background: var(--purple-100);
-  border-left-color: var(--purple-700);
+    background: var(--purple-100);
+    border-left-color: var(--purple-700);
 }
 
 .agenda-consulta-label {
-  margin-top: 10px;
-  color: var(--purple-700);
-  font-size: 0.8rem;
-  font-weight: 700;
+    margin-top: 10px;
+    color: var(--purple-700);
+    font-size: 0.8rem;
+    font-weight: 700;
 }
 
 .agenda-consulta-link {
-  display: inline-block;
-  margin-top: 10px;
-  color: var(--purple-700);
-  font-size: 0.85rem;
-  font-weight: 700;
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--purple-700);
+    font-size: 0.85rem;
+    font-weight: 700;
 }
 
 .agenda-consulta-link:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 /* ---------- 5. Formulário ---------- */
 
 .agenda-selected-date {
-  background: linear-gradient(135deg, #eef7ee, #f8fff8);
-  font-weight: 600;
-  color: #2c732c;
-  padding: 15px;
-  border-radius: 16px;
-  margin-bottom: 15px;
+    background: linear-gradient(135deg, #eef7ee, #f8fff8);
+    font-weight: 600;
+    color: #2c732c;
+    padding: 15px;
+    border-radius: 16px;
+    margin-bottom: 15px;
 }
 
 .agenda-form input,
 .agenda-form textarea {
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 12px;
-  background: #fafafa;
-  border: 2px solid transparent;
-  border-radius: 12px;
-  font-family: inherit;
-  transition: 0.3s;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #fafafa;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-family: inherit;
+    transition: 0.3s;
 }
 
 .agenda-form textarea {
-  resize: vertical;
+    resize: vertical;
 }
 
 .agenda-form input:focus,
 .agenda-form textarea:focus {
-  border-color: var(--green-600);
+    border-color: var(--green-600);
 }
 
 .agenda-actions {
-  display: flex;
-  gap: 10px;
+    display: flex;
+    gap: 10px;
 }
 
 .agenda-actions button {
-  flex: 1;
-  border: none;
-  padding: 14px;
-  border-radius: 12px;
-  cursor: pointer;
-  color: white;
+    flex: 1;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: white;
 }
 
 #agendaSave {
-  background: #2c732c;
+    background: #2c732c;
 }
 
 #agendaUpdate {
-  background: #a73584;
+    background: #a73584;
 }
 
 .agenda-feedback {
-  margin-top: 15px;
-  color: var(--purple-700);
-  font-size: 0.9rem;
-  font-weight: 600;
+    margin-top: 15px;
+    color: var(--purple-700);
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 /* ---------- 6. Próximos compromissos ---------- */
 
 #agendaUpcoming {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
 #agendaUpcoming .agenda-card {
-  max-width: none;
-  width: 100%;
+    max-width: none;
+    width: 100%;
 }
 
 #agendaUpcoming .btn {
-  width: 100%;
+    width: 100%;
 }
 
 /* ---------- 7. Responsivo ---------- */
 
 @media (max-width: 900px) {
-  .agenda-grid,
-  .agenda-bottom {
-    grid-template-columns: 1fr;
-  }
+
+    .agenda-grid,
+    .agenda-bottom {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ============================================================
@@ -2172,8 +2174,10 @@ body:has(.access-modal[open]) {
         gap: 14px;
     }
 
-    .reco-card {
-        width: calc(50% - 7px);
+    .recomendados {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 16px;
     }
 
     .theme-grid {
