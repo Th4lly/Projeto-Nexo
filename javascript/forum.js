@@ -94,6 +94,7 @@
         } catch (e) {}
         return postsExemplo();
       }
+
       function carregarEstado() {
         try {
           var salvo = localStorage.getItem(CHAVE_ESTADO);
@@ -101,6 +102,7 @@
         } catch (e) {}
         return { apelido: "", curtidos: [], salvos: [], seguindo: [] };
       }
+
       function salvarTudo() {
         try {
           localStorage.setItem(CHAVE_POSTS, JSON.stringify(posts));
@@ -114,18 +116,22 @@
           .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
+
       var CORES = ["#2E6B45", "#652C4E", "#7C4DA0", "#33567F", "#B4651F", "#A03A5C", "#3E7A6E"];
+
       function corDoApelido(nome) {
         var soma = 0;
         for (var i = 0; i < nome.length; i++) soma += nome.charCodeAt(i);
         return CORES[soma % CORES.length];
       }
+
       function iniciais(nome) {
         var partes = nome.trim().split(/\s+/);
         var ini = partes[0].charAt(0);
         if (partes.length > 1) ini += partes[partes.length - 1].charAt(0);
         return ini.toUpperCase();
       }
+
       function tempoRelativo(ts) {
         var diff = Date.now() - ts;
         var min = Math.floor(diff / 60000);
@@ -137,6 +143,7 @@
         if (d < 30) return "há " + d + (d === 1 ? " dia" : " dias");
         return new Date(ts).toLocaleDateString("pt-BR");
       }
+
       function mostrarToast(msg) {
         var t = document.getElementById("toast");
         t.textContent = msg;
@@ -144,6 +151,7 @@
         clearTimeout(mostrarToast._timer);
         mostrarToast._timer = setTimeout(function () { t.classList.remove("show"); }, 2600);
       }
+
       function estaEm(lista, valor) { return lista.indexOf(valor) !== -1; }
 
       /* ---------- Ícones SVG ---------- */
@@ -164,20 +172,24 @@
         } else if (abaAtual === "salvos") {
           lista = lista.filter(function (p) { return estaEm(estado.salvos, p.id); });
         }
+
         if (categoriaAtual !== "Todas") {
           lista = lista.filter(function (p) { return p.category === categoriaAtual; });
         }
+
         if (termoBusca) {
           var t = termoBusca.toLowerCase();
           lista = lista.filter(function (p) {
             return (p.title + " " + p.body + " " + p.author + " " + p.category).toLowerCase().indexOf(t) !== -1;
           });
         }
+
         if (abaAtual === "populares") {
           lista.sort(function (a, b) { return (b.likes + b.comments.length * 3) - (a.likes + a.comments.length * 3); });
         } else {
           lista.sort(function (a, b) { return b.createdAt - a.createdAt; });
         }
+
         return lista;
       }
 
@@ -202,6 +214,7 @@
           feed.innerHTML = '<div class="card empty"><h3>' + esc(v[0]) + '</h3><p>' + esc(v[1]) + "</p></div>";
           return;
         }
+
         feed.innerHTML = lista.map(htmlPost).join("");
       }
 
@@ -245,18 +258,15 @@
       }
 
       function renderCabecalhoUsuario() {
-        var nome = estado.apelido || "Visitante";
-        document.getElementById("meName").textContent = nome;
-        var av = document.getElementById("meAvatar");
-        av.textContent = estado.apelido ? iniciais(estado.apelido) : "?";
-        av.style.background = estado.apelido ? corDoApelido(estado.apelido) : "#7C4DA0";
-        var avMobile = document.getElementById("meAvatarMobile");
-        if (avMobile) {
-          avMobile.textContent = av.textContent;
-          avMobile.style.background = av.style.background;
-        }
         var campo = document.getElementById("apelido");
-        if (document.activeElement !== campo && campo.value !== estado.apelido) campo.value = estado.apelido || "";
+
+        if (
+          campo &&
+          document.activeElement !== campo &&
+          campo.value !== estado.apelido
+        ) {
+          campo.value = estado.apelido || "";
+        }
       }
 
       function renderContadores() {
@@ -272,6 +282,7 @@
           if (!autoras[p.author]) autoras[p.author] = { nome: p.author, categoria: p.category, total: 0 };
           autoras[p.author].total++;
         });
+
         var lista = Object.keys(autoras).map(function (k) { return autoras[k]; })
           .filter(function (a) { return a.nome !== estado.apelido; })
           .sort(function (a, b) { return b.total - a.total; })
@@ -293,10 +304,12 @@
         if (i === -1) lista.push(valor); else lista.splice(i, 1);
         return i === -1;
       }
+
       function acharPost(id) {
         for (var i = 0; i < posts.length; i++) if (posts[i].id === id) return posts[i];
         return null;
       }
+
       function pedirApelido() {
         mostrarToast("Escolha um apelido no formulário de novo post para participar.");
         document.getElementById("novo-post").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -403,26 +416,31 @@
           t.classList.toggle("active", ativa);
           t.setAttribute("aria-selected", ativa ? "true" : "false");
         });
+
         document.querySelectorAll(".cat-chip").forEach(function (c) {
           c.classList.toggle("active", c.getAttribute("data-cat") === categoriaAtual);
         });
       }
+
       document.querySelectorAll(".tab").forEach(function (t) {
         t.addEventListener("click", function () {
           abaAtual = t.getAttribute("data-tab");
           sincronizarFiltros(); render();
         });
       });
+
       document.querySelectorAll(".cat-chip").forEach(function (c) {
         c.addEventListener("click", function () {
           categoriaAtual = c.getAttribute("data-cat");
           sincronizarFiltros(); render();
         });
       });
+
       document.getElementById("busca").addEventListener("input", function (ev) {
         termoBusca = ev.target.value.trim();
         render();
       });
+
       /* A busca é um <form> (padrão da Biblioteca): impedir o envio recarregar a página */
       document.querySelector(".search-form").addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -437,3 +455,5 @@
       salvarTudo();
       sincronizarFiltros();
       render();
+
+      inicializarMenuConta();
