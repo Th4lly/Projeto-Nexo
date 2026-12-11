@@ -1763,13 +1763,6 @@ p {
     }
 }
 
-@media (max-width: 820px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 48px;
-    }
-    ...
-}
 
 /* ---------- Telas muito pequenas ---------- */
 
