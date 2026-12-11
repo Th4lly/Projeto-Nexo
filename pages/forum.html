@@ -90,29 +90,9 @@
 
             <header class="desktop-header">
 
-                <div class="me-chip" title="Seu apelido nesta comunidade">
-                    <span class="me-avatar" id="meAvatar">?</span>
-                    <span id="meName">Visitante</span>
-                </div>
-                
-                <div class="account-menu">
-                    <button class="account-toggle" type="button" aria-expanded="false" aria-haspopup="true"
-                        aria-label="Minha conta">
-                        <span class="account-avatar" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                                <circle cx="12" cy="7" r="4" />
-                            </svg>
-                        </span>
-
-                        <svg class="account-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            aria-hidden="true">
-                            <path d="m6 9 6 6 6-6" />
-                        </svg>
-                    </button>
-                </div>
+                <button class="profile-avatar" type="button"
+                    aria-label="Meu perfil" hidden>
+                </button>
 
             </header>
 
@@ -126,7 +106,9 @@
 
                     <h1>Comunidade</h1>
 
-                    <span class="me-avatar" id="meAvatarMobile">?</span>
+                    <button class="profile-avatar" type="button"
+                        aria-label="Meu perfil" hidden>
+                    </button>
 
                 </header>
 
@@ -343,29 +325,16 @@
             Comunidade
         </a>
 
-        <a href="perfil.html">
-            <span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M6.5 7.5c0 3.035 2.465 5.5 5.5 5.5s5.5-2.465 5.5-5.5S15.035 2 12 2a5.503 5.503 0 0 0-5.5 5.5Zm1.5 0c0-2.205 1.795-4 4-4s4 1.795 4 4-1.795 4-4 4-4-1.795-4-4Zm10.57 10.91 1.015 3.785 1.45-.39-1.015-3.785a4.762 4.762 0 0 0-4.59-3.52H8.57a4.752 4.752 0 0 0-4.59 3.52l-1.015 3.785 1.45.39L5.43 18.41A3.253 3.253 0 0 1 8.57 16h6.86c1.47 0 2.76.99 3.14 2.41Z"
-                        fill="#202023" />
-                </svg>
-            </span>
-            Perfil
-        </a>
-
     </nav>
 
     <button class="fab" id="fabNovo" type="button">✎ Novo post</button>
 
     <div class="toast" id="toast" role="status"></div>
 
-    <script src="../javascript/forum.js"></script>
     <script src="../javascript/conta.js"></script>
-    <script>if (!Nexo.usuario()) Nexo.entrar();</script>
     <script src="../javascript/conta-ui.js"></script>
+    <script src="../javascript/forum.js"></script>
     <script src="../javascript/acessibilidade.js"></script>
-    <script src="../javascript/perfil.js"></script>
 
 </body>
 

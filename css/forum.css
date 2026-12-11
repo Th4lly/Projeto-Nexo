@@ -1,5 +1,3 @@
-
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 /* ---------- 1. Variáveis ---------- */
@@ -334,8 +332,8 @@ a {
 
 /* Avatar da conta no fórum: círculo verde com ícone branco, igual ao das outras páginas */
 .account-avatar {
-  background: var(--green);
-  color: white;
+  background: #e2e8e0;
+  color: var(--green);
 }
 
 .account-avatar svg {
@@ -1350,4 +1348,111 @@ footer strong {
   *::after {
     transition: none !important;
   }
+}
+
+/* ---------- 18. Padronização do menu da conta ---------- */
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Menu da conta no mobile */
+
+@media (max-width: 620px) {
+
+  .mobile-header {
+    position: relative;
+    z-index: 11;
+    gap: 8px;
+  }
+
+  .mobile-header h1 {
+    min-width: 0;
+  }
+
+  .mobile-header .account-menu {
+    flex-shrink: 0;
+    max-width: 50%;
+  }
+
+  .mobile-header .account-toggle {
+    min-height: 44px;
+    max-width: 100%;
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .mobile-header .account-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mobile-header .account-name {
+    max-width: 85px;
+    font-size: 11px;
+  }
+
+  .mobile-header .account-label {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .mobile-header .account-chevron {
+    width: 14px;
+    height: 14px;
+  }
+
+  .mobile-header .account-dropdown {
+    top: calc(100% + 8px);
+    right: 0;
+    width: 220px;
+    max-width: calc(100vw - 36px);
+  }
+
+  .mobile-navigation a {
+    padding: 0 2px;
+    font-size: 10px;
+  }
+
+  .mobile-navigation a svg {
+    width: 22px;
+    height: 22px;
+  }
+
+}
+
+/* Telas menores */
+
+@media (max-width: 360px) {
+
+  .mobile-header {
+    gap: 5px;
+  }
+
+  .mobile-header h1 {
+    font-size: 15px;
+  }
+
+  .mobile-header .account-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mobile-header .account-name {
+    max-width: 65px;
+    font-size: 10px;
+  }
+
+  .mobile-header .account-label {
+    font-size: 9px;
+  }
+
+  .mobile-navigation a {
+    font-size: 9px;
+  }
+
 }
