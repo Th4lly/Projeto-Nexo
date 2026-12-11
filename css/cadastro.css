@@ -1,4 +1,3 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
 /* CORES E CONFIGURAÇÕES GERAIS */
@@ -10,8 +9,8 @@
     --roxo: #802764;
     --botao: #5b1d48;
     --branco: #f8fbff;
-    --cartao: #f8fbff;
-    --campo: #c4d0c5;
+    --cartao: #d7e2ea;
+    --campo: #a8b6ab;
     --texto: #18191b;
 }
 
@@ -89,17 +88,18 @@ body {
 }
 
 .logo-nexo {
-    mix-blend-mode: multiply;
-    display: block;
-
     width: 150px;
-    max-width: 100%;
-    height: auto;
+    height: 150px;
 
-    border-radius: 0;
-    background-color: transparent;
+    border-radius: 50%;
 
-    object-fit: contain;
+    background-color: #f5f5f5;
+    background-image: url("../img/projeto%20nexo%20img.jpeg");
+    background-size: 75%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    object-position: -9999px;
 
     margin-bottom: 18px;
 }
@@ -186,7 +186,7 @@ body {
 .password-box > i {
     margin-left: 16px;
     font-size: 19px;
-    color: var(--verde);
+    color: #526457;
 }
 
 .input-icon input,
@@ -262,7 +262,7 @@ body {
 .birth-input i {
     margin-left: 14px;
     font-size: 17px;
-    color: var(--verde);
+    color: #526457;
 }
 
 .birth-input select {
@@ -275,8 +275,6 @@ body {
 /* SENHA */
 
 .toggle-password {
-    flex-shrink: 0;
-
     padding: 0 16px;
 
     border: none;
@@ -287,17 +285,7 @@ body {
 
 .toggle-password i {
     font-size: 19px;
-    color: var(--verde);
-}
-
-.toggle-password:hover i {
-    color: var(--botao);
-}
-
-.toggle-password:focus-visible {
-    outline: 2px solid var(--verde);
-    outline-offset: 2px;
-    border-radius: 8px;
+    color: #526457;
 }
 
 /* BOTÕES E LINKS */
@@ -331,18 +319,8 @@ body {
     cursor: pointer;
 }
 
-.submit-button:hover:not(:disabled) {
+.submit-button:hover {
     background-color: var(--roxo);
-}
-
-.submit-button:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-}
-
-.submit-button:focus-visible {
-    outline: 3px solid var(--verde);
-    outline-offset: 3px;
 }
 
 .login-link {
@@ -358,21 +336,13 @@ body {
     text-decoration: underline;
 }
 
-.login-link a:hover {
-    color: var(--verde);
-}
-
-/* FEEDBACK DO FORMULÁRIO */
-
 .feedback {
     font-size: 13px;
-    font-weight: 500;
-    line-height: 1.5;
     text-align: center;
 }
 
 .feedback:not(:empty) {
-    margin-top: 14px;
+    margin-top: 10px;
 }
 
 /* AJUSTES VISUAIS - DESKTOP */
@@ -405,7 +375,7 @@ body {
 
     .logo-nexo {
         width: 170px;
-        height: auto;
+        height: 170px;
         max-width: 100%;
 
         margin-bottom: 16px;
@@ -495,7 +465,7 @@ body {
                     transform 0.2s ease;
     }
 
-    .submit-button:hover:not(:disabled) {
+    .submit-button:hover {
         transform: translateY(-2px);
     }
 
@@ -525,7 +495,8 @@ body {
 
     .logo-nexo {
         width: 85px;
-        height: auto;
+        height: 85px;
+        padding: 10px;
     }
 
     .apresentacao h1 {
@@ -658,7 +629,8 @@ body {
 
     .logo-nexo {
         width: 105px;
-        height: auto;
+        height: 105px;
+        padding: 12px;
         margin-bottom: 0;
     }
 

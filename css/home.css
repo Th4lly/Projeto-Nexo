@@ -1,0 +1,1501 @@
+
+/* ========================================
+   1. CONFIGURAÇÕES GERAIS
+======================================== */
+
+:root {
+    --fonte-principal: "DM Sans", sans-serif;
+    --fonte-secundaria: "Inter", sans-serif;
+
+    --cor-verde-escuro: #254A32;
+    --cor-verde-claro: #70B875;
+    --cor-roxo: #59264F;
+
+    --cor-texto: #202023;
+    --cor-texto-secundario: #62626A;
+
+    --cor-fundo: #FFFFFF;
+    --cor-menu: #F3F3F3;
+    --cor-card: #D9D9D9;
+    --cor-borda: #D8D8D8;
+
+    --cor-verde-claro-fundo: #EFF7EF;
+    --cor-verde-medio: #2C732C;
+    --cor-verde-borda: #DCE9DF;
+
+    --cor-erro: #B42318;
+
+    --espacamento-pequeno: 8px;
+    --espacamento-medio: 16px;
+    --espacamento-grande: 24px;
+    --espacamento-extra: 40px;
+
+    --raio-pequeno: 8px;
+    --raio-medio: 12px;
+    --raio-grande: 16px;
+    --raio-total: 999px;
+}
+
+
+/* ========================================
+   2. RESET E ACESSIBILIDADE
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--fonte-principal);
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    line-height: 1.5;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #2468B4;
+    outline-offset: 4px;
+}
+
+.texto-acessivel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ========================================
+   3. CABEÇALHO
+======================================== */
+
+.cabecalho {
+    width: 100%;
+    min-height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 8px 32px;
+
+    background: linear-gradient(
+        110deg,
+        #9b29b8,
+        #59264F,
+        #986ab3,
+        #59264F,
+        #59264F
+    );
+
+    background-size: 300% 300%;
+
+    animation: gradienteCabecalho 14s ease infinite;
+
+    color: #FFFFFF;
+}
+
+@keyframes gradienteCabecalho {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo h1 {
+    font-family: var(--fonte-secundaria);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo-simbolo {
+    width: 32px;
+    height: 32px;
+
+    display: block;
+
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.foto-perfil {
+    width: 36px;
+    height: 36px;
+
+    display: block;
+
+    border-radius: var(--raio-total);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.foto-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ========================================
+   4. ESTRUTURA PRINCIPAL
+======================================== */
+
+.layout-home {
+    display: flex;
+    min-height: calc(100vh - 64px);
+    width: 100%;
+}
+
+
+/* ========================================
+   5. MENU LATERAL
+======================================== */
+
+.menu-lateral {
+    width: 240px;
+    min-width: 240px;
+
+    padding: 24px 12px;
+
+    background-color: var(--cor-menu);
+}
+
+.menu-lateral h2 {
+    font-size: 12px;
+    font-weight: 700;
+
+    margin-bottom: 16px;
+    padding-left: 12px;
+}
+
+.menu-lateral nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-menu {
+    min-height: 40px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 8px 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    border-left: 3px solid transparent;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.item-menu svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #4C514C;
+}
+
+.item-menu:hover {
+    background-color: #E7E7E7;
+}
+
+.item-menu.ativo {
+    background-color: #E5E5E5;
+    border-left-color: var(--cor-roxo);
+    font-weight: 700;
+}
+
+
+/* ========================================
+   6. CONTEÚDO HOME
+======================================== */
+
+.conteudo-home {
+    flex: 1;
+    min-width: 0;
+
+    width: calc(100% - 240px);
+    max-width: none;
+
+    padding: 32px;
+}
+
+
+/* ========================================
+   7. BOAS-VINDAS
+======================================== */
+
+.boas-vindas {
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 auto 16px;
+}
+
+.boas-vindas h2 {
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+
+    color: var(--cor-texto);
+}
+
+
+/* ========================================
+   8. BARRA DE PESQUISA
+======================================== */
+
+.form-pesquisa {
+    width: 100%;
+    max-width: 760px;
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 14px;
+
+    border: 1px solid #8C9D8F;
+    border-radius: var(--raio-total);
+
+    margin: 0 auto 24px;
+}
+
+.icone-pesquisa {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.form-pesquisa input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-size: 13px;
+    color: var(--cor-texto);
+}
+
+.form-pesquisa input::placeholder {
+    color: #73737A;
+}
+
+.form-pesquisa input:focus-visible {
+    outline: none;
+}
+
+.form-pesquisa:focus-within {
+    outline: 3px solid #2468B4;
+    outline-offset: 3px;
+}
+
+.botao-pesquisa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: var(--raio-total);
+
+    background: transparent;
+}
+
+.botao-pesquisa img {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* ========================================
+   9. CARROSSEL
+======================================== */
+
+.carrossel {
+    width: 100%;
+    max-width: 760px;
+    
+
+    aspect-ratio: 3.5 / 1;
+    min-height: 140px;
+    max-height: 220px;
+
+    position: relative;
+    overflow: hidden;
+
+    background-color: var(--cor-roxo);
+
+    border-radius: var(--raio-grande);
+
+    margin: 0 auto 24px;
+}
+
+.carrossel-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carrossel-slide {
+    display: none;
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+}
+
+.carrossel-slide.ativo {
+    display: block;
+}
+
+.carrossel-slide img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* INDICADORES DO CARROSSEL */
+
+.carrossel-indicadores {
+    width: 100%;
+    max-width: 760px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    margin: -12px auto 24px;
+}
+
+.indicador-carrossel {
+    width: 9px;
+    height: 9px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: var(--raio-total);
+
+    background-color: #D8D8D8;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.indicador-carrossel.ativo {
+    background-color: #7a386d;
+    transform: scale(1.2);
+}
+
+.indicador-carrossel:hover {
+    background-color: var(--cor-roxo);
+}
+
+
+/* ========================================
+   10. RECOMENDADOS
+======================================== */
+
+.recomendados {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.recomendados h2,
+.explorar-temas h2 {
+    font-size: 16px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.recomendados-container {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.card-recomendado {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 3.5 / 1;
+
+    overflow: hidden;
+    border-radius: var(--raio-pequeno);
+
+    background-color: var(--cor-card);
+
+    transition: transform 0.2s ease;
+}
+
+.card-recomendado:hover {
+    transform: translateY(-3px);
+}
+
+.card-recomendado img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========================================
+   12. AGENDA NEXO
+======================================== */
+
+.nexo-agenda {
+    width: 100%;
+    max-width: none;
+
+    margin: 56px 0 40px;
+    padding: 0;
+
+    scroll-margin-top: 24px;
+}
+
+
+/* Cabeçalho da agenda */
+
+.agenda-header {
+    width: 100%;
+
+    background: linear-gradient(
+        130deg,
+        var(--cor-roxo),
+        var(--cor-verde-medio)
+    );
+
+    color: #FFFFFF;
+
+    padding: 32px;
+
+    margin-bottom: 28px;
+
+    border-radius: var(--raio-grande);
+}
+
+.agenda-header h2 {
+    color: #FFFFFF;
+
+    font-size: clamp(22px, 2.5vw, 30px);
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.agenda-header p {
+    color: #FFFFFF;
+    font-size: 15px;
+    opacity: 0.95;
+}
+
+
+/* Grade principal */
+
+.agenda-grid {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 0.9fr);
+
+    gap: 24px;
+
+    align-items: stretch;
+}
+
+
+/* Cards da agenda */
+
+.agenda-calendar-card,
+.agenda-sidebar,
+.agenda-events-day,
+.agenda-form {
+    min-width: 0;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E8EDE8;
+
+    box-shadow: 0 4px 18px rgba(32, 32, 35, 0.06);
+
+    padding: 24px;
+
+    border-radius: var(--raio-grande);
+}
+
+
+/* Calendário */
+
+.agenda-calendar-card {
+    width: 100%;
+}
+
+.agenda-calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.agenda-calendar-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+.agenda-calendar-header button {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: var(--raio-total);
+
+    background: var(--cor-verde-medio);
+    color: #FFFFFF;
+
+    font-size: 18px;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.agenda-calendar-header button:hover {
+    background: var(--cor-verde-escuro);
+    transform: scale(1.05);
+}
+
+
+/* Dias da semana e dias do mês */
+
+.agenda-weekdays,
+.agenda-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.agenda-days {
+    grid-auto-rows: minmax(68px, auto);
+    width: 100%;
+}
+
+.agenda-weekdays {
+    margin-bottom: 12px;
+}
+
+.agenda-weekdays div {
+    text-align: center;
+
+    font-weight: 700;
+    font-size: 13px;
+
+    color: var(--cor-verde-escuro);
+
+    padding: 8px 0;
+}
+
+
+/* Dias do calendário */
+
+.agenda-day {
+    width: 100%;
+    min-width: 0;
+    min-height: 68px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    border: 1px solid transparent;
+    border-radius: var(--raio-medio);
+
+    background: var(--cor-verde-claro-fundo);
+
+    color: var(--cor-texto);
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.agenda-day:hover {
+    background: #DCE9DF;
+    border-color: #A8C9AA;
+}
+
+.agenda-day:active {
+    transform: scale(0.97);
+}
+
+.agenda-day.today {
+    background: var(--cor-verde-medio);
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.agenda-day.selected {
+    background: var(--cor-roxo);
+    color: #FFFFFF;
+    border-color: var(--cor-roxo);
+    font-weight: 700;
+}
+
+.agenda-day.other-month {
+    background: #F7F7F7;
+    color: #85858A;
+}
+
+.agenda-day.has-event::after {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: var(--raio-total);
+
+    background: #E58B36;
+
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+}
+
+.agenda-day.today.has-event::after,
+.agenda-day.selected.has-event::after {
+    background: #FFFFFF;
+}
+
+
+/* Próximos eventos */
+
+.agenda-sidebar {
+    width: 100%;
+}
+
+.agenda-sidebar h3,
+.agenda-events-day h3,
+.agenda-form h3 {
+    margin-bottom: 20px;
+
+    color: var(--cor-verde-escuro);
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#agendaUpcoming {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#agendaUpcoming .agenda-card {
+    width: 100%;
+}
+
+
+/* Cartões de eventos */
+
+.agenda-card {
+    width: 100%;
+    min-width: 0;
+
+    background: #F6FAF6;
+
+    border-left: 4px solid var(--cor-verde-medio);
+
+    padding: 16px;
+
+    border-radius: var(--raio-medio);
+    overflow-wrap: anywhere;
+}
+
+.agenda-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+
+    margin-bottom: 6px;
+
+    color: var(--cor-texto);
+}
+
+.agenda-card p {
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+
+    margin-bottom: 6px;
+}
+
+.agenda-card .agenda-card-date {
+    font-weight: 600;
+    color: var(--cor-verde-escuro);
+}
+
+.agenda-card button {
+    margin-top: 10px;
+    margin-right: 6px;
+
+    border: none;
+
+    padding: 8px 12px;
+
+    border-radius: var(--raio-pequeno);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: transform 0.2s ease;
+}
+
+.agenda-card button:hover {
+    transform: translateY(-2px);
+}
+
+.agenda-edit {
+    background: var(--cor-verde-medio);
+    color: #FFFFFF;
+}
+
+.agenda-delete {
+    background: #B42318;
+    color: #FFFFFF;
+}
+
+.agenda-empty {
+    padding: 16px;
+
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+
+    background: #F7F7F7;
+    border-radius: var(--raio-medio);
+}
+
+
+/* Eventos da data selecionada */
+
+.agenda-events-day {
+    width: 100%;
+    margin-top: 24px;
+}
+
+#agendaSelectedEvents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#agendaSelectedEvents .agenda-empty {
+    grid-column: 1 / -1;
+}
+
+
+/* Formulário */
+
+.agenda-form {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.agenda-selected-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #EFF7EF;
+
+    font-weight: 600;
+    color: var(--cor-verde-escuro);
+
+    padding: 16px;
+
+    border-radius: var(--raio-medio);
+
+    margin-bottom: 20px;
+}
+
+.agenda-form label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--cor-texto);
+}
+
+.agenda-form input,
+.agenda-form textarea {
+    width: 100%;
+    min-height: 44px;
+
+    display: block;
+
+    padding: 12px;
+    margin-bottom: 16px;
+
+    background: #FAFAFA;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-medio);
+
+    color: var(--cor-texto);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.agenda-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.agenda-form input:focus,
+.agenda-form textarea:focus {
+    outline: none;
+    border-color: var(--cor-verde-medio);
+    box-shadow: 0 0 0 3px rgba(44, 115, 44, 0.12);
+}
+
+
+/* Botões do formulário */
+
+.agenda-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.agenda-actions button {
+    flex: 1;
+    min-height: 46px;
+
+    border: none;
+
+    padding: 12px 16px;
+
+    border-radius: var(--raio-medio);
+
+    font-weight: 700;
+    color: #FFFFFF;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.agenda-actions button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+#agendaSave {
+    background: var(--cor-verde-medio);
+}
+
+#agendaSave:hover:not(:disabled) {
+    background: var(--cor-verde-escuro);
+}
+
+#agendaUpdate {
+    background: var(--cor-roxo);
+}
+
+#agendaUpdate:hover:not(:disabled) {
+    background: #401B38;
+}
+
+
+/* ========================================
+   13. MODAL DE AGENDAMENTO
+======================================== */
+
+.appointment-modal {
+    position: fixed;
+    inset: 0;
+
+    margin: auto;
+
+    width: calc(100% - 32px);
+    max-width: 400px;
+
+    max-height: 80vh;
+    height: fit-content;
+
+    overflow-y: auto;
+
+    padding: 26px;
+
+    border: none;
+    border-radius: 20px;
+
+    background: #FFFFFF;
+    color: var(--cor-texto);
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.appointment-modal::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.appointment-modal h2 {
+    margin-bottom: 12px;
+
+    color: var(--cor-verde-escuro);
+
+    font-size: 1.25rem;
+    letter-spacing: 0;
+}
+
+.appointment-modal p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.modal-details {
+    margin: 20px 0;
+    padding: 16px;
+
+    border-radius: 12px;
+    background: #F3F3F3;
+}
+
+.modal-details p {
+    margin-bottom: 8px;
+    color: var(--cor-texto);
+}
+
+.modal-details p:last-child {
+    margin-bottom: 0;
+    color: var(--cor-verde-escuro);
+    font-weight: 600;
+}
+
+.appointment-modal .modal-note {
+    font-size: 0.78rem;
+}
+
+.modal-actions {
+    margin-top: 22px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.modal-actions button {
+    flex: 1;
+    min-height: 44px;
+
+    padding: 10px;
+
+    border-radius: 24px;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+#proCancel {
+    border: 1px solid var(--cor-verde-escuro);
+    background: #FFFFFF;
+    color: var(--cor-verde-escuro);
+}
+
+#proCancel:hover {
+    background: #EFF7EF;
+}
+
+#proConfirm {
+    border: 1px solid var(--cor-verde-escuro);
+    background: var(--cor-verde-escuro);
+    color: #FFFFFF;
+}
+
+#proConfirm:hover {
+    background: #183421;
+}
+
+
+/* ========================================
+   14. TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .menu-lateral {
+        width: 240px;
+        min-width: 240px;
+    }
+
+    .conteudo-home {
+        width: calc(100% - 240px);
+        padding: 24px;
+    }
+
+    /* ...resto igual */
+
+
+    .recomendados-container,
+    .temas-container {
+        gap: 16px;
+    }
+
+    .carrossel {
+        min-height: 130px;
+    }
+
+    .agenda-grid {
+        grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr);
+        gap: 16px;
+    }
+
+    .agenda-calendar-card,
+    .agenda-sidebar,
+    .agenda-events-day,
+    .agenda-form {
+        padding: 20px;
+    }
+
+    .agenda-day {
+        min-height: 58px;
+    }
+}
+
+
+/* ========================================
+   15. DISPOSITIVOS MÓVEIS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .agenda-days {
+    grid-auto-rows: minmax(44px, auto);
+}
+
+    body {
+        padding-bottom: 68px;
+    }
+
+    .cabecalho {
+        min-height: 56px;
+        padding: 8px 20px;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+    }
+
+    .logo-simbolo {
+        width: 28px;
+        height: 28px;
+        
+
+    }
+
+    .foto-perfil {
+        width: 32px;
+        height: 32px;
+    }
+
+    .layout-home {
+        display: block;
+        min-height: auto;
+    }
+
+    .menu-lateral {
+        position: fixed;
+        z-index: 1000;
+
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+        min-width: 0;
+        height: 64px;
+
+        padding: 0;
+
+        background-color: #FFFFFF;
+        border-top: 1px solid var(--cor-borda);
+    }
+
+    .menu-lateral h2 {
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .menu-lateral nav {
+        height: 100%;
+
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+
+        gap: 0;
+    }
+
+    .item-menu {
+        min-height: 64px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        gap: 3px;
+
+        padding: 5px 2px;
+
+        border-left: none;
+        border-top: 3px solid transparent;
+
+        font-size: 10px;
+        text-align: center;
+    }
+
+    .item-menu svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .item-menu.ativo {
+        background-color: #F2F2F2;
+        border-left: none;
+        border-top-color: var(--cor-roxo);
+    }
+
+    .conteudo-home {
+        width: 100%;
+        max-width: none;
+
+        padding: 20px;
+    }
+
+    .boas-vindas {
+        max-width: none;
+        margin-bottom: 14px;
+    }
+
+    .boas-vindas h2 {
+        font-size: 20px;
+        letter-spacing: -0.3px;
+    }
+
+    .form-pesquisa {
+        max-width: none;
+        min-height: 42px;
+
+        margin-bottom: 20px;
+    }
+
+    .form-pesquisa input {
+        font-size: 12px;
+    }
+
+    .carrossel {
+        width: 100%;
+        max-width: none;
+
+        aspect-ratio: 3 / 1;
+        min-height: 120px;
+        max-height: 170px;
+
+        margin-bottom: 24px;
+
+        border-radius: var(--raio-medio);
+    }
+
+    .recomendados {
+        margin-bottom: 24px;
+    }
+
+    .recomendados h2,
+    .explorar-temas h2 {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    .recomendados-container,
+    .temas-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card-recomendado,
+    .card-tema {
+        aspect-ratio: 1.5 / 1;
+    }
+
+
+    /* Agenda mobile */
+
+    .nexo-agenda {
+        margin: 40px 0 24px;
+    }
+
+    .agenda-header {
+        padding: 22px;
+        margin-bottom: 18px;
+    }
+
+    .agenda-header h2 {
+        font-size: 23px;
+    }
+
+    .agenda-header p {
+        font-size: 13px;
+    }
+
+    .agenda-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .agenda-calendar-card,
+    .agenda-sidebar,
+    .agenda-events-day,
+    .agenda-form {
+        padding: 16px;
+        margin-bottom: 0;
+    }
+
+    .agenda-calendar-header {
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .agenda-calendar-header h3 {
+        font-size: 17px;
+    }
+
+    .agenda-calendar-header button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .agenda-weekdays,
+    .agenda-days {
+        gap: 4px;
+    }
+
+    .agenda-weekdays div {
+        font-size: 11px;
+    }
+
+    .agenda-day {
+        min-height: 44px;
+        font-size: 12px;
+        border-radius: 8px;
+    }
+
+    .agenda-day.has-event::after {
+        width: 6px;
+        height: 6px;
+        bottom: 4px;
+        right: 4px;
+    }
+
+    .agenda-sidebar h3,
+    .agenda-events-day h3,
+    .agenda-form h3 {
+        font-size: 16px;
+        margin-bottom: 14px;
+    }
+
+    #agendaSelectedEvents {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .agenda-actions {
+        flex-direction: column;
+    }
+
+    .agenda-actions button {
+        width: 100%;
+        flex: auto;
+    }
+}
+
+
+/* ========================================
+   16. TELAS PEQUENAS
+======================================== */
+
+@media (max-width: 360px) {
+
+    .conteudo-home {
+        padding: 16px;
+    }
+
+    .menu-lateral .item-menu {
+        font-size: 9px;
+    }
+
+    .recomendados-container,
+    .temas-container {
+        gap: 8px;
+    }
+
+    .recomendados h2,
+    .explorar-temas h2 {
+        font-size: 15px;
+    }
+
+    .agenda-calendar-card,
+    .agenda-sidebar,
+    .agenda-events-day,
+    .agenda-form {
+        padding: 12px;
+    }
+
+    .agenda-weekdays,
+    .agenda-days {
+        gap: 3px;
+    }
+
+    .agenda-day {
+        min-height: 38px;
+        font-size: 11px;
+    }
+}
+
+
+/* ========================================
+   17. ACESSIBILIDADE E MOVIMENTO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cabecalho {
+        animation: none;
+        background-position: center;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

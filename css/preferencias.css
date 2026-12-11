@@ -1,0 +1,143 @@
+
+/* ========================================
+   PREFERÊNCIAS DO USUÁRIO (todas as páginas)
+   Acessibilidade e temas do Nexo PRO.
+   As classes são aplicadas no <html> pelo
+   javascript/preferencias.js.
+   Carregue este arquivo DEPOIS do CSS da página.
+======================================== */
+ 
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+ 
+ 
+/* ----------------------------------------
+   Tamanho do texto (amplia só o conteúdo)
+---------------------------------------- */
+ 
+html.a11y-text-lg main {
+    zoom: 1.15;
+}
+ 
+html.a11y-text-xl main {
+    zoom: 1.3;
+}
+ 
+ 
+/* ----------------------------------------
+   Alto contraste
+---------------------------------------- */
+ 
+html.a11y-contrast {
+    --cor-texto: #000000;
+    --cor-texto-muted: #1A1A1A;
+    --cor-texto-secundario: #1A1A1A;
+    --cor-borda: #000000;
+    --cor-menu: #FFFFFF;
+}
+ 
+html.a11y-contrast body {
+    background-color: #FFFFFF;
+    color: #000000;
+}
+ 
+html.a11y-contrast .sidebar {
+    border-right: 2px solid #000000;
+}
+ 
+html.a11y-contrast :is(
+    .settings-card,
+    .campaign-card,
+    .article-card,
+    .professional-card,
+    .agenda-card
+) {
+    border: 2px solid #000000 !important;
+}
+ 
+html.a11y-contrast :is(input, select, textarea) {
+    border: 2px solid #000000 !important;
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+}
+ 
+ 
+/* ----------------------------------------
+   Espaçamento de texto ampliado (WCAG 1.4.12)
+---------------------------------------- */
+ 
+html.a11y-spacing main :is(p, li, label, span, td, th, dd, h1, h2, h3, a, button) {
+    line-height: 1.8 !important;
+    letter-spacing: 0.05em !important;
+    word-spacing: 0.12em !important;
+}
+ 
+ 
+/* ----------------------------------------
+   Fonte de alta legibilidade
+---------------------------------------- */
+ 
+html.a11y-font body,
+html.a11y-font button,
+html.a11y-font input,
+html.a11y-font select,
+html.a11y-font textarea {
+    font-family: "Atkinson Hyperlegible", "DM Sans", sans-serif !important;
+}
+ 
+ 
+/* ----------------------------------------
+   Sublinhar links
+---------------------------------------- */
+ 
+html.a11y-links a {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+ 
+ 
+/* ----------------------------------------
+   Foco do teclado reforçado
+---------------------------------------- */
+ 
+html.a11y-focus :focus-visible {
+    outline: 4px solid #FFBF00 !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 7px #000000 !important;
+}
+ 
+ 
+/* ----------------------------------------
+   Reduzir animações
+---------------------------------------- */
+ 
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+ 
+ 
+/* ----------------------------------------
+   Temas de cor (Nexo PRO)
+---------------------------------------- */
+ 
+html[data-tema="floresta"] {
+    --cor-roxo: #2C732C;
+}
+ 
+html[data-tema="oceano"] {
+    --cor-roxo: #24518F;
+}
+ 
+html[data-tema="floresta"] :is(.topbar, .desktop-header, .cabecalho) {
+    background: linear-gradient(110deg, #70B875, #2C732C, #254A32, #2C732C, #2C732C) !important;
+    background-size: 300% 300% !important;
+}
+ 
+html[data-tema="oceano"] :is(.topbar, .desktop-header, .cabecalho) {
+    background: linear-gradient(110deg, #5486B5, #24518F, #1B3A66, #24518F, #24518F) !important;
+    background-size: 300% 300% !important;
+}
+ 

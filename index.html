@@ -10,7 +10,7 @@
 
     <title>Nexo | Home</title>
 
-    <link rel="icon" type="image/png" href="img/favicon.png">
+    
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,17 +19,24 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/integracao.css">
+<link rel="stylesheet" href="css/preferencias.css">
+<script src="/javascript/preferencias.js"></script>
+<link rel="icon" type="image/png" href="img/logo_nexo.png">
+<link rel="stylesheet" href="css/refinamento.css">
 </head>
 
 <body>
+
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
     <!-- ========== CABEÇALHO ========== -->
     <header class="header" id="header">
         <div class="container nav">
 
-            <a class="brand" href="index.html" aria-label="Nexo - início">
+            <a class="brand" href="#inicio" aria-label="Nexo - início">
                 <span class="brand-mark">
-                    <img src="img/logo.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
+                    <img src="img/logo_nexo.png" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
                 </span>
                 Nexo
             </a>
@@ -38,420 +45,528 @@
                 aria-controls="navLinks">☰</button>
 
             <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
-                <a href="#sobre">Sobre</a>
-                <a href="#temas">Temas</a>
-                <a href="#conteudos">Assuntos</a>
-                <a href="#profissionais">Profissionais</a>
-                <a href="#doacoes">Doações</a>
-                <a href="/pages/forum.html">Comunidade</a>
-                <a class="so-celular" id="entrarMenu" href="pages/login.html">Entrar</a>
+                <a href="#inicio" aria-current="page">Início</a><a href="pages/biblioteca.html">Biblioteca</a><a href="pages/forum.html">Comunidade</a><a href="pages/profissionais.html">Profissionais</a><a href="pages/doacoes.html">Doações</a><a href="#nexo-agenda">Agenda</a><a href="pages/perfil.html">Perfil</a>
+                <a class="so-celular" href="pages/login.html">Entrar</a>
             </nav>
 
             <div class="nav-actions">
                 <a class="btn btn-outline" href="pages/login.html">Entrar</a>
-                <a class="btn btn-primary" href="pages/cadastro.html">Criar conta <span aria-hidden="true">↗</span></a>
+                <!-- ALTERADO: adicionada a classe btn-brilho -->
+                <a class="btn btn-primary btn-brilho" href="pages/cadastro.html">Criar conta <span aria-hidden="true">↗</span></a>
             </div>
 
         </div>
     </header>
 
-    <main>
+    <main id="conteudo-principal">
 
         <!-- ========== HERO ========== -->
         <section class="hero" id="inicio">
             <div class="container hero-grid">
 
                 <div class="hero-copy">
-                    <span class="eyebrow" id="saudacao">Olá, meu bem!</span>
-
                     <h1>Se cuidar é um ato de <span>liberdade.</span></h1>
-
                     <p>Informação confiável, sem tabu e sem julgamentos. Aprenda sobre higiene pessoal, saúde sexual e
-                        bem-estar
-                        no seu ritmo.</p>
+                        bem-estar no seu ritmo.</p>
 
                     <form class="search" id="searchForm" action="pages/biblioteca.html" role="search">
                         <label for="barraPesquisa" class="visually-hidden">Buscar por conteúdos</label>
-
                         <input type="search" id="barraPesquisa" name="barraPesquisa" placeholder="O que está buscando?"
                             autocomplete="off">
-
                         <button type="submit" aria-label="Pesquisar">
-                            <span aria-hidden="true">🔍</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <circle cx="11" cy="11" r="6" />
+                                <path d="m15.5 15.5 4.5 4.5" />
+                            </svg>
                         </button>
                     </form>
-
                     <p class="search-hint" id="searchHint" role="status"></p>
 
                     <div class="hero-buttons">
-                        <a class="btn btn-primary" href="pages/biblioteca.html">Quero aprender <span
+                        <a class="btn btn-primary btn-brilho" href="#conteudos">Quero aprender <span
                                 aria-hidden="true">→</span></a>
-
                         <a class="btn btn-outline" href="#sobre">Conheça o projeto</a>
                     </div>
 
-                    <div class="trust-note"><span aria-hidden="true">✳</span> Informação clara para escolhas mais
-                        conscientes.
-                    </div>
+
                 </div>
 
-                <div class="hero-art" aria-hidden="true">
-                    <div class="art-orbit"></div>
+                <!-- COLAGEM -->
+                <div class="hero-art collage" aria-hidden="true">
 
-                    <div class="floating one"><span>🌱</span> Autocuidado sem pressão</div>
+                    <figure class="tile tile-foto tile-a">
+                        <img src="img/autocuidado.png" alt="">
+                    </figure>
 
-                    <div class="art-card">
-                        <div class="art-top">
+                    <div class="tile tile-sticker tile-b">
+                        <span class="ic">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14Z" />
+                                <path d="M5 19c3-5 6-8 10-10" />
+                            </svg>
+                        </span>
+                        Autocuidado sem pressão
+                    </div>
+
+                    <figure class="tile tile-foto tile-c">
+                        <img src="img/popArt.png" alt="">
+                    </figure>
+
+                    <div class="tile tile-note tile-d">
+                        <div class="note-top">
                             <strong>Seu cuidado, seu ritmo</strong>
-                            <span class="art-icon">💜</span>
+                            <span class="ic ic-roxo">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path
+                                        d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+                                </svg>
+                            </span>
                         </div>
-
                         <div class="progress-label">
-                            <span>Conhecimento em construção</span>
+                            <span class="label-livro">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Z" />
+                                    <path d="M12 6v14" />
+                                </svg>
+                                Conhecimento em construção
+                            </span>
                             <span>72%</span>
                         </div>
-
                         <div class="progress"><span></span></div>
+                    </div>
 
-                        <div class="art-tip">
-                            <span>💡</span>
-                            <div>
-                                <b>Dica do dia</b>
-                                <small>Pequenos hábitos podem fazer uma grande diferença na sua saúde.</small>
-                            </div>
+                    <div class="tile tile-dica tile-e">
+                        <span class="ic">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M12 21v-8" />
+                                <path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z" />
+                                <path d="M12 11c0-3 2-5 6-5 0 3-2 5-6 5Z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <b>Dica do dia</b>
+                            <small>Pequenos hábitos podem fazer uma grande diferença na sua saúde.</small>
                         </div>
                     </div>
 
-                    <div class="floating two"><span>💚</span> Aqui não existe pergunta boba</div>
+                    <div class="tile tile-bolha tile-f">
+                        <span class="avatares">
+                            <img src="img/Dr1.png" alt="">
+                            <img src="img/Dr2.png" alt="">
+                            <img src="img/Dr3.jpg" alt="">
+                        </span>
+                        <span class="bolha-texto">
+                    
+                            Aqui não existe pergunta boba
+                        </span>
+                    </div>
+
+                    <figure class="tile tile-foto tile-g">
+                        <img src="img/colagemEstatua.png" alt="">
+                    </figure>
+
                 </div>
 
             </div>
         </section>
 
-        <!-- ========== DESTAQUES (CARROSSEL) ========== -->
-        <section class="highlights" aria-label="Destaques" aria-roledescription="carrossel">
+        <!-- ========== DESTAQUES + RECOMENDADOS ========== -->
+        <div class="destaques">
             <div class="container">
 
-                <div class="carousel" id="carousel" tabindex="0">
+                <h2 class="titulo-artigo">Leia um dos nossos artigos em destaque!</h2>
 
-                    <div class="banner">
-                        <a href="pages/biblioteca.html">
-                            <img src="img/Coleção de Autocuidado em Feltro.png" alt="Coleção de autocuidado em feltro">
+                <!-- CARROSSEL -->
+                <section class="carrossel" role="region" aria-roledescription="carrossel"
+                    aria-label="Conteúdos em destaque">
+
+                    <div class="carrossel-container">
+
+                        <a href="pages/biblioteca.html#ist" class="carrossel-slide ativo"
+                            aria-label="Ler artigo — Conteúdo em destaque 1">
+                            <img src="img/carrossel 1.png" alt="Conteúdo em destaque 1">
                         </a>
+
+                        <a href="pages/biblioteca.html#sexualidade" class="carrossel-slide"
+                            aria-label="Ler artigo — Conteúdo em destaque 2" aria-hidden="true" tabindex="-1">
+                            <img src="img/carrossel 2.png" alt="Conteúdo em destaque 2">
+                        </a>
+
+                        <a href="pages/biblioteca.html#quem-sou-eu" class="carrossel-slide"
+                            aria-label="Ler artigo — Conteúdo em destaque 3" aria-hidden="true" tabindex="-1">
+                            <img src="img/carrossel 3.png" alt="Conteúdo em destaque 3">
+                        </a>
+
+                        <a href="pages/biblioteca.html#higiene" class="carrossel-slide"
+                            aria-label="Ler artigo — Conteúdo em destaque 4" aria-hidden="true" tabindex="-1">
+                            <img src="img/carrossel 4.png" alt="Conteúdo em destaque 4">
+                        </a>
+
+                        <a href="pages/biblioteca.html#saude-emocional" class="carrossel-slide"
+                            aria-label="Ler artigo — Conteúdo em destaque 5" aria-hidden="true" tabindex="-1">
+                            <img src="img/carrossel 5.png" alt="Conteúdo em destaque 5">
+                        </a>
+
                     </div>
 
-                    <div class="banner">
-                        <a href="pages/biblioteca.html">
-                            <img src="img/Kit Colorido de Saúde Sexual no Brasil.png"
-                                alt="Kit colorido de saúde sexual">
-                        </a>
-                    </div>
+                </section>
 
-                    <div class="banner">
-                        <a href="pages/profissionais.html">
-                            <img src="img/Pins de Ansiedade e Apoio Emocional.png"
-                                alt="Pins de ansiedade e apoio emocional">
-                        </a>
-                    </div>
-
+                <!-- INDICADORES DO CARROSSEL -->
+                <button type="button" id="nxCarouselPause" class="nx-carousel-pause" aria-pressed="false">Pausar carrossel</button><div class="carrossel-indicadores" role="group" aria-label="Selecionar imagem do carrossel">
+                    <button type="button" class="indicador-carrossel ativo" aria-label="Mostrar imagem 1"
+                        aria-pressed="true"></button>
+                    <button type="button" class="indicador-carrossel" aria-label="Mostrar imagem 2"
+                        aria-pressed="false"></button>
+                    <button type="button" class="indicador-carrossel" aria-label="Mostrar imagem 3"
+                        aria-pressed="false"></button>
+                    <button type="button" class="indicador-carrossel" aria-label="Mostrar imagem 4"
+                        aria-pressed="false"></button>
+                    <button type="button" class="indicador-carrossel" aria-label="Mostrar imagem 5"
+                        aria-pressed="false"></button>
                 </div>
 
-                <div class="carousel-dots" id="carouselDots">
-                    <button type="button" aria-label="Mostrar destaque 1" aria-current="true"></button>
-                    <button type="button" aria-label="Mostrar destaque 2"></button>
-                    <button type="button" aria-label="Mostrar destaque 3"></button>
-                </div>
+                <!-- RECOMENDADOS -->
+                <section class="recomendados" aria-labelledby="tituloRecomendados">
+
+                    <h2 id="tituloRecomendados">Aprenda com nossos conteúdos recomendados</h2>
+
+                    <div class="recomendados-container">
+
+                        <a href="pages/biblioteca.html#sexualidade" class="card-recomendado">
+                            <img src="img/recomendado1.png" alt="Conteúdo recomendado 1">
+                        </a>
+
+                        <a href="pages/biblioteca.html#quem-sou-eu" class="card-recomendado">
+                            <img src="img/recomendado2.png" alt="Conteúdo recomendado 2">
+                        </a>
+
+                    </div>
+
+                </section>
 
             </div>
-        </section>
-
-        <!-- ========== RECOMENDADO PARA VOCÊ ========== -->
-        <section class="section recommended" id="recomendado">
-            <div class="container">
-
-                <h2 class="section-title">Recomendado para você</h2>
-
-                <div class="reco-grid">
-
-                    <a href="pages/biblioteca.html" class="reco-card">
-                        <img src="/img/colagens/collagem megafone.png" alt="Conteúdo recomendado 1">
-                    </a>
-
-                    <a href="pages/biblioteca.html" class="reco-card">
-                        <img src="/img/colagens/collagem menino lendo.png" alt="Conteúdo recomendado 2">
-                    </a>
-
-                    <a href="pages/forum.html" class="reco-card">
-                        <img src="/img/colagens/collagem vai no seu tempo.png" alt="Conteúdo recomendado 3">
-                    </a>
-
-                </div>
-            </div>
-        </section>
+        </div>
 
         <!-- ========== SOBRE ========== -->
-        <section class="section about" id="sobre">
+        <section class="section about" id="sobre" aria-labelledby="tituloSobre">
             <div class="container about-grid">
 
                 <div class="about-visual">
                     <div class="about-emoji">
-                        <img src="img/logo.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
+                        <img src="img/logo_nexo.png" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
                     </div>
-
                     <div class="about-sticker">Conhecimento é cuidado!</div>
                 </div>
 
                 <div class="about-copy">
-                    <span class="eyebrow">Por que existimos?</span>
-
-                    <h2>Saúde se aprende. Cuidado se constrói.</h2>
-
+                    <h2 id="tituloSobre">Saúde se aprende. Cuidado se constrói.</h2>
                     <p>A adolescência e o início da vida adulta trazem muitas dúvidas — e nem sempre é fácil encontrar
-                        respostas
-                        seguras. O Nexo nasceu para tornar esse aprendizado mais simples, acolhedor e acessível.</p>
+                        respostas seguras. O Nexo nasceu para tornar esse aprendizado mais simples, acolhedor e
+                        acessível.</p>
 
                     <div class="feature-list">
-
                         <div class="feature">
-                            <span class="feature-icon" aria-hidden="true">🔎</span>
+                            <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#2C732C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10.5" cy="10.5" r="7"/>
+    <path d="M15.5 15.5L21 21"/>
+  </g>
+</svg></span>
                             <div>
                                 <h3>Informação sem tabu</h3>
                                 <p>Conteúdos diretos, com linguagem simples e respeito às diferenças.</p>
                             </div>
                         </div>
-
                         <div class="feature">
-                            <span class="feature-icon" aria-hidden="true">🧼</span>
+                            <span class="feature-icon" aria-hidden="true"><svg
+  width="24"
+  height="24"
+  viewBox="0 0 512 512"
+  fill="#2C732C"
+  stroke="#2C732C"
+  stroke-width="2"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g>
+    <path d="M238.213,59.523c4.81,0,8.707-3.899,8.707-8.707v-3.601c0-12.418-10.103-22.521-22.521-22.521h-59.508V8.707c0-4.809-3.897-8.707-8.707-8.707H88.846c-4.81,0-8.707,3.899-8.707,8.707v69.079H54.016c-4.81,0-8.708,3.899-8.708,8.707v45.859h-0.846c-24.311,0-44.091,19.779-44.091,44.09v252.902c0.001,4.809,3.899,8.708,8.709,8.708c4.81,0,8.708-3.899,8.708-8.708V176.444c0-14.709,11.966-26.675,26.675-26.675h156.105c14.709,0,26.675,11.966,26.675,26.675v140.873c0,4.809,3.897,8.707,8.708,8.707c4.81,0,8.707-3.899,8.707-8.707V176.444c0-24.311-19.779-44.09-44.09-44.09h-0.846V86.494c0-4.809-3.897-8.707-8.708-8.707h-26.122V42.108h59.508c2.817,0,5.106,2.291,5.106,5.106v3.601C229.505,55.625,233.403,59.523,238.213,59.523z M97.555,17.415h49.923v60.372H97.555V17.415z M182.307,95.202v37.152H62.725V95.202H182.307z"/>
+    <path d="M502.922,305.128c4.81,0,8.707-3.899,8.707-8.707V175.954c0-20.911-17.011-37.922-37.922-37.922h-84.639c-20.911,0-37.922,17.012-37.922,37.922v318.631h-86.172c-4.81,0-8.707,3.899-8.707,8.708s3.897,8.707,8.707,8.707h237.947c4.81,0,8.707-3.899,8.707-8.707V327.766c0-4.809-3.897-8.708-8.707-8.708c-4.81,0-8.708,3.899-8.708,8.708v166.819H368.562V258.903h29.674c4.81,0,8.707-3.899,8.707-8.708s-3.897-8.707-8.707-8.707h-29.674v-65.534c0-11.308,9.2-20.507,20.507-20.507h84.639c11.307,0,20.507,9.2,20.507,20.507v65.534h-66.955c-4.81,0-8.707,3.899-8.707,8.707s3.897,8.708,8.707,8.708h66.955v37.518C494.214,301.229,498.112,305.128,502.922,305.128z"/>
+    <path d="M331.715,425.68H166.749c0-0.058-0.005-0.116-0.005-0.174c0-4.326,0.904-8.565,2.637-12.467c4.497-0.504,8.862-1.862,12.83-4.008c4.021,2.038,8.489,3.123,13.046,3.123c8.368,0,16.1-3.546,21.494-9.585c2.474,0.547,5.009,0.823,7.587,0.823c5.322,0,10.522-1.205,15.237-3.477c5.35,5.494,12.78,8.756,20.698,8.756c10.459,0,19.639-5.587,24.712-13.932h46.73c4.81,0,8.707-3.899,8.707-8.708s-3.897-8.707-8.707-8.707h-42.656c-1.249-14.789-13.678-26.444-28.785-26.444c-1.718,0-3.431,0.156-5.114,0.461c-6.022-11.061-17.652-18.214-30.821-18.214c-4.126,0-8.159,0.712-11.963,2.091c-5.4-6.435-13.484-10.384-22.145-10.384c-12.018,0-22.538,7.536-26.826,18.23c-18.403,1.086-33.041,16.401-33.041,35.071c0,14.501,8.832,26.976,21.397,32.334c-1.585,4.825-2.431,9.889-2.431,15.037c0,0.058,0.005,0.116,0.005,0.174h-10.559c-4.81,0-8.707,3.899-8.707,8.708v17.357c0,16.744,6.871,31.91,17.934,42.841H17.787v-36.214c0-4.809-3.897-8.707-8.708-8.707c-4.81,0-8.707,3.899-8.707,8.707v44.92c0,4.809,3.897,8.707,8.707,8.707H235.95c4.81,0,8.707-3.899,8.707-8.707s-3.897-8.708-8.707-8.708h-45.627c-23.623,0-42.841-19.218-42.841-42.841v-8.649h184.233c4.81,0,8.707-3.899,8.707-8.707C340.423,429.578,336.525,425.68,331.715,425.68z"/>
+  </g>
+</svg>
+</span>
                             <div>
                                 <h3>Hábitos para o dia a dia</h3>
                                 <p>Dicas práticas de higiene, prevenção e bem-estar.</p>
                             </div>
                         </div>
-
                         <div class="feature">
-                            <span class="feature-icon" aria-hidden="true">🤝</span>
+                            <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#2C732C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 12V5.5C8 4.7 8.6 4 9.4 4C10.2 4 10.8 4.7 10.8 5.5V11"/>
+    <path d="M10.8 10V3.8C10.8 3 11.4 2.4 12.2 2.4C13 2.4 13.6 3 13.6 3.8V10.5"/>
+    <path d="M13.6 10V5C13.6 4.2 14.2 3.6 15 3.6C15.8 3.6 16.4 4.2 16.4 5V12"/>
+    <path d="M16.4 10.5V7.5C16.4 6.7 17 6.1 17.8 6.1C18.6 6.1 19.2 6.7 19.2 7.5V15.5C19.2 19 16.4 21.6 13 21.6H11.5C9.5 21.6 8 20.7 6.8 19.2L4.3 16C3.8 15.3 4 14.4 4.7 14C5.3 13.6 6.1 13.7 6.6 14.2L8 15.7"/>
+  </g>
+</svg></span>
                             <div>
                                 <h3>Autonomia com responsabilidade</h3>
                                 <p>Aprenda a reconhecer informações confiáveis e quando buscar atendimento.</p>
                             </div>
                         </div>
-
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- ========== EXPLORE OS TEMAS ========== -->
-
-        <section class="temas">
-  <h2>Explore os temas</h2>
-  <div class="temas-grid">
-
-    <a class="tema-card" href="/pages/biblioteca.html" style="--card-bg: #ffcff1; --card-accent: #3d1230">
-      <span class="tema-ic">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      </span>
-      <h3>Bem-estar emocional</h3>
-      <span class="tema-link">Explorar
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-
-    <a class="tema-card" href="/pages/biblioteca.html" style="--card-bg: #fdf3e0; --card-accent: #9c7414">
-      <span class="tema-ic">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg>
-      </span>
-      <h3>Corpo e autocuidado</h3>
-      <span class="tema-link">Explorar
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-
-    <a class="tema-card" href="/pages/forum.html" style="--card-bg: #f3e8f5; --card-accent: #6b205c">
-      <span class="tema-ic">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      </span>
-      <h3>Comunidade</h3>
-      <span class="tema-link">Explorar
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-
-    <a class="tema-card" href="#nexo-agenda" style="--card-bg: #e2f2e4; --card-accent: #2e5034">
-      <span class="tema-ic">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      </span>
-      <h3>Agenda de eventos</h3>
-      <span class="tema-link">Explorar
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-
-  </div>
-</section>
-
         <!-- ========== ASSUNTOS ========== -->
-        <section class="section topics" id="conteudos">
+        <section class="section topics" id="conteudos" aria-labelledby="tituloAssuntos">
             <div class="container">
-
                 <div class="center-heading">
-                    <span class="eyebrow">Explore e descubra</span>
-
-                    <h2>Assuntos importantes, explicados de boa.</h2>
-
+                    <h2 id="tituloAssuntos">Assuntos importantes, explicados de boa.</h2>
                     <p>Comece por onde fizer mais sentido para você. Aprender sobre saúde também é uma forma de se
                         conhecer.</p>
                 </div>
 
                 <div class="topic-grid">
-
                     <article class="topic-card">
-                        <div class="topic-icon" aria-hidden="true">🧴</div>
-
+                        <div class="topic-icon" aria-hidden="true"><svg
+  width="24"
+  height="24"
+  viewBox="0 0 48 48"
+  fill="#2C732C"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g>
+    <g id="Layer_2" data-name="Layer 2">
+      <g id="invisible_box" data-name="invisible box">
+        <rect width="48" height="48" fill="none"></rect>
+      </g>
+      <g id="Medical">
+        <g>
+          <path d="M35,20h-.8a6,6,0,0,0-10.4,0H13A10,10,0,0,0,3,30v6A10,10,0,0,0,13,46H35A10,10,0,0,0,45,36V30A10,10,0,0,0,35,20Zm-6,1a2,2,0,1,1-2,2A2,2,0,0,1,29,21ZM41,36a6,6,0,0,1-6,6H13a6,6,0,0,1-6-6V30a6,6,0,0,1,6-6H23.1a6,6,0,0,0,11.8,0H35a6,6,0,0,1,6,6Z"></path>
+          <path d="M17,18a8,8,0,1,0-8-8A8,8,0,0,0,17,18ZM17,6a4,4,0,1,1-4,4A4,4,0,0,1,17,6Z"></path>
+          <circle cx="33" cy="10" r="4"></circle>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg></div>
                         <h3>Higiene pessoal</h3>
-
                         <p>Cuidados com o corpo, pele, cabelo, boca e higiene íntima de forma segura.</p>
-
                         <a class="topic-link" href="pages/biblioteca.html">Explorar conteúdo <span
                                 aria-hidden="true">→</span></a>
                     </article>
-
                     <article class="topic-card">
-                        <div class="topic-icon" aria-hidden="true">🛡️</div>
-
+                        <div class="topic-icon" aria-hidden="true"><svg
+  width="24"
+  height="24"
+  viewBox="0 0 32 32"
+  fill="#5b1b48"
+  stroke="#5b1b48"
+  stroke-width="0.5"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g>
+    <g data-name="Layer 7" id="Layer_7">
+      <path d="M23.91,16.14l3.88-3.62a3,3,0,0,0,.15-4.24L24.53,4.63a3,3,0,0,0-4.23-.15L16.13,8.36l-4-4a3,3,0,0,0-4.24,0L4.33,7.87a3,3,0,0,0,0,4.24l3.76,3.75L4.21,19.48a3,3,0,0,0-.15,4.24l3.41,3.65a3,3,0,0,0,2.1,1h.1a2.94,2.94,0,0,0,2-.81l4.17-3.88,2.06,2.07h0a.77.77,0,0,0,.29.19s0,0,.07,0a1,1,0,0,0,.34.07h6.74a1.09,1.09,0,0,0,.39-.08,1,1,0,0,0,.32-.21l1.58-1.58h0a3,3,0,0,0,0-4.24ZM17.55,9.78l4.12-3.84a1,1,0,0,1,.7-.27,1,1,0,0,1,.7.32l3.41,3.65a1,1,0,0,1,.27.72,1,1,0,0,1-.32.7h0l-3.94,3.66L18.58,10.8Zm-3.1,12.44-4.12,3.84a1,1,0,0,1-.7.27,1,1,0,0,1-.7-.32L5.52,22.36a1,1,0,0,1-.27-.72,1,1,0,0,1,.32-.7l3.94-3.66,4.17,4.17ZM20.19,24l.33-.72,1.79.72Zm6.06-1.29h0l-.56.57a1,1,0,0,0-.32-.21l-5-2a1,1,0,0,0-1.28.52l-.76,1.68L5.75,10.69a1,1,0,0,1,0-1.4L9.29,5.75a1,1,0,0,1,1.4,0L26.25,21.31a1,1,0,0,1,0,1.4Z"></path>
+      <path d="M11.5,9A2.5,2.5,0,1,0,14,11.5,2.5,2.5,0,0,0,11.5,9Zm0,3a.5.5,0,1,1,.5-.5A.5.5,0,0,1,11.5,12Z"></path>
+    </g>
+  </g>
+</svg></div>
                         <h3>IST e prevenção</h3>
-
                         <p>Entenda o que são as infecções sexualmente transmissíveis, formas de prevenção, testagem e
                             tratamento.</p>
-
                         <a class="topic-link" href="pages/biblioteca.html">Explorar conteúdo <span
                                 aria-hidden="true">→</span></a>
                     </article>
-
                     <article class="topic-card">
-                        <div class="topic-icon" aria-hidden="true">🧠</div>
-
+                        <div class="topic-icon" aria-hidden="true"><svg
+  width="24"
+  height="24"
+  viewBox="0 0 512 512"
+  fill="#2C732C"
+  stroke="#2C732C"
+  stroke-width="2"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g>
+    <g>
+      <path d="M259.456,15.895c-8.995-2.828-18.385-4.259-27.892-4.259c-28.125,0-54.54,12.684-72.145,34.281 c-5.818-1.14-11.66-1.699-17.455-1.699c-41.484,0-77.3,26.927-89.065,66.188C20.573,125.812,0,158.138,0,194.327 c0,6.435,5.213,11.636,11.636,11.636s11.636-5.201,11.636-11.636c0-28.637,17.187-54.051,43.776-64.733 c3.526-1.42,6.132-4.468,6.993-8.157c7.389-31.767,35.316-53.946,67.921-53.946c6.272,0,12.672,0.908,19.025,2.7 c4.829,1.361,9.972-0.512,12.8-4.643c13.033-19.188,34.641-30.638,57.775-30.638c7.145,0,14.173,1.07,20.911,3.188 c6.109,1.932,12.66-1.478,14.592-7.61C268.998,24.367,265.588,17.827,259.456,15.895z"/>
+    </g>
+  </g>
+  <g>
+    <g>
+      <path d="M121.6,353.745c-54.214,0-98.327-34.967-98.327-77.964c0-11.683,3.316-23.028,9.844-33.722 c16.652-27.287,50.56-44.241,88.483-44.241c6.423,0,11.636-5.201,11.636-11.636s-5.213-11.636-11.636-11.636 c-45.975,0-87.494,21.213-108.346,55.377C4.457,244.329,0,259.747,0,275.782c0,55.82,54.551,101.236,121.6,101.236 c6.423,0,11.636-5.201,11.636-11.636C133.236,358.947,128.023,353.745,121.6,353.745z"/>
+    </g>
+  </g>
+  <g>
+    <g>
+      <path d="M434.409,81.617c-18.199-32.791-54.074-53.69-92.881-53.69c-18.735,0-37.248,4.887-53.527,14.138 c-31.942,18.176-51.782,51.549-51.782,87.098c0,4.515-11.043,12.812-29.091,12.812c-6.423,0-11.636,5.201-11.636,11.636 c0,6.435,5.213,11.636,11.636,11.636c16.721,0,31.209-5.248,40.727-13.417c9.519,8.169,24.006,13.417,40.727,13.417 c6.423,0,11.636-5.201,11.636-11.636c0-6.435-5.213-11.636-11.636-11.636c-18.048,0-29.091-8.297-29.091-12.812 c0-27.613,14.964-52.608,40.017-66.863C312.285,55.04,326.807,51.2,341.527,51.2c31.814,0,61.033,17.804,74.426,45.359 c1.501,3.095,4.305,5.364,7.633,6.191c38.353,9.623,65.14,43.916,65.14,83.433c0,3.479-0.209,6.9-0.605,10.263 c-0.756,6.388,3.805,12.172,10.182,12.928c0.466,0.058,0.931,0.081,1.396,0.081c5.807,0,10.833-4.352,11.543-10.263 c0.5-4.271,0.756-8.599,0.756-13.009C512,137.775,480.361,95.511,434.409,81.617z"/>
+    </g>
+  </g>
+  <g>
+    <g>
+      <path d="M272.291,198.982c-33.362,0-60.509,27.148-60.509,60.509c0,6.435,5.213,11.636,11.636,11.636s11.636-5.201,11.636-11.636 c0-20.538,16.71-37.236,37.236-37.236c6.423,0,11.636-5.201,11.636-11.636C283.927,204.183,278.714,198.982,272.291,198.982z"/>
+    </g>
+  </g>
+  <g>
+    <g>
+      <path d="M353.745,247.855c-24.378,0-44.218,19.84-44.218,44.218c0,42.985-36.806,77.964-82.036,77.964 c-20.573,0-40.239-7.261-55.401-20.457c-16.931-14.743-26.636-35.7-26.636-57.507c0-6.435-5.213-11.636-11.636-11.636 s-11.636,5.201-11.636,11.636c0,28.544,12.614,55.901,34.63,75.055c19.398,16.884,44.497,26.182,70.679,26.182 c58.065,0,105.309-45.417,105.309-101.236c0-11.555,9.402-20.945,20.945-20.945c6.423,0,11.636-5.201,11.636-11.636 S360.169,247.855,353.745,247.855z"/>
+    </g>
+  </g>
+  <g>
+    <g>
+      <path d="M495.709,283.939c0-13.312-2.467-26.473-7.331-39.156c-16.116-42.007-57.123-70.237-102.051-70.237 c-6.423,0-11.636,5.201-11.636,11.636s5.213,11.636,11.636,11.636c35.91,0,67.433,21.702,80.326,55.296 c3.84,10.007,5.783,20.375,5.783,30.813c0,49.885-32.791,86.097-77.964,86.097c-0.547,0-57.367,1.14-85.492,15.197 c-3.945,1.978-6.435,6.004-6.435,10.415c0,19.828,19.037,83.002,23.761,91.345c7.575,13.382,19.759,13.382,44.02,13.382 c5.76,0,56.634-0.582,69.004-20.666c3.537-5.725,3.793-12.521,1.071-17.839l-14.72-35.724c-2.455-5.946-9.263-8.762-15.197-6.33 c-5.946,2.455-8.774,9.251-6.33,15.197l13.882,33.606c-5.737,3.549-23.424,8.483-47.709,8.483c-6.854,0-21.132,0-23.657-1.385 c-3.328-6.726-16.791-51.456-20.108-72.623c22.796-7.889,60.998-9.775,67.91-9.775 C453.132,393.309,495.709,347.311,495.709,283.939z"/>
+    </g>
+  </g>
+</svg></div>
                         <h3>Saúde emocional</h3>
-
                         <p>Reconheça emoções, respeite seus limites e conheça caminhos para pedir apoio.</p>
-
                         <a class="topic-link" href="pages/biblioteca.html">Explorar conteúdo <span
                                 aria-hidden="true">→</span></a>
                     </article>
-
                     <article class="topic-card">
-                        <div class="topic-icon" aria-hidden="true">💬</div>
+                        <div class="topic-icon" aria-hidden="true"><svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path opacity="0.4" d="M17.9981 7.16C17.9381 7.15 17.8681 7.15 17.8081 7.16C16.4281 7.11 15.3281 5.98 15.3281 4.58C15.3281 3.15 16.4781 2 17.9081 2C19.3381 2 20.4881 3.16 20.4881 4.58C20.4781 5.98 19.3781 7.11 17.9981 7.16Z" stroke="#2C732C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
 
+  <path opacity="0.4" d="M16.9675 14.4402C18.3375 14.6702 19.8475 14.4302 20.9075 13.7202C22.3175 12.7802 22.3175 11.2402 20.9075 10.3002C19.8375 9.59016 18.3075 9.35016 16.9375 9.59016" stroke="#2C732C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <path opacity="0.4" d="M5.96656 7.16C6.02656 7.15 6.09656 7.15 6.15656 7.16C7.53656 7.11 8.63656 5.98 8.63656 4.58C8.63656 3.15 7.48656 2 6.05656 2C4.62656 2 3.47656 3.16 3.47656 4.58C3.48656 5.98 4.58656 7.11 5.96656 7.16Z" stroke="#2C732C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <path opacity="0.4" d="M6.9975 14.4402C5.6275 14.6702 4.1175 14.4302 3.0575 13.7202C1.6475 12.7802 1.6475 11.2402 3.0575 10.3002C4.1275 9.59016 5.6575 9.35016 7.0275 9.59016" stroke="#2C732C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <path d="M12.0001 14.6302C11.9401 14.6202 11.8701 14.6202 11.8101 14.6302C10.4301 14.5802 9.33008 13.4502 9.33008 12.0502C9.33008 10.6202 10.4801 9.47021 11.9101 9.47021C13.3401 9.47021 14.4901 10.6302 14.4901 12.0502C14.4801 13.4502 13.3801 14.5902 12.0001 14.6302Z" stroke="#2C732C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <path d="M9.0907 17.7804C7.6807 18.7204 7.6807 20.2603 9.0907 21.2003C10.6907 22.2703 13.3107 22.2703 14.9107 21.2003C16.3207 20.2603 16.3207 18.7204 14.9107 17.7804C13.3207 16.7204 10.6907 16.7204 9.0907 17.7804Z" stroke="#2C732C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></div>
                         <h3>Relacionamentos</h3>
-
                         <p>Converse sobre respeito, consentimento, comunicação e relações saudáveis.</p>
-
                         <a class="topic-link" href="pages/biblioteca.html">Explorar conteúdo <span
                                 aria-hidden="true">→</span></a>
                     </article>
-
                     <article class="topic-card">
-                        <div class="topic-icon" aria-hidden="true">🩺</div>
-
+                        <div class="topic-icon" aria-hidden="true"><svg
+  width="24"
+  height="24"
+  viewBox="0 0 100 100"
+  fill="#5b1b48"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path d="M32.9,69c0.9,5.3,5.3,11.1,9.4,13.9c2.5,1.7,5.3,2.5,8,2.5c0.9,0,1.7-0.1,2.5-0.3c9.7-2.1,11.7-14,10.7-21.5 c-0.5-3.8-1.6-7.6-3.2-11.3h0c7.3,0,13.2-5.9,13.2-13.2V17.1c0-1.4-1.1-2.5-2.5-2.5h-8.7v4h7.2v20.6c0,5.1-4.1,9.2-9.2,9.2h-6.3 c-5.1,0-9.2-4.1-9.2-9.2V18.6h7.3v-4h-8.8c-1.4,0-2.5,1.1-2.5,2.5v22.1c0,7.3,5.9,13.2,13.2,13.2H56c1.8,3.8,3.1,7.9,3.6,11.8 c0.8,5.8-0.6,15.6-7.6,17.1c-2.4,0.5-5.1-0.1-7.5-1.7c-3.2-2.2-6.7-6.8-7.6-10.7c3.5-1,6.2-4.2,6.2-8.1c0-4.6-3.8-8.4-8.4-8.4 s-8.4,3.8-8.4,8.4C26.4,64.8,29.2,68.2,32.9,69z M34.8,56.4c2.4,0,4.4,2,4.4,4.4s-2,4.4-4.4,4.4s-4.4-2-4.4-4.4 S32.4,56.4,34.8,56.4z"></path>
+</svg></div>
                         <h3>Prevenção e saúde</h3>
-
                         <p>Saiba mais sobre vacinação, consultas de rotina, exames e serviços de saúde.</p>
-
                         <a class="topic-link" href="pages/biblioteca.html">Explorar conteúdo <span
                                 aria-hidden="true">→</span></a>
                     </article>
-
                     <article class="topic-card">
-                        <div class="topic-icon" aria-hidden="true">🌿</div>
+                        <div class="topic-icon" aria-hidden="true"><svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path d="M14 4C14 5.10457 13.1046 6 12 6C10.8954 6 10 5.10457 10 4C10 2.89543 10.8954 2 12 2C13.1046 2 14 2.89543 14 4Z" stroke="#2C732C" stroke-width="1"></path>
 
+  <path d="M6.04779 10.849L6.28497 10.1375H6.28497L6.04779 10.849ZM8.22309 11.5741L7.98592 12.2856H7.98592L8.22309 11.5741ZM9.01682 13.256L8.31681 12.9868H8.31681L9.01682 13.256ZM7.77003 16.4977L8.47004 16.7669H8.47004L7.77003 16.4977ZM17.9522 10.849L17.715 10.1375H17.715L17.9522 10.849ZM15.7769 11.5741L16.0141 12.2856H16.0141L15.7769 11.5741ZM14.9832 13.256L15.6832 12.9868L14.9832 13.256ZM16.23 16.4977L15.53 16.7669L16.23 16.4977ZM10.4242 17.7574L11.0754 18.1295L10.4242 17.7574ZM12 14.9997L12.6512 14.6276C12.5177 14.394 12.2691 14.2497 12 14.2497C11.7309 14.2497 11.4823 14.394 11.3488 14.6276L12 14.9997ZM17.1465 7.8969L16.9894 7.16355L17.1465 7.8969ZM15.249 8.30353L15.4061 9.03688V9.03688L15.249 8.30353ZM8.75102 8.30353L8.90817 7.57018V7.57018L8.75102 8.30353ZM6.85345 7.89691L6.69631 8.63026L6.85345 7.89691ZM13.5758 17.7574L12.9246 18.1295V18.1295L13.5758 17.7574ZM15.0384 8.34826L14.8865 7.61381L14.8865 7.61381L15.0384 8.34826ZM8.96161 8.34826L8.80969 9.08272L8.80969 9.08272L8.96161 8.34826ZM15.2837 11.7666L15.6777 12.4048L15.2837 11.7666ZM14.8182 12.753L15.5613 12.6514V12.6514L14.8182 12.753ZM8.71625 11.7666L8.3223 12.4048H8.3223L8.71625 11.7666ZM9.18177 12.753L9.92485 12.8546V12.8546L9.18177 12.753ZM5.81062 11.5605L7.98592 12.2856L8.46026 10.8626L6.28497 10.1375L5.81062 11.5605ZM8.31681 12.9868L7.07002 16.2284L8.47004 16.7669L9.71683 13.5252L8.31681 12.9868ZM17.715 10.1375L15.5397 10.8626L16.0141 12.2856L18.1894 11.5605L17.715 10.1375ZM14.2832 13.5252L15.53 16.7669L16.93 16.2284L15.6832 12.9868L14.2832 13.5252ZM11.0754 18.1295L12.6512 15.3718L11.3488 14.6276L9.77299 17.3853L11.0754 18.1295ZM16.9894 7.16355L15.0918 7.57017L15.4061 9.03688L17.3037 8.63026L16.9894 7.16355ZM8.90817 7.57018L7.0106 7.16355L6.69631 8.63026L8.59387 9.03688L8.90817 7.57018ZM11.3488 15.3718L12.9246 18.1295L14.227 17.3853L12.6512 14.6276L11.3488 15.3718ZM15.0918 7.57017C14.9853 7.593 14.9356 7.60366 14.8865 7.61381L15.1903 9.08272C15.2458 9.07123 15.3016 9.05928 15.4061 9.03688L15.0918 7.57017ZM8.59387 9.03688C8.6984 9.05928 8.75416 9.07123 8.80969 9.08272L9.11353 7.61381C9.06443 7.60366 9.01468 7.593 8.90817 7.57018L8.59387 9.03688ZM14.8865 7.61381C12.9823 8.00768 11.0177 8.00768 9.11353 7.61381L8.80969 9.08272C10.9143 9.51805 13.0857 9.51805 15.1903 9.08272L14.8865 7.61381ZM9.14506 19.2497C9.94287 19.2497 10.6795 18.8222 11.0754 18.1295L9.77299 17.3853C9.64422 17.6107 9.40459 17.7497 9.14506 17.7497V19.2497ZM15.53 16.7669C15.7122 17.2406 15.3625 17.7497 14.8549 17.7497V19.2497C16.4152 19.2497 17.4901 17.6846 16.93 16.2284L15.53 16.7669ZM15.5397 10.8626C15.3178 10.9366 15.0816 11.01 14.8898 11.1283L15.6777 12.4048C15.6688 12.4102 15.6763 12.4037 15.7342 12.3818C15.795 12.3588 15.877 12.3313 16.0141 12.2856L15.5397 10.8626ZM15.6832 12.9868C15.6313 12.8519 15.6004 12.7711 15.5795 12.7095C15.5596 12.651 15.5599 12.6411 15.5613 12.6514L14.0751 12.8546C14.1057 13.0779 14.1992 13.3069 14.2832 13.5252L15.6832 12.9868ZM14.8898 11.1283C14.3007 11.492 13.9814 12.1687 14.0751 12.8546L15.5613 12.6514C15.5479 12.5534 15.5935 12.4567 15.6777 12.4048L14.8898 11.1283ZM18.25 9.39526C18.25 9.73202 18.0345 10.031 17.715 10.1375L18.1894 11.5605C19.1214 11.2499 19.75 10.3777 19.75 9.39526H18.25ZM7.07002 16.2284C6.50994 17.6846 7.58484 19.2497 9.14506 19.2497V17.7497C8.63751 17.7497 8.28784 17.2406 8.47004 16.7669L7.07002 16.2284ZM7.98592 12.2856C8.12301 12.3313 8.20501 12.3588 8.26583 12.3818C8.32371 12.4037 8.33115 12.4102 8.3223 12.4048L9.1102 11.1283C8.91842 11.01 8.68219 10.9366 8.46026 10.8626L7.98592 12.2856ZM9.71683 13.5252C9.80081 13.3069 9.89432 13.0779 9.92485 12.8546L8.43868 12.6514C8.44009 12.6411 8.4404 12.6509 8.42051 12.7095C8.3996 12.7711 8.36869 12.8519 8.31681 12.9868L9.71683 13.5252ZM8.3223 12.4048C8.40646 12.4567 8.45208 12.5534 8.43868 12.6514L9.92485 12.8546C10.0186 12.1687 9.69929 11.492 9.1102 11.1283L8.3223 12.4048ZM4.25 9.39526C4.25 10.3777 4.87863 11.2499 5.81062 11.5605L6.28497 10.1375C5.96549 10.031 5.75 9.73202 5.75 9.39526H4.25ZM5.75 9.39526C5.75 8.89717 6.20927 8.52589 6.69631 8.63026L7.0106 7.16355C5.58979 6.8591 4.25 7.9422 4.25 9.39526H5.75ZM12.9246 18.1295C13.3205 18.8222 14.0571 19.2497 14.8549 19.2497V17.7497C14.5954 17.7497 14.3558 17.6107 14.227 17.3853L12.9246 18.1295ZM19.75 9.39526C19.75 7.9422 18.4102 6.85909 16.9894 7.16355L17.3037 8.63026C17.7907 8.52589 18.25 8.89717 18.25 9.39526H19.75Z" fill="#2C732C"></path>
+
+  <path d="M19.4537 14.5C21.0372 15.2961 22 16.3475 22 17.5C22 19.9853 17.5228 22 12 22C6.47715 22 2 19.9853 2 17.5C2 16.3475 2.96285 15.2961 4.54631 14.5" stroke="#2C732C" stroke-width="1" stroke-linecap="round"></path>
+</svg></div>
                         <h3>Corpo e mudanças</h3>
-
                         <p>Conheça as transformações do corpo e aprenda a lidar com elas sem comparação.</p>
-
                         <a class="topic-link" href="pages/biblioteca.html">Explorar conteúdo <span
                                 aria-hidden="true">→</span></a>
                     </article>
-
                 </div>
             </div>
         </section>
 
         <!-- ========== PROFISSIONAIS ========== -->
-        <section class="section professionals" id="profissionais">
+        <section class="section professionals" id="profissionais" aria-labelledby="tituloProfissionais">
             <div class="container">
 
                 <div class="center-heading">
-                    <span class="eyebrow">Atendimento gratuito</span>
-
-                    <h2>Encontre o atendimento humanizado que você merece, <span>sem custos.</span></h2>
+                    <h2 id="tituloProfissionais">Encontre o atendimento humanizado que você merece, <span>sem
+                            custos.</span></h2>
                 </div>
 
                 <div class="pro-grid">
-
                     <article class="pro-card">
-
                         <div class="pro-info">
-
                             <span class="pro-avatar" data-initials="HS">
-                                <img src="img/profissionais/helena.png" alt="Dra. Helena Souza">
+                                <img src="img/Dr1.png" alt="Dra. Helena Souza">
                             </span>
-
                             <div>
                                 <h3>Dra. Helena Souza</h3>
                                 <p>Ginecologia · atendimento gratuito</p>
                             </div>
-
                         </div>
 
-                        <a class="appointment-button" href="pages/profissionais.html">
-                            Agendar consulta
-                        </a>
+                        <p class="schedule-label">Próximos horários</p>
+                        <div class="schedule-options" role="group" aria-label="Horários de Dra. Helena Souza">
+                            <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
+                        </div>
 
+                        <button type="button" class="appointment-button" data-professional="Dra. Helena Souza"
+                            data-specialty="Ginecologia">Agendar consulta</button>
+                        <p class="pro-feedback" role="status"></p>
                     </article>
 
                     <article class="pro-card">
-
                         <div class="pro-info">
-
                             <span class="pro-avatar" data-initials="LA">
-                                <img src="img/profissionais/lucas.png" alt="Dr. Lucas Almeida">
+                                <img src="img/Dr2.png" alt="Dr. Lucas Almeida">
                             </span>
-
                             <div>
                                 <h3>Dr. Lucas Almeida</h3>
                                 <p>Psicologia · atendimento gratuito</p>
                             </div>
-
                         </div>
 
-                        <a class="appointment-button" href="pages/profissionais.html">
-                            Agendar consulta
-                        </a>
+                        <p class="schedule-label">Próximos horários</p>
+                        <div class="schedule-options" role="group" aria-label="Horários de Dr. Lucas Almeida">
+                            <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
+                        </div>
 
+                        <button type="button" class="appointment-button" data-professional="Dr. Lucas Almeida"
+                            data-specialty="Psicologia">Agendar consulta</button>
+                        <p class="pro-feedback" role="status"></p>
                     </article>
 
                     <article class="pro-card">
-
                         <div class="pro-info">
-
                             <span class="pro-avatar" data-initials="CS">
-                                <img src="img/profissionais/carlos.png" alt="Dr. Carlos Silva">
+                                <img src="img/Dr3.jpg" alt="Dr. Carlos Silva">
                             </span>
-
                             <div>
                                 <h3>Dr. Carlos Silva</h3>
                                 <p>Urologia · atendimento gratuito</p>
                             </div>
-
                         </div>
 
-                        <a class="appointment-button" href="pages/profissionais.html">
-                            Agendar consulta
-                        </a>
+                        <p class="schedule-label">Próximos horários</p>
+                        <div class="schedule-options" role="group" aria-label="Horários de Dr. Carlos Silva">
+                            <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
+                            <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
+                        </div>
 
+                        <button type="button" class="appointment-button" data-professional="Dr. Carlos Silva"
+                            data-specialty="Urologia">Agendar consulta</button>
+                        <p class="pro-feedback" role="status"></p>
                     </article>
-
                 </div>
 
                 <div class="pro-more">
@@ -463,23 +578,21 @@
         </section>
 
         <!-- ========== DOAÇÕES ========== -->
-
-        <section class="section donations" id="doacoes">
+        <section class="section donations" id="doacoes" aria-labelledby="tituloDoacoes">
             <div class="container">
 
                 <div class="center-heading">
-                    <h2>Sua <span>generosidade</span> pode fazer a diferença!</h2>
+                    <h2 id="tituloDoacoes">Sua <span>generosidade</span> pode fazer a diferença!</h2>
                 </div>
 
                 <div class="campaign-grid">
 
                     <article class="campaign-card" data-meta="5000" data-arrecadado="3100">
-
                         <h3>Kits de higiene para adolescentes</h3>
-
                         <p>Arrecadação de absorventes e itens de cuidado para jovens da rede pública.</p>
 
-                        <div class="progress-bar" role="progressbar" aria-label="Progresso da campanha">
+                        <div class="progress-bar" role="progressbar" aria-label="Progresso da campanha"
+                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
                             <div class="progress-fill"></div>
                         </div>
 
@@ -489,16 +602,14 @@
                         </div>
 
                         <a class="btn btn-donate" href="pages/doacoes.html">Quero ajudar</a>
-
                     </article>
 
                     <article class="campaign-card" data-meta="8000" data-arrecadado="200">
-
                         <h3>Doação de Cestas Básicas</h3>
-
                         <p>Contribua para levar alimentos essenciais às famílias que precisam de apoio.</p>
 
-                        <div class="progress-bar" role="progressbar" aria-label="Progresso da campanha">
+                        <div class="progress-bar" role="progressbar" aria-label="Progresso da campanha"
+                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="3">
                             <div class="progress-fill"></div>
                         </div>
 
@@ -508,16 +619,14 @@
                         </div>
 
                         <a class="btn btn-donate" href="pages/doacoes.html">Quero ajudar</a>
-
                     </article>
 
                     <article class="campaign-card" data-meta="6200" data-arrecadado="1500">
-
                         <h3>Bazar Beneficente</h3>
-
                         <p>Participe desta iniciativa e ajude a transformar doações em novas oportunidades.</p>
 
-                        <div class="progress-bar" role="progressbar" aria-label="Progresso da campanha">
+                        <div class="progress-bar" role="progressbar" aria-label="Progresso da campanha"
+                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="24">
                             <div class="progress-fill"></div>
                         </div>
 
@@ -527,179 +636,25 @@
                         </div>
 
                         <a class="btn btn-donate" href="pages/doacoes.html">Quero ajudar</a>
-
                     </article>
 
                 </div>
             </div>
         </section>
 
-        <!-- ========== CALENDÁRIO ========== -->
-        <section class="nexo-agenda" id="nexo-agenda">
-
-            <!-- Cabeçalho da seção -->
-            <div class="agenda-header">
-                <h2>Agenda Nexo</h2>
-                <p>Acompanhe suas consultas e organize seus eventos e compromissos pessoais.</p>
-            </div>
-
-            <!-- Calendário + próximos compromissos -->
-            <div class="agenda-grid">
-
-                <div class="agenda-calendar-card">
-
-                    <div class="agenda-calendar-header">
-                        <button type="button" id="agendaPrev" aria-label="Mês anterior">❮</button>
-                        <h3 id="agendaMonth"></h3>
-                        <button type="button" id="agendaNext" aria-label="Próximo mês">❯</button>
-                    </div>
-
-                    <div class="agenda-weekdays">
-                        <div>Dom</div>
-                        <div>Seg</div>
-                        <div>Ter</div>
-                        <div>Qua</div>
-                        <div>Qui</div>
-                        <div>Sex</div>
-                        <div>Sáb</div>
-                    </div>
-
-                    <div id="agendaDays" class="agenda-days"></div>
-
-                </div>
-
-                <div class="agenda-sidebar">
-                    <h3>Próximos Compromissos</h3>
-                    <div id="agendaUpcoming"></div>
-                </div>
-
-            </div>
-
-            <!-- Compromissos do dia + formulário, lado a lado -->
-            <div class="agenda-bottom">
-
-                <div class="agenda-events-day">
-                    <h3>Compromissos da Data Selecionada</h3>
-                    <div id="agendaSelectedEvents">Selecione uma data.</div>
-                </div>
-
-                <div class="agenda-form">
-                    <h3>Criar / Editar Evento</h3>
-
-                    <div class="agenda-selected-date">
-                        📅 <span id="agendaSelectedDate">Nenhuma data selecionada</span>
-                    </div>
-
-                    <input type="text" id="agendaTitle" placeholder="Título do evento" aria-label="Título do evento">
-
-                    <input type="time" id="agendaTime" aria-label="Horário do evento">
-
-                    <textarea id="agendaDescription" placeholder="Descrição do evento"
-                        aria-label="Descrição do evento"></textarea>
-
-                    <div class="agenda-actions">
-                        <button type="button" id="agendaSave">Salvar Evento</button>
-                        <button type="button" id="agendaUpdate" hidden>Atualizar Evento</button>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ========== FAQ ========== -->
-
-        <section class="section faq-section" id="faq">
-            <div class="container">
-
-                <div class="center-heading">
-                    <span class="eyebrow">Dúvidas frequentes</span>
-
-                    <h2>Esclareça suas dúvidas sobre o Nexo</h2>
-
-                    <p>Separamos algumas perguntas comuns para te ajudar a entender melhor o projeto e como ele
-                        funciona.
-                    </p>
-                </div>
-
-                <div class="faq">
-                    <details name="faq">
-                        <summary>O que é o Nexo?</summary>
-                        <p>O Nexo é um espaço de autocuidado, higiene pessoal, saúde sexual e bem-estar. Aqui a
-                            informação é clara, sem tabu e sem julgamento — porque se cuidar é um ato de liberdade.</p>
-                    </details>
-                    <details name="faq">
-                        <summary>O Nexo é gratuito?</summary>
-                        <p>Sim. Todo o conteúdo da Biblioteca, os temas e a comunidade são gratuitos. O projeto se
-                            mantém com doações de quem acredita na causa.</p>
-                        </details>
-                    <details name="faq">
-                        <summary>Posso participar sem mostrar meu nome?</summary>
-                        <p>Sim. Na comunidade você participa com um apelido. Só você escolhe o que compartilhar.</p>
-                    </details>
-                    <details name="faq">
-                        <summary>As informações do site são confiáveis?</summary>
-                        <p>Sim. Os conteúdos são escritos com base em fontes de saúde confiáveis e, quando envolvem
-                            profissionais, passam por eles. Mesmo assim, nada aqui substitui uma consulta com um
-                            profissional de saúde.</p>
-                    </details>
-                    <details name="faq">
-                        <summary>O Nexo substitui uma consulta médica?</summary>
-                        <p>Não. O Nexo informa e acolhe, mas não diagnostica nem prescreve tratamento. Se você tem
-                            sintomas ou dúvidas sobre a sua saúde, procure um profissional.</p>
-                    </details>
-                    <details name="faq">
-                        <summary>Como falo com um profissional?</summary>
-                        <p>Na página Profissionais você encontra os profissionais parceiros e como entrar em contato com
-                            cada um deles.</p>
-                    </details>
-                    <details name="faq">
-                        <summary>O que eu escrevo na comunidade fica visível para todo mundo?</summary>
-                        <p>Sim, os posts da comunidade são públicos dentro do site. Por isso, evite compartilhar dados
-                            pessoais como nome completo, telefone ou endereço.</p>
-                    </details>
-                    <details name="faq">
-                        <summary>O site é para todas as idades?</summary>
-                        <p>O Nexo é feito para todas as pessoas que querem se cuidar melhor. Alguns temas de saúde
-                            sexual são voltados para adolescentes e adultos.</p>
-                    </details>
-                    <details name="faq">
-                        <summary>Posso sugerir um tema ou conteúdo?</summary>
-                        <p>Sim! Sugestões são muito bem-vindas — você pode deixar a sua na comunidade ou falar com a
-                            gente pela página Sobre.</p>
-                    </details>
-                    <details name="faq">
-                        <summary>Como posso ajudar o projeto?</summary>
-                        <p>Compartilhando os conteúdos, participando da comunidade com respeito e, se puder, fazendo uma
-                            doação na página Doações. Toda ajuda mantém o Nexo gratuito e no ar.</p>
-                    </details>
-                    <details class="faq-urgente" open>
-                        <summary>Preciso de ajuda agora. O que eu faço?</summary>
-                        <p>Se for uma emergência, ligue 192 (SAMU) ou vá à unidade de saúde mais próxima. Se estiver
-                            passando por um momento difícil, ligue 188 (CVV — Centro de Valorização da Vida),
-                            atendimento gratuito e sigiloso, 24 horas.</p>
-                    </details>
-                </div>
-
-        </section>
         <!-- ========== CHAMADA FINAL ========== -->
-        <section class="cta-section" id="acesso">
+<section class="nx-community" id="comunidade" aria-labelledby="communityHeading"><div class="container nx-community-grid"><img src="img/cardJuntos.png" alt="" loading="lazy"><div><h2 id="communityHeading">Aqui, ninguém precisa descobrir tudo sozinho.</h2><p>Compartilhe experiências, tire dúvidas e encontre apoio na comunidade Nexo. Respeite as diferenças e preserve seus dados pessoais.</p><a class="btn btn-primary" href="pages/forum.html">Conheça a comunidade <span aria-hidden="true">→</span></a></div></div></section>
+<section class="nx-agenda" id="nexo-agenda" aria-labelledby="agendaHeading"><div class="container"><div class="nx-agenda-intro"><div><span class="nx-agenda-kicker">UM DIA DE CADA VEZ ✦</span><h2 id="agendaHeading">Seu tempo, seu cuidado.</h2><p>Pequenos passos também são grandes conquistas.</p></div></div><p>Organize consultas, lembretes e momentos de autocuidado na sua agenda pessoal.</p><div class="nx-agenda-grid"><div class="nx-agenda-card"><div class="agenda-calendar-header"><button type="button" id="agendaPrev" aria-label="Mês anterior">‹</button><h3 id="agendaMonth" aria-live="polite"></h3><button type="button" id="agendaNext" aria-label="Próximo mês">›</button></div><div class="agenda-weekdays" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div><div id="agendaDays" class="agenda-days"></div><p class="nx-agenda-legend">Hoje: contorno verde &nbsp; • Compromisso: ponto colorido</p></div><div class="nx-agenda-card"><h3>Próximos compromissos</h3><div id="agendaUpcoming" aria-live="polite"></div></div><div class="nx-agenda-card"><h3>Compromissos do dia</h3><div id="agendaSelectedEvents" aria-live="polite"></div></div><div class="nx-agenda-card"><h3>Organize seu dia</h3><p id="agendaSelectedDate" aria-live="polite"></p><form id="agendaForm"><label for="agendaTitle">Título</label><input id="agendaTitle" required maxlength="100"><label for="agendaTime">Horário</label><input id="agendaTime" type="time"><label for="agendaDescription">Descrição (opcional)</label><textarea id="agendaDescription" rows="3" maxlength="500"></textarea><div class="nx-agenda-actions"><button class="btn btn-primary" id="agendaSave" type="submit">Salvar evento</button><button class="btn btn-outline" id="agendaUpdate" type="button" disabled>Atualizar evento</button></div></form></div></div></div></section>
+        <section class="cta-section" id="acesso" aria-labelledby="tituloCta">
             <div class="container">
-
                 <div class="cta-box">
-
                     <div class="cta-copy">
-
-                        <h2>Curiosidade é o primeiro passo. Bora cuidar de você?</h2>
-
-                        <p>Acesse sua conta para acompanhar conteúdos, salvar dicas e continuar aprendendo no seu tempo.
+                        <h2 id="tituloCta">Curiosidade é o primeiro passo. Bora cuidar de você?</h2>
+                        <p>Crie sua conta para acompanhar conteúdos, salvar dicas e continuar aprendendo no seu tempo.
                         </p>
-
                     </div>
-
-                    <a class="btn" href="pages/cadastro.html">Criar minha conta <span aria-hidden="true">↗</span></a>
-
+                    <!-- ALTERADO: de "btn-brilho" para "btn btn-primary btn-brilho" -->
+                    <a class="btn btn-primary btn-brilho" href="pages/cadastro.html">Criar minha conta <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </section>
@@ -709,104 +664,58 @@
     <!-- ========== RODAPÉ ========== -->
     <footer class="footer">
         <div class="container">
-
             <div class="footer-inner">
-
                 <a class="brand" href="#inicio">
                     <span class="brand-mark">
-                        <img src="img/logo.jpeg" alt="">
+                        <img src="img/logo_nexo.png" alt="">
                     </span>
                     Nexo
                 </a>
-
-                <div class="footer-links">
-
+                <nav class="footer-links" aria-label="Links do rodapé">
                     <a href="pages/biblioteca.html">Biblioteca</a>
-                    <a href="#nexo-agenda">Agenda</a>
+                    
+                    <a href="pages/forum.html">Comunidade</a>
+                    <a href="#nexo-agenda">Eventos</a>
                     <a href="pages/profissionais.html">Profissionais</a>
                     <a href="pages/doacoes.html">Doações</a>
                     <a href="pages/perfil.html">Perfil</a>
                     <a href="pages/login.html">Login</a>
-                    <a href="pages/forum.html">comunidade</a>
-
-                </div>
-
+                </nav>
                 <p>© 2026 Nexo.</p>
-
             </div>
-
             <p class="disclaimer">Conteúdo educativo: não substitui consulta, diagnóstico ou orientação de profissionais
-                de
-                saúde. Em caso de dúvida sobre IST, prevenção ou sintomas, procure uma unidade de saúde ou serviço
+                de saúde. Em caso de dúvida sobre IST, prevenção ou sintomas, procure uma unidade de saúde ou serviço
                 especializado. No Brasil, o SUS oferece testagem, prevenção e tratamento.</p>
-
         </div>
     </footer>
 
-    <!-- ========== MODAL DE ACESSO ========== -->
+    <!-- ========== MODAL: CONFIRMAR AGENDAMENTO ========== -->
+    <dialog class="appointment-modal" id="proModal" aria-labelledby="proModalTitle">
+        <h2 id="proModalTitle">Confirmar agendamento</h2>
+        <p>Confira os dados da sua consulta.</p>
 
-    <dialog class="access-modal" id="accessModal" aria-labelledby="accessTitle" aria-describedby="accessMessage">
-
-        <div class="access-modal-content">
-
-            <button type="button" class="access-close" id="accessClose" aria-label="Fechar janela">
-                &times;
-            </button>
-
-            <div class="access-icon" aria-hidden="true">
-
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round">
-
-                    <rect x="3" y="11" width="18" height="11" rx="3"></rect>
-
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-
-                    <circle cx="12" cy="16" r="1"></circle>
-
-                </svg>
-
-            </div>
-
-            <h2 id="accessTitle">Vamos continuar juntos?</h2>
-
-            <p id="accessMessage">
-                Você precisa estar conectado à sua conta Nexo
-                para acessar essa funcionalidade.
-            </p>
-
-            <p class="access-description">
-                Ainda não tem uma conta? Cadastre-se gratuitamente
-                e aproveite todos os nossos recursos!
-            </p>
-
-            <div class="access-actions">
-
-                <a class="btn btn-primary" href="pages/login.html">
-                    Entrar na minha conta
-                </a>
-
-                <a class="btn btn-outline" href="pages/cadastro.html">
-                    Criar conta gratuita
-                </a>
-
-                <button type="button" class="access-continue" id="accessContinue">
-                    Continuar navegando
-                </button>
-
-            </div>
-
+        <div class="modal-details">
+            <p><strong>Profissional:</strong> <span id="proModalName"></span></p>
+            <p><strong>Especialidade:</strong> <span id="proModalSpecialty"></span></p>
+            <p><strong>Horário:</strong> <span id="proModalTime"></span></p>
+            <p>Atendimento gratuito</p>
         </div>
 
+        <p class="modal-note">Agendamento simulado para fins acadêmicos.</p>
+
+        <div class="modal-actions">
+            <button type="button" id="proCancel">Cancelar</button>
+            <button type="button" id="proConfirm">Confirmar</button>
+        </div>
     </dialog>
 
-    <!-- ========== SCRIPTS ========== -->
-
     <script src="javascript/conta.js"></script>
-    <script src="javascript/conta-ui.js"></script>
-    <script src="javascript/index.js"></script>
-    <script src="javascript/acessibilidade.js"></script>
+<script src="javascript/index.js"></script>
+<script src="javascript/carrossel.js"></script>
+<script src="javascript/agenda.js"></script>
+<script src="javascript/acessibilidade.js"></script>
 
+<script src="javascript/acesso.js"></script>
 </body>
 
 </html>

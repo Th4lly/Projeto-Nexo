@@ -1,777 +1,718 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2e5034">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Nexo | Profissionais</title>
+    <meta name="theme-color" content="#254A32">
+    <meta name="description"
+        content="Profissionais Nexo: encontre atendimento humanizado e gratuito para cuidar da sua saúde e bem-estar.">
 
-  <link rel="icon" type="image/png" href="../img/favicon.png">
-  <link rel="stylesheet" href="../css/profissionais.css">
+    <title>Nexo | Profissionais</title>
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+   <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+    
+    <link rel="stylesheet" href="../css/profissionais.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/nexo-layout.css">
+<link rel="stylesheet" href="../css/integracao.css">
+<link rel="stylesheet" href="../css/preferencias.css">
+<script src="../javascript/preferencias.js"></script>
+<link rel="icon" type="image/png" href="../img/logo_nexo.png">
+<link rel="stylesheet" href="../css/refinamento.css">
 </head>
 
 <body>
 
-  <div class="app">
+  
 
-    <aside class="sidebar">
-      <a href="../index.html" class="brand">
-        <span>Nexo</span>
-        <span class="brand-leaf" aria-hidden="true">
-          <img class="logo" src="../img/logo.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
-        </span>
-      </a>
+    <div class="app">
 
-      <p class="sidebar-title">Menu</p>
+      <!-- CABEÇALHO DESKTOP -->
+        <header class="desktop-header">
 
-      <nav class="sidebar-nav" aria-label="Menu principal">
+            <div class="logo">
+                <h1>Nexo</h1>
+                <img
+                    src="../img/logo_nexo_branco.jpeg"
+                    alt=""
+                    class="logo-simbolo">
+            </div>
 
-        <a href="../index.html" class="nav-item">
-          <span class="nav-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
-                fill="#202023" />
-            </svg>
-          </span>
-          <span>Home</span>
-        </a>
+            <a href="perfil.html"
+                class="foto-perfil"
+                aria-label="Acessar meu perfil">
 
-        <a href="biblioteca.html" class="nav-item">
-          <span class="nav-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
-                fill="#202023" />
-            </svg>
-          </span>
-          <span>Biblioteca</span>
-        </a>
+                <img
+                    src="../img/anonimo_perfil.jpg"
+                    alt="Minha foto de perfil">
 
-        <a href="profissionais.html" aria-current="page" class="nav-item active">
-          <span class="nav-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd" clip-rule="evenodd"
-                d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
-                fill="#202023" />
-            </svg>
-          </span>
-          <span>Profissionais</span>
-        </a>
+            </a>
 
-        <a href="doacoes.html" class="nav-item">
-          <span class="nav-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>
-            </svg>
-          </span>
-          <span>Doações</span>
-        </a>
-
-        <a class="nav-item" href="forum.html">
-          <span class="nav-icon">
-            <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd" clip-rule="evenodd"
-                d="M2.77 17.7c.155.065.32.095.48.095l.005-.005c.32 0 .64-.125.88-.365L6.56 15h8.19a2.755 2.755 0 0 0 2.75-2.75v-6.5A2.755 2.755 0 0 0 14.75 3h-10A2.755 2.755 0 0 0 2 5.75v10.795c0 .51.3.96.77 1.155ZM3.5 5.75c0-.69.56-1.25 1.25-1.25h10c.69 0 1.25.56 1.25 1.25v6.5c0 .69-.56 1.25-1.25 1.25H5.94L3.5 15.94V5.75Zm16.365 15.68c.24.24.56.365.885.365v.005A1.245 1.245 0 0 0 22 20.55V10.255a2.755 2.755 0 0 0-2.75-2.75H19v1.5h.25c.69 0 1.25.56 1.25 1.25v9.69l-1.94-1.94h-6.81c-.69 0-1.25-.56-1.25-1.25V16.5H9v.255a2.755 2.755 0 0 0 2.75 2.75h6.19l1.925 1.925Z"
-                fill="#202023" />
-            </svg>
-          </span>
-          Comunidade
-        </a>
-
-      </nav>
-    </aside>
-
-    <main class="main-content">
-
-      <header class="desktop-header">
-        <a href="../index.html" class="brand">
-          <span>Nexo</span>
-          <span class="brand-leaf" aria-hidden="true">
-            <img class="logo" src="../img/logo.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
-          </span>
-        </a>
-
-        <button class="profile-avatar" type="button" aria-label="Meu perfil" hidden></button>
-      </header>
-
-      <section class="professionals-page">
-
-        <header class="mobile-header">
-          <a href="../index.html" class="back-button" aria-label="Voltar">
-            ←
-          </a>
-
-          <h1>Profissionais</h1>
-
-          <button class="profile-avatar" type="button" aria-label="Meu perfil" hidden></button>
         </header>
 
-        <div class="page-heading">
-          <h1>Profissionais</h1>
+        
+
+        <!-- ÁREA ABAIXO DO CABEÇALHO -->
+        <div class="page-layout">
+
+
+            <!-- MENU LATERAL DESKTOP -->
+            <aside class="sidebar">
+
+                <a href="../index.html"
+                    class="brand"
+                    aria-label="Nexo - Página inicial">
+                </a>
+
+                <p class="sidebar-title">Menu</p>
+
+                <nav class="sidebar-nav" aria-label="Menu principal">
+
+
+                    <!-- HOME -->
+                    <a href="../index.html" class="nav-item">
+
+                        <span class="nav-icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+
+                                <path
+                                    d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
+                                    fill="currentColor"/>
+
+                            </svg>
+
+                        </span>
+
+                        <span>Home</span>
+
+                    </a>
+
+
+                    <!-- BIBLIOTECA -->
+                    <a href="biblioteca.html" class="nav-item">
+
+                        <span class="nav-icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+
+                                <path
+                                    d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
+                                    fill="currentColor"/>
+
+                            </svg>
+
+                        </span>
+
+                        <span>Biblioteca</span>
+
+                    </a>
+
+
+                    <!-- PROFISSIONAIS -->
+                    <a href="profissionais.html"
+                        class="nav-item active"
+                        aria-current="page">
+
+                        <span class="nav-icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+
+                                <path
+                                    fill-rule="evenodd"
+                                    clip-rule="evenodd"
+                                    d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
+                                    fill="currentColor"/>
+
+                            </svg>
+
+                        </span>
+
+                        <span>Profissionais</span>
+
+                    </a>
+
+
+                    <!-- DOAÇÕES -->
+                    <a href="doacoes.html" class="nav-item">
+
+                        <span class="nav-icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+
+                                <path
+                                    d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39 8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
+                                    fill="currentColor"/>
+
+                            </svg>
+
+                        </span>
+
+                        <span>Doações</span>
+
+                    </a>
+
+                    <a href="configuracoes.html" class="selected" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                    </span>
+                    <span>Configurações</span>
+                </a>
+
+
+                </nav>
+
+            </aside>
+
+
+            <!-- CONTEÚDO PRINCIPAL -->
+            <main class="main-content">
+
+                <section class="professionals-page"
+                    id="professionals-page">
+
+
+                    <!-- CABEÇALHO MOBILE -->
+                    <header class="mobile-header">
+
+                        <a href="../index.html"
+                            class="back-button"
+                            aria-label="Voltar para a página inicial">
+
+                            <span aria-hidden="true">←</span>
+
+                        </a>
+
+                        <h1>Profissionais</h1>
+
+                    </header>
+
+
+                   
+
+                    <div class="page-heading"><h1>Profissionais</h1></div><!-- TEXTO INTRODUTÓRIO -->
+                    <p class="professionals-intro">
+
+                        Encontre o atendimento humanizado que você merece,
+                        <strong>sem custos.</strong>
+
+                    </p>
+
+
+                    <!-- PROFISSIONAIS DISPONÍVEIS -->
+                    <section class="professionals-grid"
+                        aria-label="Profissionais disponíveis">
+
+
+                        <!-- DRA. HELENA SOUZA -->
+                        <article class="professional-card">
+
+                            <div class="professional-info">
+
+                                <span class="professional-avatar">
+
+                                    <img
+                                        src="../img/Dr1.png"
+                                        alt="Dra. Helena Souza">
+
+                                </span>
+
+                                <div>
+
+                                    <h2>Dra. Helena Souza</h2>
+
+                                    <p>Ginecologia · atendimento gratuito</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <p class="schedule-label">
+                                Próximos horários
+                            </p>
+
+
+                            <div class="schedule-options"
+                                role="group"
+                                aria-label="Horários de Dra. Helena Souza">
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Seg 14h
+                                </button>
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Qua 10h
+                                </button>
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Sex 16h
+                                </button>
+
+                            </div>
+
+
+                            <button type="button"
+                                class="appointment-button">
+                                Agendar consulta
+                            </button>
+
+                            <p class="appointment-feedback" role="status"></p>
+
+                        </article>
+
+
+                        <!-- DR. LUCAS ALMEIDA -->
+                        <article class="professional-card">
+
+                            <div class="professional-info">
+
+                                <span class="professional-avatar">
+
+                                    <img
+                                        src="../img/Dr2.png"
+                                        alt="Dr. Lucas Almeida">
+
+                                </span>
+
+                                <div>
+
+                                    <h2>Dr. Lucas Almeida</h2>
+
+                                    <p>Psicologia · atendimento gratuito</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <p class="schedule-label">
+                                Próximos horários
+                            </p>
+
+
+                            <div class="schedule-options"
+                                role="group"
+                                aria-label="Horários de Dr. Lucas Almeida">
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Seg 14h
+                                </button>
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Qua 10h
+                                </button>
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Sex 16h
+                                </button>
+
+                            </div>
+
+
+                            <button type="button"
+                                class="appointment-button">
+                                Agendar consulta
+                            </button>
+
+                            <p class="appointment-feedback" role="status"></p>
+
+                        </article>
+
+
+                        <!-- DR. CARLOS SILVA -->
+                        <article class="professional-card">
+
+                            <div class="professional-info">
+
+                                <span class="professional-avatar">
+
+                                    <img
+                                        src="../img/Dr3.jpg"
+                                        alt="Dr. Carlos Silva">
+
+                                </span>
+
+                                <div>
+
+                                    <h2>Dr. Carlos Silva</h2>
+
+                                    <p>Urologia · atendimento gratuito</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <p class="schedule-label">
+                                Próximos horários
+                            </p>
+
+
+                            <div class="schedule-options"
+                                role="group"
+                                aria-label="Horários de Dr. Carlos Silva">
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Seg 14h
+                                </button>
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Qua 10h
+                                </button>
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Sex 16h
+                                </button>
+
+                            </div>
+
+
+                            <button type="button"
+                                class="appointment-button">
+                                Agendar consulta
+                            </button>
+
+                            <p class="appointment-feedback" role="status"></p>
+
+                        </article>
+<article class="professional-card">
+
+                            <div class="professional-info">
+
+                                <span class="professional-avatar">
+
+                                    <img src="../img/anonimo_perfil.jpg" alt="">
+
+                                </span>
+
+                                <div>
+
+                                    <h2>Dra. Marina Costa</h2>
+
+                                    <p>Psicologia · atendimento gratuito (demonstração)</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <p class="schedule-label">
+                                Próximos horários
+                            </p>
+
+
+                            <div class="schedule-options"
+                                role="group"
+                                aria-label="Horários de Dra. Marina Costa">
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Seg 14h
+                                </button>
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Qua 10h
+                                </button>
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Sex 16h
+                                </button>
+
+                            </div>
+
+
+                            <button type="button"
+                                class="appointment-button">
+                                Agendar consulta
+                            </button>
+
+                            <p class="appointment-feedback" role="status"></p>
+
+                        </article>
+<article class="professional-card">
+
+                            <div class="professional-info">
+
+                                <span class="professional-avatar">
+
+                                    <img src="../img/anonimo_perfil.jpg" alt="">
+
+                                </span>
+
+                                <div>
+
+                                    <h2>Dr. Rafael Lima</h2>
+
+                                    <p>Terapia ocupacional · atendimento gratuito (demonstração)</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <p class="schedule-label">
+                                Próximos horários
+                            </p>
+
+
+                            <div class="schedule-options"
+                                role="group"
+                                aria-label="Horários de Dr. Rafael Lima">
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Seg 14h
+                                </button>
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Qua 10h
+                                </button>
+
+                                <button type="button"
+                                    class="schedule-button"
+                                    aria-pressed="false">
+                                    Sex 16h
+                                </button>
+
+                            </div>
+
+
+                            <button type="button"
+                                class="appointment-button">
+                                Agendar consulta
+                            </button>
+
+                            <p class="appointment-feedback" role="status"></p>
+
+                        </article>
+
+
+                    </section>
+
+                </section>
+
+            </main>
+
         </div>
 
-        <p class="professionals-intro">
-          Encontre o atendimento humanizado que você merece,
-          <strong>sem custos.</strong>
+    </div>
+
+
+    <!-- NAVEGAÇÃO MOBILE -->
+    <nav class="mobile-navigation" aria-label="Navegação inferior">
+
+
+        <!-- INÍCIO -->
+        <a href="../index.html">
+
+            <span aria-hidden="true">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
+                        fill="currentColor"/>
+
+                </svg>
+
+            </span>
+
+            Início
+
+        </a>
+
+
+        <!-- BIBLIOTECA -->
+        <a href="biblioteca.html">
+
+            <span aria-hidden="true">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
+                        fill="currentColor"/>
+
+                </svg>
+
+            </span>
+
+            Biblioteca
+
+        </a>
+
+
+        <!-- DOAÇÕES -->
+        <a href="doacoes.html">
+
+            <span aria-hidden="true">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        d="M16.5 3.515c-1.825 0-3.49.9-4.5 2.34a5.495 5.495 0 0 0-4.5-2.34 5.503 5.503 0 0 0-3.89 9.39l8.39 8.39 8.39-8.39a5.503 5.503 0 0 0-3.89-9.39Zm2.83 8.33L12 19.175l-7.33-7.33a3.974 3.974 0 0 1-1.17-2.83c0-2.205 1.795-4 4-4 1.72 0 3.24 1.095 3.79 2.725a.748.748 0 0 0 1.42 0 3.996 3.996 0 0 1 3.79-2.725c2.205 0 4 1.795 4 4 0 1.07-.415 2.075-1.17 2.83Z"
+                        fill="currentColor"/>
+
+                </svg>
+
+            </span>
+
+            Doações
+
+        </a>
+
+
+        <!-- PROFISSIONAIS -->
+        <a href="profissionais.html"
+            class="selected"
+            aria-current="page">
+
+            <span aria-hidden="true">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
+                        fill="currentColor"/>
+
+                </svg>
+
+            </span>
+
+            Profissionais
+
+        </a>
+
+
+        <!-- PERFIL -->
+        <a href="perfil.html"
+            class="foto-perfil"
+            aria-label="Acessar meu perfil">
+
+            <img
+                src="../img/anonimo_perfil.jpg"
+                alt="Minha foto de perfil">
+
+        </a>
+
+    </nav>
+
+
+    <!-- MODAL DE AGENDAMENTO -->
+    <dialog class="appointment-modal"
+        id="appointmentModal"
+        aria-labelledby="modalTitle">
+
+        <h2 id="modalTitle">
+            Confirmar agendamento
+        </h2>
+
+        <p>
+            Confira os dados da sua consulta.
         </p>
 
-        <section class="professionals-grid" aria-label="Profissionais disponíveis">
 
-          <!-- Dra. Helena Souza -->
+        <div class="modal-details">
 
-          <article class="professional-card" data-professional="helena">
+            <p>
+                <strong>Profissional:</strong>
+                <span id="modalProfessional"></span>
+            </p>
 
-            <div class="professional-info">
-              <span class="professional-avatar">
-                <img src="../img/profissionais/helena.png" alt="Dra. Helena Souza">
-              </span>
+            <p>
+                <strong>Especialidade:</strong>
+                <span id="modalSpecialty"></span>
+            </p>
 
-              <div>
-                <h2>Dra. Helena Souza</h2>
-                <p>Ginecologia · atendimento gratuito</p>
-              </div>
-            </div>
+            <p>
+                <strong>Horário:</strong>
+                <span id="modalSchedule"></span>
+            </p>
 
-            <div class="booking-options">
+            <p>
+                Atendimento gratuito
+            </p>
 
-              <p class="schedule-label">Próximos horários</p>
-
-              <div class="schedule-options" role="group" aria-label="Horários de Dra. Helena Souza">
-                <button type="button" class="schedule-button" aria-pressed="false">Seg 14h</button>
-                <button type="button" class="schedule-button" aria-pressed="false">Qua 10h</button>
-                <button type="button" class="schedule-button" aria-pressed="false">Sex 16h</button>
-              </div>
-
-              <button type="button" class="calendar-button">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="16" rx="2"/>
-                  <path d="M16 3v4M8 3v4M3 10h18"/>
-                </svg>
-                Escolher outra data
-              </button>
-
-              <p class="selected-schedule" hidden></p>
-
-              <button type="button" class="appointment-button">
-                Agendar consulta
-              </button>
-
-            </div>
-
-            <!-- Consulta agendada -->
-
-            <div class="appointment-booked" hidden>
-
-              <p class="booked-status">
-                <span aria-hidden="true">✓</span>
-                Consulta agendada
-              </p>
-
-              <div class="booked-details">
-                <p class="booked-date"></p>
-                <p class="booked-time"></p>
-              </div>
-
-              <div class="booked-actions">
-                <button type="button" class="reschedule-button">
-                  Reagendar
-                </button>
-
-                <button type="button" class="cancel-booking-button">
-                  Cancelar consulta
-                </button>
-              </div>
-
-            </div>
-
-            <p class="appointment-feedback" role="status"></p>
-
-          </article>
-
-          <!-- Dr. Lucas Almeida -->
-
-          <article class="professional-card" data-professional="lucas">
-
-            <div class="professional-info">
-              <span class="professional-avatar">
-                <img src="../img/profissionais/lucas.png" alt="Dr. Lucas Almeida">
-              </span>
-
-              <div>
-                <h2>Dr. Lucas Almeida</h2>
-                <p>Psicologia · atendimento gratuito</p>
-              </div>
-            </div>
-
-            <div class="booking-options">
-
-              <p class="schedule-label">Próximos horários</p>
-
-              <div class="schedule-options" role="group" aria-label="Horários de Dr. Lucas Almeida">
-                <button type="button" class="schedule-button" aria-pressed="false">Ter 09h</button>
-                <button type="button" class="schedule-button" aria-pressed="false">Qui 14h</button>
-                <button type="button" class="schedule-button" aria-pressed="false">Sex 11h</button>
-              </div>
-
-              <button type="button" class="calendar-button">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="16" rx="2"/>
-                  <path d="M16 3v4M8 3v4M3 10h18"/>
-                </svg>
-                Escolher outra data
-              </button>
-
-              <p class="selected-schedule" hidden></p>
-
-              <button type="button" class="appointment-button">
-                Agendar consulta
-              </button>
-
-            </div>
-
-            <!-- Consulta agendada -->
-
-            <div class="appointment-booked" hidden>
-
-              <p class="booked-status">
-                <span aria-hidden="true">✓</span>
-                Consulta agendada
-              </p>
-
-              <div class="booked-details">
-                <p class="booked-date"></p>
-                <p class="booked-time"></p>
-              </div>
-
-              <div class="booked-actions">
-                <button type="button" class="reschedule-button">
-                  Reagendar
-                </button>
-
-                <button type="button" class="cancel-booking-button">
-                  Cancelar consulta
-                </button>
-              </div>
-
-            </div>
-
-            <p class="appointment-feedback" role="status"></p>
-
-          </article>
-
-          <!-- Dr. Carlos Silva -->
-
-          <article class="professional-card" data-professional="carlos">
-
-            <div class="professional-info">
-              <span class="professional-avatar">
-                <img src="../img/profissionais/carlos.png" alt="Dr. Carlos Silva">
-              </span>
-
-              <div>
-                <h2>Dr. Carlos Silva</h2>
-                <p>Urologia · atendimento gratuito</p>
-              </div>
-            </div>
-
-            <div class="booking-options">
-
-              <p class="schedule-label">Próximos horários</p>
-
-              <div class="schedule-options" role="group" aria-label="Horários de Dr. Carlos Silva">
-                <button type="button" class="schedule-button" aria-pressed="false">Seg 08h</button>
-                <button type="button" class="schedule-button" aria-pressed="false">Qua 15h</button>
-                <button type="button" class="schedule-button" aria-pressed="false">Qui 17h</button>
-              </div>
-
-              <button type="button" class="calendar-button">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="16" rx="2"/>
-                  <path d="M16 3v4M8 3v4M3 10h18"/>
-                </svg>
-                Escolher outra data
-              </button>
-
-              <p class="selected-schedule" hidden></p>
-
-              <button type="button" class="appointment-button">
-                Agendar consulta
-              </button>
-
-            </div>
-
-            <!-- Consulta agendada -->
-
-            <div class="appointment-booked" hidden>
-
-              <p class="booked-status">
-                <span aria-hidden="true">✓</span>
-                Consulta agendada
-              </p>
-
-              <div class="booked-details">
-                <p class="booked-date"></p>
-                <p class="booked-time"></p>
-              </div>
-
-              <div class="booked-actions">
-                <button type="button" class="reschedule-button">
-                  Reagendar
-                </button>
-
-                <button type="button" class="cancel-booking-button">
-                  Cancelar consulta
-                </button>
-              </div>
-
-            </div>
-
-            <p class="appointment-feedback" role="status"></p>
-
-          </article>
-
-        </section>
-
-      </section>
-
-    </main>
-
-  </div>
-
-  <!-- Menu inferior mobile -->
-
-  <nav class="mobile-navigation" aria-label="Navegação inferior">
-
-    <a href="../index.html">
-      <span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
-            fill="#202023" />
-        </svg>
-      </span>
-      Início
-    </a>
-
-    <a href="biblioteca.html">
-      <span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
-            fill="#202023" />
-        </svg>
-      </span>
-      Biblioteca
-    </a>
-
-    <a href="doacoes.html">
-      <span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>
-        </svg>
-      </span>
-      Doações
-    </a>
-
-    <a href="profissionais.html" aria-current="page" class="selected">
-      <span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
-            fill="#202023" />
-        </svg>
-      </span>
-      Profissionais
-    </a>
-
-    <a href="forum.html">
-      <span>
-        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M2.77 17.7c.155.065.32.095.48.095l.005-.005c.32 0 .64-.125.88-.365L6.56 15h8.19a2.755 2.755 0 0 0 2.75-2.75v-6.5A2.755 2.755 0 0 0 14.75 3h-10A2.755 2.755 0 0 0 2 5.75v10.795c0 .51.3.96.77 1.155ZM3.5 5.75c0-.69.56-1.25 1.25-1.25h10c.69 0 1.25.56 1.25 1.25v6.5c0 .69-.56 1.25-1.25 1.25H5.94L3.5 15.94V5.75Zm16.365 15.68c.24.24.56.365.885.365v.005A1.245 1.245 0 0 0 22 20.55V10.255a2.755 2.755 0 0 0-2.75-2.75H19v1.5h.25c.69 0 1.25.56 1.25 1.25v9.69l-1.94-1.94h-6.81c-.69 0-1.25-.56-1.25-1.25V16.5H9v.255a2.755 2.755 0 0 0 2.75 2.75h6.19l1.925 1.925Z"
-            fill="#202023" />
-        </svg>
-      </span>
-      Comunidade
-    </a>
-
-  </nav>
-
-  <!-- Modal de seleção de data e horário -->
-
-  <dialog class="appointment-modal calendar-modal" id="calendarModal" aria-labelledby="calendarTitle">
-
-    <div class="modal-header">
-
-      <h2 id="calendarTitle">Escolher data e horário</h2>
-
-      <button type="button" class="modal-close" id="closeCalendar" aria-label="Fechar calendário">
-        ×
-      </button>
-
-    </div>
-
-    <div class="modal-professional">
-
-      <img id="calendarPhoto" class="modal-professional-photo" alt="">
-
-      <div>
-        <h3 id="calendarProfessional"></h3>
-        <p id="calendarSpecialty"></p>
-      </div>
-
-    </div>
-
-    <!-- Navegação entre os meses -->
-
-    <div class="calendar-header">
-
-      <button type="button" id="previousMonth" aria-label="Mês anterior">
-        ‹
-      </button>
-
-      <h3 id="calendarMonth" aria-live="polite"></h3>
-
-      <button type="button" id="nextMonth" aria-label="Próximo mês">
-        ›
-      </button>
-
-    </div>
-
-    <!-- Dias da semana -->
-
-    <div class="calendar-weekdays" aria-hidden="true">
-      <span>Dom</span>
-      <span>Seg</span>
-      <span>Ter</span>
-      <span>Qua</span>
-      <span>Qui</span>
-      <span>Sex</span>
-      <span>Sáb</span>
-    </div>
-
-    <!-- Dias gerados pelo JavaScript -->
-
-    <div class="calendar-days" id="calendarDays"></div>
-
-    <div class="calendar-legend">
-
-      <span>
-        <i class="legend-available" aria-hidden="true"></i>
-        Disponível
-      </span>
-
-      <span>
-        <i class="legend-selected" aria-hidden="true"></i>
-        Selecionado
-      </span>
-
-    </div>
-
-    <!-- Horários disponíveis -->
-
-    <div class="calendar-schedules">
-
-      <h3>Horários disponíveis</h3>
-
-      <p id="calendarDateLabel" aria-live="polite">
-        Selecione uma data no calendário.
-      </p>
-
-      <div class="calendar-times" id="calendarTimes" role="group" aria-label="Horários disponíveis"></div>
-
-    </div>
-
-    <div class="calendar-summary" id="calendarSummary" hidden>
-
-      <p>Data e horário selecionados</p>
-
-      <strong id="calendarSelected"></strong>
-
-    </div>
-
-    <p class="appointment-feedback" id="calendarFeedback" role="status"></p>
-
-    <div class="modal-actions">
-
-      <button type="button" class="modal-secondary" id="cancelCalendar">
-        Voltar
-      </button>
-
-      <button type="button" class="modal-primary" id="selectCalendar" disabled>
-        Selecionar
-      </button>
-
-    </div>
-
-  </dialog>
-
-  <!-- Modal de confirmação de agendamento -->
-
-  <dialog class="appointment-modal" id="appointmentModal" aria-labelledby="modalTitle">
-
-    <div class="modal-header">
-
-      <h2 id="modalTitle">Confirmar agendamento</h2>
-
-      <button type="button" class="modal-close" id="closeAppointment" aria-label="Fechar confirmação">
-        ×
-      </button>
-
-    </div>
-
-    <p id="modalDescription">
-      Confira os dados da sua consulta antes de confirmar.
-    </p>
-
-    <div class="modal-professional">
-
-      <img id="modalPhoto" class="modal-professional-photo" alt="">
-
-      <div>
-        <h3 id="modalProfessional"></h3>
-        <p id="modalSpecialty"></p>
-      </div>
-
-    </div>
-
-    <div class="modal-details">
-
-      <div class="detail-row">
-
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="2"/>
-          <path d="M16 3v4M8 3v4M3 10h18"/>
-        </svg>
-
-        <div>
-          <span>Data da consulta</span>
-          <strong id="modalDate"></strong>
         </div>
 
-      </div>
 
-      <div class="detail-row">
+        <p class="modal-note">
+            Agendamento simulado para fins acadêmicos.
+        </p>
 
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 7v5l3 2"/>
-        </svg>
 
-        <div>
-          <span>Horário</span>
-          <strong id="modalSchedule"></strong>
+        <div class="modal-actions">
+
+            <button type="button" id="cancelAppointment">
+                Cancelar
+            </button>
+
+            <button type="button" id="confirmAppointment">
+                Confirmar
+            </button>
+
         </div>
 
-      </div>
+    </dialog>
 
-      <div class="detail-row">
 
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1.1-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>
-        </svg>
+    <!-- JAVASCRIPT -->
+    <script src="../javascript/profissionais.js"></script>
+    <script src="../javascript/conta.js"></script>
+    <script src="../javascript/conta-ui.js"></script>
+    <script src="../javascript/acessibilidade.js"></script>
 
-        <div>
-          <span>Valor da consulta</span>
-          <strong>Atendimento gratuito</strong>
-        </div>
-
-      </div>
-
-    </div>
-
-    <p class="modal-note">
-      Agendamento simulado para fins acadêmicos.
-    </p>
-
-    <p class="appointment-feedback" id="modalFeedback" role="status"></p>
-
-    <div class="modal-actions">
-
-      <button type="button" id="cancelAppointment">
-        Voltar
-      </button>
-
-      <button type="button" id="confirmAppointment">
-        Confirmar consulta
-      </button>
-
-    </div>
-
-  </dialog>
-
-  <!-- Modal de agendamento realizado -->
-
-  <dialog class="appointment-modal success-modal" id="successModal" aria-labelledby="successTitle">
-
-    <div class="success-heading">
-
-      <div class="success-icon" aria-hidden="true">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-          stroke-linejoin="round">
-          <path d="m5 12 4 4L19 6"/>
-        </svg>
-      </div>
-
-      <h2 id="successTitle">Consulta agendada!</h2>
-
-      <p id="successMessage">
-        Seu agendamento foi realizado com sucesso.
-        Mais um passo no cuidado com você.
-      </p>
-
-    </div>
-
-    <div class="success-details">
-
-      <div class="modal-professional">
-
-        <img id="successPhoto" class="modal-professional-photo" alt="">
-
-        <div>
-          <h3 id="successProfessional"></h3>
-          <p id="successSpecialty"></p>
-        </div>
-
-      </div>
-
-      <div class="detail-row">
-
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="2"/>
-          <path d="M16 3v4M8 3v4M3 10h18"/>
-        </svg>
-
-        <strong id="successDate"></strong>
-
-      </div>
-
-      <div class="detail-row">
-
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 7v5l3 2"/>
-        </svg>
-
-        <strong id="successSchedule"></strong>
-
-      </div>
-
-      <div class="detail-row">
-
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1.1-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>
-        </svg>
-
-        <strong>Atendimento gratuito</strong>
-
-      </div>
-
-    </div>
-
-    <div class="agenda-notice" id="agendaNotice">
-      Sua consulta foi adicionada à sua agenda Nexo.
-    </div>
-
-    <div class="success-actions">
-
-      <a href="../index.html#nexo-agenda" class="modal-primary" id="viewAgenda">
-        Ver minha agenda
-      </a>
-
-      <button type="button" class="continue-button" id="closeSuccess">
-        Continuar navegando
-      </button>
-
-    </div>
-
-    <p class="modal-note">
-      Agendamento demonstrativo.
-    </p>
-
-  </dialog>
-
-  <!-- Modal de cancelamento de consulta -->
-
-  <dialog class="appointment-modal" id="cancelModal" aria-labelledby="cancelTitle">
-
-    <div class="modal-header">
-
-      <h2 id="cancelTitle">Cancelar consulta?</h2>
-
-      <button type="button" class="modal-close" id="closeCancel" aria-label="Fechar cancelamento">
-        ×
-      </button>
-
-    </div>
-
-    <p>
-      Tem certeza de que deseja cancelar este agendamento?
-    </p>
-
-    <div class="modal-details">
-
-      <p>
-        <strong>Profissional:</strong>
-        <span id="cancelProfessional"></span>
-      </p>
-
-      <p>
-        <strong>Data:</strong>
-        <span id="cancelDate"></span>
-      </p>
-
-      <p>
-        <strong>Horário:</strong>
-        <span id="cancelSchedule"></span>
-      </p>
-
-    </div>
-
-    <p class="modal-note">
-      Você poderá realizar um novo agendamento posteriormente.
-    </p>
-
-    <p class="appointment-feedback" id="cancelFeedback" role="status"></p>
-
-    <div class="modal-actions">
-
-      <button type="button" class="modal-secondary" id="keepAppointment">
-        Manter consulta
-      </button>
-
-      <button type="button" class="modal-danger" id="confirmCancellation">
-        Sim, cancelar
-      </button>
-
-    </div>
-
-  </dialog>
-
-  <!-- Scripts -->
-
-  <script src="../javascript/conta.js"></script>
-  <script src="../javascript/conta-ui.js"></script>
-  <script src="../javascript/profissionais.js"></script>
-  <script src="../javascript/acessibilidade.js"></script>
-
+<script src="../javascript/layout.js"></script>
+<script src="../javascript/acesso.js"></script>
 </body>
 
 </html>
